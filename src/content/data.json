@@ -1,0 +1,25 @@
+{
+  "project": "Blackwall",
+  "tagline": "Xbox Series X|S title runner for Windows x64",
+  "license": "GPL-3.0-or-later",
+  "stage": 3,
+  "stages": {
+    "0": "Foundation",
+    "1": "Studies",
+    "2": "PoCs (V1-V4)",
+    "3": "Core (N1-N4)",
+    "4": "Fidelity and Reach (M1 bench)"
+  },
+  "pocs": {
+    "V1": "RDNA2 → DXIL shader translator",
+    "V2": "XMem game-to-host address mapping",
+    "V3": "Descriptor translation",
+    "V4": "Command queue and PresentX instrumentation"
+  },
+  "core": {
+    "N1": "Core runner setup (C++20/CMake)",
+    "N2": "PE loader and import routing",
+    "N3": "D3D12.X to PC D3D12 translation layer",
+    "N4": "XMem memory mapping integration"
+  }
+}
