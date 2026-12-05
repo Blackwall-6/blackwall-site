@@ -171,6 +171,11 @@ export const en: SiteData = {
       answer:
         'They come from a committed snapshot: the last sync date is printed in the status section. One command, npm run status, refreshes it from the task board and the last CI run, so the page never calls the GitHub API while a visitor is reading it.',
     },
+    {
+      question: 'Is the project open source? How do I contribute?',
+      answer:
+        'The runner core is developed in a private repository and released under GPL-3.0-or-later; this site is public. Contribution is invite-only: join the Discord and talk to the maintainer before you start. The task board is private, and the status panel on this page is the public snapshot.',
+    },
   ],
   ui: {
     languageName: 'English',
@@ -185,13 +190,14 @@ export const en: SiteData = {
       faq: 'FAQ',
       features: 'Runner layers',
       contribute: 'Contribute',
-      source: 'Source',
+      discord: 'Discord',
       menu: 'Menu',
       close: 'Close',
     },
     a11y: {
       primaryNav: 'Primary',
       contentTabs: 'Content views',
+      discord: 'Join the Blackwall Discord',
     },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
@@ -199,7 +205,10 @@ export const en: SiteData = {
       titleAccent: 'running natively on Windows x64.',
       lead:
         'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
-      coverCaption: 'NETWATCH // BARRIER ONLINE',
+      privacyLabel: 'Private repository',
+      privacy:
+        'Blackwall is built in a private repository. This site is the public status window; access to the code is by invitation.',
+      privacyLink: 'How to contribute',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
       ofWord: 'of',
@@ -235,7 +244,8 @@ export const en: SiteData = {
     },
     status: {
       title: 'Project status',
-      intro: 'Stages, repository gates and task progress, taken from the task board and the last CI run.',
+      intro:
+        'Stages, repository gates and task progress, taken from a private task board and the last CI run.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
@@ -244,7 +254,8 @@ export const en: SiteData = {
       gatesNote: 'Run on every pull request and every push to main.',
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
-      tracksNote: 'Closed tasks are done; open tasks with an in-progress label are active; the rest are queued.',
+      tracksNote:
+        'Closed tasks are done; open tasks with an in-progress label are active; blocked tasks are blocked; the rest are queued.',
       ciTitle: 'Continuous integration',
       ciSuccess: 'Passing',
       ciFailure: 'Failing',
@@ -252,6 +263,7 @@ export const en: SiteData = {
       ciLastRun: 'Last run',
       done: 'done',
       active: 'active',
+      blocked: 'blocked',
       queued: 'queued',
       ofTasks: 'tasks',
       stateLabels: { done: 'Done', active: 'In progress', pending: 'Not started' },
@@ -276,7 +288,44 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot: the page never calls the GitHub API at runtime, and the numbers are refreshed from the task board with one command.',
+        'A committed snapshot: the task board is private, the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+    },
+    contribute: {
+      eyebrow: 'Access',
+      title: 'Private core, public status.',
+      intro:
+        'Blackwall is developed in a private repository. This site is the public status window. If you want to contribute, join the Discord and talk to the maintainer before you write anything.',
+      ctaDiscord: 'Join the Discord',
+      ctaStatus: 'See the status',
+      stepsTitle: 'How access works',
+      steps: [
+        {
+          title: 'Join the Discord',
+          body: 'Use the invite in the header or the button above. Say hello and what you would like to work on.',
+        },
+        {
+          title: 'Talk to the maintainer',
+          body: 'Contribution is invite-only. Agree the scope first; the task board is private and one task has one owner.',
+        },
+        {
+          title: 'Get the repository invite',
+          body: 'The maintainer sends the invite and points you at the task that fits. Do not open a public PR for core work.',
+        },
+      ],
+      boardTitle: 'Task board',
+      boardRows: [
+        { label: 'Board', value: 'Private' },
+        { label: 'This page', value: 'Public snapshot' },
+        { label: 'Access', value: 'Invite only' },
+      ],
+      boardNote:
+        'The board is private. The status panel above is generated from the same snapshot, so the numbers stay aligned without exposing the repository.',
+      rulesTitle: 'Before you ask',
+      rules: [
+        'No game data, keys, captures or proprietary binaries in any repository.',
+        'The core is clean-room; do not copy code from another runner.',
+        'Every change lands through a task-scoped pull request with a second reviewer.',
+      ],
     },
     footer: {
       license: 'License',

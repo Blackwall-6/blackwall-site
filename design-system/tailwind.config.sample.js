@@ -11,10 +11,26 @@ module.exports = {
           neon: '#FF1F29',
           ash: '#8E8E93',
           white: '#F2F2F7',
+        },
+        signal: {
+          cyan: '#22D3EE',
+          amber: '#FBBF24',
+          magenta: '#E879F9',
+          violet: '#8B5CF6',
+          green: '#4ADE80',
+          red: '#F87171',
+        },
+        status: {
+          done: '#22D3EE',
+          active: '#FBBF24',
+          blocked: '#E879F9',
+          queued: '#A1A1AA',
+          pass: '#4ADE80',
+          fail: '#F87171',
         }
       },
       fontFamily: {
-        cyber: ['Orbitron', 'Share Tech Mono', 'monospace'],
+        display: ['Orbitron', 'Share Tech Mono', 'monospace'],
         mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
       },
       boxShadow: {

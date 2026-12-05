@@ -31,6 +31,27 @@ function check(name, condition, detail = '') {
   }
 }
 
+function rgbChannels(value) {
+  const match = value.match(/rgba?\(([^)]+)\)/)
+  if (!match) return null
+  const [r, g, b] = match[1].split(',').map(Number)
+  return [r, g, b].every(Number.isFinite) ? [r, g, b] : null
+}
+
+function luminance([r, g, b]) {
+  const channel = (value) => {
+    const channelValue = value / 255
+    return channelValue <= 0.04045 ? channelValue / 12.92 : ((channelValue + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+}
+
+function contrastRatio(foreground, background) {
+  const a = luminance(foreground)
+  const b = luminance(background)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -148,6 +169,80 @@ try {
   check('four task tracks rendered', trackRows === 4, String(trackRows))
   const overall = (await page.textContent('.score-value'))?.replace(/\s+/g, '') ?? ''
   check('task totals rendered', /^\d+\/\d+$/.test(overall), overall)
+  const blockedLegend = page.locator('.legend .legend-blocked')
+  const blockedText = (await blockedLegend.innerText()) ?? ''
+  check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
+  check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
+  const statusColours = await page.evaluate(() => {
+    const background = (selector) => {
+      const el = document.querySelector(selector)
+      return el ? window.getComputedStyle(el).backgroundColor : ''
+    }
+    return {
+      swatches: ['.swatch-done', '.swatch-active', '.swatch-blocked', '.swatch-queued'].map(background),
+      barFills: ['.bar .fill.done', '.bar .fill.active', '.bar .fill.blocked'].map(background),
+      stageFills: ['.stage[data-state="done"] .pct-fill', '.stage[data-state="active"] .pct-fill'].map(background),
+    }
+  })
+  check(
+    'status legend uses four distinct colours',
+    new Set(statusColours.swatches).size === 4 && statusColours.swatches.every(Boolean),
+    statusColours.swatches.join(' | '),
+  )
+  check(
+    'done, active and blocked bars use different colours',
+    new Set(statusColours.barFills).size === 3 && statusColours.barFills.every(Boolean),
+    statusColours.barFills.join(' | '),
+  )
+  check(
+    'done and active stage fills use different colours',
+    new Set(statusColours.stageFills).size === 2 && statusColours.stageFills.every(Boolean),
+    statusColours.stageFills.join(' | '),
+  )
+  const palette = await page.evaluate(() => {
+    const probe = document.createElement('span')
+    document.body.appendChild(probe)
+    const tokens = Object.fromEntries(
+      ['done', 'active', 'blocked', 'queued', 'pass', 'fail'].map((state) => {
+        probe.style.color = `var(--status-${state})`
+        return [state, window.getComputedStyle(probe).color]
+      }),
+    )
+    probe.remove()
+    return {
+      tokens,
+      panel: window.getComputedStyle(document.querySelector('.score')).backgroundColor,
+      track: window.getComputedStyle(document.querySelector('.score-bars .bar')).backgroundColor,
+    }
+  })
+  const panel = rgbChannels(palette.panel)
+  const track = rgbChannels(palette.track)
+  const panelContrast = Object.fromEntries(
+    Object.entries(palette.tokens).map(([state, color]) => {
+      const channels = rgbChannels(color)
+      return [state, channels && panel ? contrastRatio(channels, panel) : Number.NaN]
+    }),
+  )
+  const trackContrast = Object.fromEntries(
+    Object.entries(palette.tokens).map(([state, color]) => {
+      const channels = rgbChannels(color)
+      return [state, channels && track ? contrastRatio(channels, track) : Number.NaN]
+    }),
+  )
+  const formatRatios = (ratios) =>
+    Object.entries(ratios)
+      .map(([state, ratio]) => `${state} ${Number.isFinite(ratio) ? ratio.toFixed(2) : 'n/a'}`)
+      .join(', ')
+  check(
+    'status colours meet 4.5:1 against the panel',
+    Object.values(panelContrast).every((ratio) => ratio >= 4.5),
+    formatRatios(panelContrast),
+  )
+  check(
+    'status bar fills meet 3:1 against the track',
+    Object.values(trackContrast).every((ratio) => ratio >= 3),
+    formatRatios(trackContrast),
+  )
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
   const stagePercents = await page.locator('.stage .pct-value').allTextContents()
   check(
@@ -160,10 +255,61 @@ try {
   const featureCards = await page.locator('#features .card').count()
   check('feature cards rendered', featureCards === 6, String(featureCards))
   const faqItems = await page.locator('#faq details').count()
-  check('faq items rendered', faqItems === 6, String(faqItems))
+  check('faq items rendered', faqItems === 7, String(faqItems))
   await page.locator('#faq summary').first().click()
   const faqOpen = await page.locator('#faq details').first().getAttribute('open')
   check('faq accordion opens', faqOpen !== null)
+  const faqAccents = await page.evaluate(() =>
+    [...document.querySelectorAll('#faq .item')].map((item) => window.getComputedStyle(item).borderLeftColor),
+  )
+  check(
+    'FAQ rows use the signal palette',
+    new Set(faqAccents).size >= 5 && faqAccents.every(Boolean),
+    [...new Set(faqAccents)].join(' | '),
+  )
+  const footerAccents = await page.evaluate(() =>
+    [...document.querySelectorAll('.footer-nav a')].map((link) =>
+      window.getComputedStyle(link, '::before').backgroundColor,
+    ),
+  )
+  check(
+    'footer links use the signal palette',
+    new Set(footerAccents).size >= 5 && footerAccents.every(Boolean),
+    [...new Set(footerAccents)].join(' | '),
+  )
+
+  // The contribution section is mounted and the private-access message is explicit.
+  const contribute = page.locator('#contribute')
+  check('contribute section is mounted', (await contribute.count()) === 1)
+  check(
+    'private development is explicit',
+    ((await contribute.innerText()) ?? '').toLowerCase().includes('private repository'),
+  )
+  check(
+    'hero states the private repository',
+    ((await page.textContent('.hero .privacy')) ?? '').toLowerCase().includes('private repository'),
+  )
+  const discordHref = await page.getAttribute('.header-discord', 'href')
+  check(
+    'header Discord button points at the invite',
+    discordHref === 'https://discord.gg/eeuYhcP3av',
+    discordHref ?? '',
+  )
+  check('header Discord button is visible', await page.locator('.header-discord').isVisible())
+  const navBox = await page.locator('.links').boundingBox()
+  const discordBox = await page.locator('.header-discord').boundingBox()
+  const langBox = await page.locator('.lang').boundingBox()
+  check(
+    'Discord sits between navigation and language switch',
+    !!navBox &&
+      !!discordBox &&
+      !!langBox &&
+      navBox.x + navBox.width <= discordBox.x + 1 &&
+      discordBox.x + discordBox.width <= langBox.x + 1,
+    [navBox?.x, discordBox?.x, langBox?.x].join(' | '),
+  )
+  check('Source button removed from header', (await page.locator('.site-header .source, .site-header .mobile-source').count()) === 0)
+  check('no public source links rendered', (await page.locator('a[href^="https://github.com/"]').count()) === 0)
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''
@@ -178,14 +324,22 @@ try {
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
   check(
-    'hero cover caption follows the toggle',
-    ((await page.textContent('.cover figcaption')) ?? '').includes('BARREIRA'),
-    (await page.textContent('.cover figcaption')) ?? '',
+    'no Netwatch/barrier caption remains',
+    !/NETWATCH|BARRIER ONLINE|BARREIRA ONLINE/i.test((await page.textContent('body')) ?? ''),
   )
   check(
     'primary nav label follows the toggle',
     (await page.getAttribute('.links', 'aria-label')) === 'Navegação principal',
     (await page.getAttribute('.links', 'aria-label')) ?? '',
+  )
+  check(
+    'nav labels follow the toggle',
+    ((await page.textContent('.links a')) ?? '').includes('Estado'),
+    (await page.textContent('.links a')) ?? '',
+  )
+  check(
+    'private notice follows the toggle',
+    ((await page.textContent('.hero .privacy')) ?? '').includes('repositório privado'),
   )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
@@ -201,6 +355,28 @@ try {
   await jump(await page.evaluate(() => document.getElementById('status').offsetTop))
   await page.screenshot({ path: join(OUT, 'site-en-status.png') })
   await page.screenshot({ path: join(OUT, 'site-en-desktop.png'), fullPage: true })
+
+  // The desktop nav gains a Discord button; it must still fit below 1080px.
+  const tablet = await browser.newPage({ viewport: { width: 1024, height: 800 } })
+  await tablet.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })
+  const tabletOverflow = await tablet.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  check('no horizontal overflow at 1024px', tabletOverflow <= 0, `${tabletOverflow}px`)
+  check('header Discord button visible at 1024px', await tablet.locator('.header-discord').isVisible())
+  await tablet.close()
+
+  // Narrow tablet and small-phone widths must keep the header controls inside the page.
+  for (const width of [360, 768]) {
+    const viewportPage = await browser.newPage({ viewport: { width, height: 800 } })
+    await viewportPage.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })
+    const viewportOverflow = await viewportPage.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    check(`no horizontal overflow at ${width}px`, viewportOverflow <= 0, `${viewportOverflow}px`)
+    check(`header Discord button visible at ${width}px`, await viewportPage.locator('.header-discord').isVisible())
+    await viewportPage.close()
+  }
 
   // Mobile layout must not scroll sideways.
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -218,8 +394,10 @@ try {
   check('mobile menu opens', await mobileNav.isVisible())
   const mobileLinks = (await mobileNav.locator('a').allTextContents()).map((text) => text.trim())
   check(
-    'mobile menu keeps Status and FAQ',
-    mobileLinks.some((text) => text.startsWith('Status')) && mobileLinks.some((text) => text.startsWith('FAQ')),
+    'mobile menu keeps Status, FAQ and Discord',
+    mobileLinks.some((text) => text.startsWith('Status')) &&
+      mobileLinks.some((text) => text.startsWith('FAQ')) &&
+      mobileLinks.some((text) => text.startsWith('Discord')),
     mobileLinks.join(' | '),
   )
   await mobile.screenshot({ path: join(OUT, 'site-en-mobile-menu.png'), fullPage: false })

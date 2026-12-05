@@ -15,9 +15,21 @@
   --accent: #e50914;
   --accent-dim: rgba(229, 9, 20, 0.12);
   --warm: #ff1f29;
-  --ok: #4ade80;
-  --warn: #f0b45f;
-  --danger: #ff1f29;
+  --signal-cyan: #22d3ee;
+  --signal-amber: #fbbf24;
+  --signal-magenta: #e879f9;
+  --signal-violet: #8b5cf6;
+  --signal-green: #4ade80;
+  --signal-red: #f87171;
+  --ok: var(--signal-green);
+  --warn: var(--signal-amber);
+  --danger: var(--signal-red);
+  --status-done: var(--signal-cyan);
+  --status-active: var(--signal-amber);
+  --status-blocked: var(--signal-magenta);
+  --status-queued: #a1a1aa;
+  --status-pass: var(--signal-green);
+  --status-fail: var(--signal-red);
   --radius: 0px;
   --maxw: 1140px;
   --sans: "Share Tech Mono", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
@@ -43,7 +55,9 @@ body {
   background-color: var(--bg);
   background-image:
     radial-gradient(900px 460px at 78% -10%, rgba(229, 9, 20, 0.13), transparent 70%),
-    radial-gradient(620px 360px at 6% 2%, rgba(255, 31, 41, 0.05), transparent 72%),
+    radial-gradient(760px 440px at 96% 12%, rgba(34, 211, 238, 0.08), transparent 70%),
+    radial-gradient(560px 340px at 4% 2%, rgba(251, 191, 36, 0.055), transparent 72%),
+    radial-gradient(700px 420px at 18% 92%, rgba(139, 92, 246, 0.045), transparent 72%),
     linear-gradient(180deg, #080808 0%, #0a0a0a 48%, #080808 100%);
   background-repeat: no-repeat;
   color: var(--text);
@@ -191,15 +205,15 @@ kbd {
 .hud::before {
   top: -1px;
   left: -1px;
-  border-top: 1px solid var(--accent);
-  border-left: 1px solid var(--accent);
+  border-top: 1px solid var(--signal-cyan);
+  border-left: 1px solid var(--signal-cyan);
 }
 
 .hud::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 1px solid var(--accent);
-  border-right: 1px solid var(--accent);
+  border-bottom: 1px solid var(--signal-magenta);
+  border-right: 1px solid var(--signal-magenta);
 }
 
 .skip-link {

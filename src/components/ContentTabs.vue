@@ -135,14 +135,14 @@ h2 {
 }
 
 .tab:hover {
-  color: var(--warm);
+  color: var(--signal-cyan);
 }
 
 .tab[data-active='true'] {
-  color: var(--warm);
-  background: var(--accent-dim);
-  border-color: var(--accent);
-  box-shadow: 0 0 14px rgba(229, 9, 20, 0.14);
+  color: var(--signal-cyan);
+  background: rgba(34, 211, 238, 0.1);
+  border-color: var(--signal-cyan);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.16);
 }
 
 .panel {
@@ -190,7 +190,7 @@ h3 {
 }
 
 .bullets li::marker {
-  color: var(--accent);
+  color: var(--signal-cyan);
 }
 
 .code {

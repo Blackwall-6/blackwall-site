@@ -32,6 +32,12 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
           {{ ui.hero.lead }}
         </p>
 
+        <p class="privacy fade-in" style="animation-delay: 0.15s">
+          <span class="privacy-label mono">{{ ui.hero.privacyLabel }}</span>
+          {{ ui.hero.privacy }}
+          <a href="#contribute">{{ ui.hero.privacyLink }}</a>
+        </p>
+
         <ul class="chips fade-in" role="list" style="animation-delay: 0.2s">
           <li class="chip chip-accent">
             {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }}
@@ -54,7 +60,6 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
       <aside class="side">
         <figure class="cover slide-up">
           <img :src="banner" alt="" width="1100" height="1100" fetchpriority="high" />
-          <figcaption class="mono">{{ ui.hero.coverCaption }}</figcaption>
         </figure>
 
         <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
@@ -170,6 +175,31 @@ h1 {
   margin-bottom: 1.6rem;
 }
 
+.privacy {
+  max-width: 58ch;
+  margin: -0.2rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 2px solid var(--status-active);
+  background: rgba(251, 191, 36, 0.06);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.privacy-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--status-active);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.privacy a {
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -192,9 +222,9 @@ h1 {
 }
 
 .chip-accent {
-  color: var(--warm);
-  border-color: rgba(229, 9, 20, 0.55);
-  background: var(--accent-dim);
+  color: var(--status-active);
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.1);
 }
 
 .actions {
@@ -275,15 +305,15 @@ h1 {
 .cover::before {
   top: -1px;
   left: -1px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
+  border-top: 2px solid var(--signal-cyan);
+  border-left: 2px solid var(--signal-cyan);
 }
 
 .cover::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--signal-magenta);
+  border-right: 2px solid var(--signal-magenta);
 }
 
 .cover img {
@@ -291,14 +321,6 @@ h1 {
   width: 100%;
   height: auto;
   filter: contrast(1.04) saturate(1.05);
-}
-
-.cover figcaption {
-  padding: 0.45rem 0.2rem 0.1rem;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--faint);
 }
 
 .panel {
@@ -369,7 +391,7 @@ h1 {
 
 .step {
   font-size: 0.64rem;
-  color: var(--accent);
+  color: var(--signal-cyan);
   letter-spacing: 0.08em;
   padding-top: 0.18rem;
 }

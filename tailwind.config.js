@@ -18,8 +18,24 @@ module.exports = {
         'accent-dim': 'rgba(229, 9, 20, 0.12)',
         warm: '#ff1f29',
         ok: '#4ade80',
-        warn: '#f0b45f',
-        danger: '#ff1f29',
+        warn: '#fbbf24',
+        danger: '#f87171',
+        signal: {
+          cyan: '#22d3ee',
+          amber: '#fbbf24',
+          magenta: '#e879f9',
+          violet: '#8b5cf6',
+          green: '#4ade80',
+          red: '#f87171',
+        },
+        status: {
+          done: 'var(--status-done)',
+          active: 'var(--status-active)',
+          blocked: 'var(--status-blocked)',
+          queued: 'var(--status-queued)',
+          pass: 'var(--status-pass)',
+          fail: 'var(--status-fail)',
+        },
         blackwall: {
           void: '#080808',
           carbon: '#121212',
@@ -33,7 +49,7 @@ module.exports = {
       fontFamily: {
         sans: ['"Share Tech Mono"', '"JetBrains Mono"', '"Cascadia Mono"', 'Consolas', 'monospace'],
         mono: ['"JetBrains Mono"', '"Share Tech Mono"', '"Cascadia Mono"', 'Consolas', 'monospace'],
-        cyber: ['Orbitron', '"Arial Black"', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        display: ['Orbitron', '"Arial Black"', 'Impact', 'Haettenschweiler', 'sans-serif'],
       },
       borderRadius: {
         DEFAULT: '0px',

@@ -7,6 +7,17 @@ defineProps<{
 }>()
 
 const pad = (index: number) => String(index + 1).padStart(2, '0')
+
+const accents = [
+  'var(--signal-cyan)',
+  'var(--signal-amber)',
+  'var(--signal-magenta)',
+  'var(--signal-green)',
+  'var(--signal-red)',
+  'var(--signal-violet)',
+]
+
+const accent = (index: number) => accents[index % accents.length]
 </script>
 
 <template>
@@ -19,7 +30,7 @@ const pad = (index: number) => String(index + 1).padStart(2, '0')
       </header>
 
       <ul class="grid" role="list">
-        <li v-for="(feature, index) in features" :key="feature.title" class="card">
+        <li v-for="(feature, index) in features" :key="feature.title" class="card" :style="{ '--card-accent': accent(index) }">
           <div class="card-top">
             <span class="meta">{{ feature.meta }}</span>
             <span class="index mono" aria-hidden="true">{{ pad(index) }}</span>
@@ -72,6 +83,7 @@ h2 {
   gap: 0.55rem;
   padding: 1.25rem 1.3rem 1.15rem;
   border: 1px solid var(--border);
+  border-top: 2px solid var(--card-accent, var(--signal-cyan));
   border-radius: var(--radius);
   background: linear-gradient(180deg, rgba(23, 23, 23, 0.9), rgba(18, 18, 18, 0.95));
   transition:
@@ -81,8 +93,8 @@ h2 {
 }
 
 .card:hover {
-  border-color: var(--accent);
-  box-shadow: 0 0 20px rgba(229, 9, 20, 0.12);
+  border-color: var(--card-accent, var(--signal-cyan));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 18%, transparent);
   transform: translateY(-2px);
 }
 
@@ -98,16 +110,16 @@ h2 {
   font-size: 0.63rem;
   letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid rgba(229, 9, 20, 0.45);
-  background: var(--accent-dim);
+  color: var(--card-accent, var(--signal-cyan));
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 45%, transparent);
+  background: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 12%, transparent);
   border-radius: 5px;
   padding: 0.16rem 0.42rem;
 }
 
 .index {
   font-size: 0.66rem;
-  color: var(--faint);
+  color: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 70%, var(--faint));
   letter-spacing: 0.1em;
 }
 
@@ -138,8 +150,8 @@ h3 {
 .tag-dot {
   width: 5px;
   height: 5px;
-  background: var(--warm);
-  box-shadow: 0 0 7px rgba(255, 31, 41, 0.8);
+  background: var(--card-accent, var(--signal-cyan));
+  box-shadow: 0 0 7px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 80%, transparent);
 }
 
 @media (max-width: 1000px) {

@@ -19,14 +19,14 @@ const pulseClasses = computed(() => {
 })
 
 const stageFillClass = (state: string) => {
-  if (state === 'done') return 'bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]'
-  if (state === 'active') return 'bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]'
-  return 'bg-border-strong'
+  if (state === 'done') return 'bg-[var(--status-done)]'
+  if (state === 'active') return 'bg-[var(--status-active)]'
+  return 'bg-[var(--status-queued)]'
 }
 
 const stageStateClass = (state: string) => {
-  if (state === 'done') return 'text-accent'
-  if (state === 'active') return 'text-warm'
+  if (state === 'done') return 'text-[var(--status-done)]'
+  if (state === 'active') return 'text-[var(--status-active)]'
   return 'text-faint'
 }
 
@@ -72,6 +72,7 @@ const activePercent = computed(() =>
     ? 0
     : Math.round((props.status.totals.active / props.status.totals.total) * 100),
 )
+const blockedPercent = computed(() => percent(props.status.totals.blocked, props.status.totals.total))
 </script>
 
 <template>
@@ -98,13 +99,15 @@ const activePercent = computed(() =>
         </div>
         <div class="score-bars bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.85rem]">
           <div class="bar relative h-[8px]  bg-[#1e1e1e] overflow-hidden">
-            <span class="fill done absolute inset-y-0 left-0  bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]" :style="{ width: `${overall}%` }"></span>
-            <span class="fill active absolute inset-y-0  bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
+            <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${overall}%` }"></span>
+            <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
+            <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${blockedPercent}%`, left: `${overall + activePercent}%` }"></span>
           </div>
           <ul class="legend flex flex-wrap gap-[1rem] list-none p-0 m-0 text-[0.78rem] text-muted" role="list">
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-accent"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px]  inline-block bg-warm"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px]  inline-block bg-border-strong"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-[var(--status-done)]"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px]  inline-block bg-[var(--status-active)]"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
+            <li class="legend-blocked inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-blocked w-[9px] h-[9px]  inline-block bg-[var(--status-blocked)]"></span>{{ status.totals.blocked }} {{ ui.status.blocked }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px]  inline-block bg-[var(--status-queued)]"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
           </ul>
         </div>
         <div class="ci bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.3rem] border-t border-border" :data-state="ciState">
@@ -130,11 +133,6 @@ const activePercent = computed(() =>
             v-for="stage in status.stages"
             :key="stage.id"
             class="stage relative flex flex-col gap-[0.3rem] p-[0.9rem_0.95rem_1rem] border border-border  bg-panel"
-            :class="{
-              'border-accent/25': stage.state === 'done',
-              'border-warm/50': stage.state === 'active',
-              'bg-[linear-gradient(180deg,_rgba(229_,_9_,_20_,_0.1)_,_var(--panel))]': stage.state === 'active',
-            }"
             :data-state="stage.state"
             :aria-current="stage.state === 'active' ? 'step' : undefined"
           >
@@ -178,11 +176,12 @@ const activePercent = computed(() =>
             <li v-for="track in status.tracks" :key="track.id" class="track p-[0.6rem_0.85rem] border border-border  bg-panel">
               <span class="track-top flex items-baseline justify-between gap-[0.75rem] mb-[0.5rem]">
                 <span class="track-name text-[0.86rem]">{{ ui.status.trackNames[track.id] }}</span>
-                <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}</span>
+                <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}<span v-if="track.blocked > 0" class="track-blocked text-[var(--status-blocked)]"> · {{ track.blocked }} {{ ui.status.blocked }}</span></span>
               </span>
               <span class="bar track-bar h-[6px] relative w-full  bg-[#1e1e1e] overflow-hidden">
-                <span class="fill done absolute inset-y-0 left-0  bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
-                <span class="fill active absolute inset-y-0  bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${percent(track.blocked, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total)}%` }"></span>
               </span>
             </li>
           </ul>
@@ -204,21 +203,29 @@ const activePercent = computed(() =>
 }
 .pulse.bg-ok { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
 .pulse.bg-danger { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14); }
-.pulse.bg-warn { box-shadow: 0 0 0 4px rgba(255, 31, 41, 0.45); }
+.pulse.bg-warn { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2); }
 
+.stage[data-state='done'] {
+  border-color: color-mix(in srgb, var(--status-done) 38%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--status-done) 7%, var(--panel)), var(--panel));
+}
 .stage[data-state='done'] .stage-num,
-.stage[data-state='done'] .stage-state { color: var(--accent); }
+.stage[data-state='done'] .stage-state { color: var(--status-done); }
+
+.stage[data-state='active'] {
+  border-color: color-mix(in srgb, var(--status-active) 55%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--status-active) 8%, var(--panel)), var(--panel));
+}
 .stage[data-state='active']::after {
   content: '';
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
   border-radius: 0;
-  background: linear-gradient(90deg, rgba(229, 9, 20, 0.9), rgba(229, 9, 20, 0.1));
+  background: linear-gradient(90deg, var(--status-active), transparent);
 }
-
 .stage[data-state='active'] .stage-num,
-.stage[data-state='active'] .stage-state { color: var(--warm); }
+.stage[data-state='active'] .stage-state { color: var(--status-active); }
 
 @media (max-width: 1000px) {
   .summary {

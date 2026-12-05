@@ -5,13 +5,17 @@ Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
 Live: https://blackwall-6.github.io/blackwall-site/
 
+The runner core is developed in a private repository. Its contribution flow is
+invite-only via the Blackwall Discord (<https://discord.gg/eeuYhcP3av>); this
+site repository is public and accepts public pull requests.
+
 ## Stack
 
 - Vite 5 + Vue 3 + TypeScript (`vue-tsc` is not used; `tsc --noEmit` covers the
   `.ts` files and Vite compiles the single-file components).
 - No UI framework and no webfonts: one global stylesheet with CSS custom
   properties in `src/styles/base.css`, component styles scoped per component.
-- Visual language: the BLACKWALL cyber-brutalist design system in
+- Visual language: the BLACKWALL industrial security design system in
   `design-system/` (palette, typography, HUD framing, no rounded corners). The
   site uses the system font stacks, so no webfont requests are made.
 - English is the default language. The PT/EN toggle lives in the header and the
@@ -62,7 +66,8 @@ The status section (`src/components/StatusSection.vue`) renders
 - `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
   `main` passed.
 - `tracks` / `totals`: task counts per track, from the task issues
-  (closed = done, open with the `in-progress` label = active, the rest = queued).
+  (closed = done, open with the `blocked` label = blocked, open with the
+  `in-progress` label = active, the rest = queued).
 - `ci`: the last `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: reading a private repository

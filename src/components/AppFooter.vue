@@ -6,7 +6,6 @@ defineProps<{
   license: string
 }>()
 
-const REPO = 'https://github.com/Blackwall-6/blackwall-site'
 const year = new Date().getFullYear()
 </script>
 
@@ -23,12 +22,12 @@ const year = new Date().getFullYear()
 
         <nav class="footer-nav" :aria-label="ui.footer.linksTitle">
           <p class="label">{{ ui.footer.linksTitle }}</p>
-          <a href="#status">{{ ui.nav.status }}</a>
-          <a href="#features">{{ ui.nav.features }}</a>
-          <a href="#content">{{ ui.nav.simple }}</a>
-          <a href="#content">{{ ui.nav.advanced }}</a>
-          <a href="#content">{{ ui.nav.ranking }}</a>
-          <a href="#faq">{{ ui.nav.faq }}</a>
+          <a href="#status" :style="{ '--footer-accent': 'var(--signal-cyan)' }">{{ ui.nav.status }}</a>
+          <a href="#features" :style="{ '--footer-accent': 'var(--signal-amber)' }">{{ ui.nav.features }}</a>
+          <a href="#content" :style="{ '--footer-accent': 'var(--signal-magenta)' }">{{ ui.nav.simple }}</a>
+          <a href="#content" :style="{ '--footer-accent': 'var(--signal-green)' }">{{ ui.nav.advanced }}</a>
+          <a href="#content" :style="{ '--footer-accent': 'var(--signal-violet)' }">{{ ui.nav.ranking }}</a>
+          <a href="#faq" :style="{ '--footer-accent': 'var(--signal-red)' }">{{ ui.nav.faq }}</a>
         </nav>
 
         <div class="meta">
@@ -40,7 +39,7 @@ const year = new Date().getFullYear()
 
       <div class="bottom">
         <p class="muted">© {{ year }} Blackwall · {{ license }}</p>
-        <a class="muted hover:text-accent transition-colors" href="https://discord.gg/eeuYhcP3av" target="_blank" rel="noreferrer noopener">
+        <a class="footer-discord muted" href="https://discord.gg/eeuYhcP3av" target="_blank" rel="noreferrer noopener">
           {{ ui.footer.discord }}
         </a>
       </div>
@@ -50,8 +49,18 @@ const year = new Date().getFullYear()
 
 <style scoped>
 .site-footer {
+  position: relative;
   padding: 3.25rem 0 2.5rem;
   background: linear-gradient(180deg, transparent, rgba(18, 18, 18, 0.8));
+}
+
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, var(--signal-cyan), var(--signal-amber), var(--signal-magenta), var(--signal-violet), var(--signal-red));
+  opacity: 0.7;
 }
 
 .row {
@@ -95,7 +104,7 @@ const year = new Date().getFullYear()
 }
 
 .top-link:hover {
-  color: var(--warm);
+  color: var(--signal-cyan);
   text-decoration: none;
 }
 
@@ -115,12 +124,29 @@ const year = new Date().getFullYear()
   font-size: 0.85rem;
 }
 
+.footer-nav .label {
+  color: var(--signal-cyan);
+}
+
 .footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   color: var(--muted);
+  transition: color 0.05s steps(1);
+}
+
+.footer-nav a::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  background: var(--footer-accent, var(--signal-cyan));
+  box-shadow: 0 0 7px color-mix(in srgb, var(--footer-accent, var(--signal-cyan)) 65%, transparent);
 }
 
 .footer-nav a:hover {
-  color: var(--warm);
+  color: var(--footer-accent, var(--signal-cyan));
 }
 
 .license {
@@ -135,8 +161,16 @@ const year = new Date().getFullYear()
   line-height: 1.6;
 }
 
+.meta .label {
+  color: var(--signal-amber);
+}
+
 .meta .muted {
   margin-top: 0.35rem;
+}
+
+.footer-discord:hover {
+  color: var(--signal-cyan);
 }
 
 .bottom {

@@ -51,20 +51,23 @@ export interface UiStrings {
     faq: string
     features: string
     contribute: string
-    source: string
+    discord: string
     menu: string
     close: string
   }
   a11y: {
     primaryNav: string
     contentTabs: string
+    discord: string
   }
   hero: {
     eyebrow: string
     title: string
     titleAccent: string
     lead: string
-    coverCaption: string
+    privacyLabel: string
+    privacy: string
+    privacyLink: string
     license: string
     stageWord: string
     ofWord: string
@@ -109,6 +112,7 @@ export interface UiStrings {
     ciLastRun: string
     done: string
     active: string
+    blocked: string
     queued: string
     ofTasks: string
     stateLabels: Record<StageState, string>
@@ -118,6 +122,20 @@ export interface UiStrings {
     gateNames: Record<string, { name: string; checks: string }>
     trackNames: Record<TrackId, string>
     snapshotNote: string
+  }
+  contribute: {
+    eyebrow: string
+    title: string
+    intro: string
+    ctaDiscord: string
+    ctaStatus: string
+    stepsTitle: string
+    steps: { title: string; body: string }[]
+    boardTitle: string
+    boardRows: { label: string; value: string }[]
+    boardNote: string
+    rulesTitle: string
+    rules: string[]
   }
   footer: {
     license: string
@@ -133,7 +151,7 @@ export interface StatusData {
   stage: { current: number; total: number }
   stages: { id: number; state: StageState; percent: number }[]
   gates: { id: string; state: GateState }[]
-  tracks: { id: TrackId; done: number; active: number; queued: number; total: number }[]
-  totals: { done: number; active: number; queued: number; total: number }
+  tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
+  totals: { done: number; active: number; queued: number; blocked: number; total: number }
   ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
 }
