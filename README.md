@@ -31,6 +31,25 @@ the default language, the status section data, the tabs, the language toggle, no
 console errors, no failed requests and no horizontal overflow at 390px. It writes
 screenshots to `test-results/`.
 
+## Page structure
+
+One page, sections in this order:
+
+| Section | Component | Data |
+|---|---|---|
+| Sticky header, scroll progress, current-section marker | `AppHeader.vue` | nav labels in `en.ts` / `pt.ts` |
+| Hero, stage chips, four figure cards, pipeline panel | `HeroSection.vue` | `status.json` for the figures |
+| Project status: stage cards with percentages, gates, task progress, CI | `StatusSection.vue` | `status.json` |
+| Six cards describing the runner layers | `FeatureSection.vue` | `features` in `en.ts` / `pt.ts` |
+| Simple / Advanced / Ranking tabs | `ContentTabs.vue` | `tabs` in `en.ts` / `pt.ts` |
+| FAQ accordion | `FaqSection.vue` | `faq` in `en.ts` / `pt.ts` |
+| Contribution band, steps, local commands, rules | `ContributeSection.vue` | `contribute` in `en.ts` / `pt.ts` |
+| Footer with project, contribution and licence links | `AppFooter.vue` | `ui.footer` |
+
+Every string exists twice, once per language. `src/content/types.ts` is the
+contract: adding a field there forces both files to supply it, so the build
+fails on a half-translated change.
+
 ## The status snapshot
 
 The status section (`src/components/StatusSection.vue`) renders
@@ -61,11 +80,27 @@ can be run by hand (`workflow_dispatch`):
 1. `npm ci`, then `npm run build`.
 2. The build fails if `dist/index.html` does not reference `/blackwall-site/`.
 3. `dist/` is uploaded as the Pages artifact and deployed.
+4. On a pull request the same job builds but does not deploy, installs
+   Chromium and runs `npm run verify`, so a broken page is caught before the
+   merge that would publish it.
 
 `dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
 site is served from `https://blackwall-6.github.io/blackwall-site/`, so
 `vite.config.ts` sets `base: '/blackwall-site/'`; changing that base without
 changing the repository name breaks every asset URL.
+
+Pages must stay on **GitHub Actions** as its source (`gh api
+repos/Blackwall-6/blackwall-site/pages` reports `"build_type": "workflow"`). If it
+is switched to "deploy from a branch", Pages publishes the repository root,
+which has no built assets, and the site renders as an empty page with the title
+only. The workflow publishes a build artifact, so the source setting is part of
+the contract.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first pull request. In short:
+open an issue first, one subject per pull request, English, both languages, no
+game data, and `npm run verify` passing before you push.
 
 ## License
 

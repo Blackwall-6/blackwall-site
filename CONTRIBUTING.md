@@ -1,0 +1,93 @@
+# Contributing to blackwall-site
+
+This repository is the public site for Blackwall, the experimental Xbox Series
+X|S title runner for Windows x64. It is a small static site: Vite, Vue 3 and
+TypeScript, one page, two languages, no backend.
+
+Everything here is public. Read this before your first pull request and the
+review will be short.
+
+## Before you write code
+
+Open an issue first, or comment on the one that already describes the work. Say
+what you want to change and why. Scope is agreed before code lands, so a pull
+request does not stall on direction after the work is done.
+
+Good first changes are small and measurable: a content fix, a missing string in
+one of the two languages, an accessibility defect, a check added to
+`scripts/verify-build.mjs`.
+
+## Run the site locally
+
+Node 20 or newer. No secrets and no network access beyond `npm ci`.
+
+```sh
+git clone https://github.com/Blackwall-6/blackwall-site.git
+cd blackwall-site
+npm ci
+npm run dev       # http://localhost:5173/blackwall-site/
+npm run verify    # production build, then headless checks
+```
+
+`npm run verify` is the gate before a pull request. It rebuilds the site, serves
+`dist/` under `/blackwall-site/` (the path GitHub Pages uses) and drives it in
+headless Chromium: default language, status data, tabs, the PT/EN toggle,
+console errors, failed requests and horizontal overflow at 390px. It writes
+screenshots to `test-results/`.
+
+Other commands:
+
+| Command | What it does |
+|---|---|
+| `npm run build` | `tsc`, then `vite build` into `dist/` |
+| `npm run preview` | serves the built `dist/` |
+| `npm run status` | refreshes `src/content/status.json` from the task board and the last CI run |
+
+## What a change has to respect
+
+- **Two languages, always.** Every visible string lives in `src/content/en.ts`
+  and `src/content/pt.ts`. A pull request that adds English without Portuguese
+  is incomplete. English is the default; the toggle must switch every string.
+- **The base path.** `vite.config.ts` sets `base: '/blackwall-site/'` because
+  the site is served from a repository subpath. Asset URLs must keep that
+  prefix, and the workflow fails the build if `dist/index.html` loses it.
+- **No runtime API calls.** The status section reads a committed snapshot. The
+  page must stay static and reproducible: no fetch to GitHub, no trackers, no
+  cookies, no webfonts.
+- **Accessibility.** Keyboard reachable controls, visible focus, a skip link,
+  `aria-*` where a control needs it, and no motion that ignores
+  `prefers-reduced-motion`.
+- **No new dependency without a reason.** The site has three runtime packages.
+  A framework, a CSS library or an icon set is a review conversation, not a
+  default.
+- **Never commit game data.** No retail keys, captures, proprietary Microsoft or
+  Xbox binaries, executable offsets or title logs. This rule has no exception
+  and a commit that breaks it is removed, not amended.
+
+## Pull requests
+
+- Branch from `main`, keep one subject per pull request, and write in English:
+  the title, the description, the commits and the review replies.
+- Describe what you changed, why, and how you checked it. Paste the
+  `npm run verify` result or the relevant part of it.
+- Performance claims need a measurement. A component that switches language
+  needs the measurement attached to the decision.
+- Keep `package-lock.json` in the commit when dependencies move. CI runs
+  `npm ci`, which fails without the lock file.
+- Do not commit `dist/` or `test-results/`: both are generated and ignored.
+
+## Review and merge
+
+Two maintainers review this repository. Either may merge, but nobody merges
+their own pull request, so every change gets a second pair of eyes. Review looks
+at three things: does it do what the issue asked, does it follow the rules
+above, and is the claim in the description backed by what the checks show.
+
+Expect comments about scope before comments about style. A review that finds a
+real defect is worth more than one that agrees, and a substantive review counts
+toward the contributor ranking published on the site.
+
+## Licence
+
+GPL-3.0-or-later, organisation-wide. By opening a pull request you agree that
+your contribution is licensed under the same terms.

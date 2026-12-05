@@ -7,23 +7,28 @@
   "stages": [
     {
       "id": 0,
-      "state": "done"
+      "state": "done",
+      "percent": 100
     },
     {
       "id": 1,
-      "state": "done"
+      "state": "done",
+      "percent": 100
     },
     {
       "id": 2,
-      "state": "active"
+      "state": "active",
+      "percent": 55
     },
     {
       "id": 3,
-      "state": "active"
+      "state": "active",
+      "percent": 20
     },
     {
       "id": 4,
-      "state": "pending"
+      "state": "pending",
+      "percent": 0
     }
   ],
   "gates": [
@@ -44,8 +49,8 @@
     {
       "id": "studies",
       "done": 4,
-      "active": 2,
-      "queued": 1,
+      "active": 3,
+      "queued": 0,
       "total": 7
     },
     {
@@ -72,8 +77,8 @@
   ],
   "totals": {
     "done": 6,
-    "active": 7,
-    "queued": 3,
+    "active": 8,
+    "queued": 2,
     "total": 16
   },
   "ci": {

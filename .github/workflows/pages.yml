@@ -34,8 +34,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Chromium for the site checks
+        if: github.event_name == 'pull_request'
+        run: npx playwright install --with-deps chromium
+
       - name: Build
         run: npm run build
+
+      - name: Run the site checks
+        if: github.event_name == 'pull_request'
+        run: npm run verify
 
       - name: Verify build output
         run: |

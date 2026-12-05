@@ -147,6 +147,26 @@ try {
   const overall = (await page.textContent('.score-value'))?.replace(/\s+/g, '') ?? ''
   check('task totals rendered', /^\d+\/\d+$/.test(overall), overall)
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
+  const stagePercents = await page.locator('.stage .pct-value').allTextContents()
+  check(
+    'stage percentages rendered',
+    stagePercents.length === 5 && stagePercents.every((text) => /^\d+%$/.test(text.trim())),
+    stagePercents.join(','),
+  )
+
+  // Sections added beside the status panel.
+  const featureCards = await page.locator('#features .card').count()
+  check('feature cards rendered', featureCards === 6, String(featureCards))
+  const faqItems = await page.locator('#faq details').count()
+  check('faq items rendered', faqItems === 6, String(faqItems))
+  await page.locator('#faq summary').first().click()
+  const faqOpen = await page.locator('#faq details').first().getAttribute('open')
+  check('faq accordion opens', faqOpen !== null)
+  await page.locator('#faq summary').first().click()
+  const commands = (await page.textContent('#contribute .commands')) ?? ''
+  check('contribution commands shown', commands.includes('npm ci') && commands.includes('npm run verify'))
+  const contributeLinks = await page.locator('#contribute .cta a').count()
+  check('contribution links rendered', contributeLinks === 3, String(contributeLinks))
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''

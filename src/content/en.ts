@@ -102,6 +102,76 @@ export const en: SiteData = {
       ],
     },
   },
+  features: [
+    {
+      meta: 'Stage 1 · Loader',
+      title: 'PE loader',
+      body: 'Reads the title executable, maps its sections where the image expects them, and routes every imported symbol to a host implementation with the same contract.',
+      tag: 'x64 image',
+    },
+    {
+      meta: 'Stage 2 · Memory',
+      title: 'XMem address mapping',
+      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, not just to the runner.',
+      tag: 'measured per title',
+    },
+    {
+      meta: 'Stage 2 · Graphics',
+      title: 'D3D12.X to PC D3D12',
+      body: 'Device, queue and descriptor creation are translated call by call, so the host driver receives an ordinary D3D12 workload with no console-only objects left in it.',
+      tag: 'descriptor contract',
+    },
+    {
+      meta: 'Stage 2 · Shaders',
+      title: 'RDNA2 to DXIL',
+      body: 'Shader containers are decoded, rewritten and handed to the host compiler. The container contract is the fixed reference, so a failure is reproducible.',
+      tag: 'container contract',
+    },
+    {
+      meta: 'Stage 3 · Frame',
+      title: 'PresentX hand-off',
+      body: 'The finished frame is presented on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path.',
+      tag: 'frame time',
+    },
+    {
+      meta: 'Every pull request',
+      title: 'Repository gates',
+      body: 'Three gates run on every pull request and every push to main: G1 hygiene, G2 docs and tasks, G3 scripts. A change that fails a gate never reaches main.',
+      tag: 'G1 · G2 · G3',
+    },
+  ],
+  faq: [
+    {
+      question: 'Is Blackwall an emulator?',
+      answer:
+        'No. The title code is x86-64, the same instruction set the host CPU runs, so it executes natively. Emulating a console CPU would cost performance for no gain. What Blackwall does is translate: console libraries become host libraries, and console graphics calls become PC graphics calls.',
+    },
+    {
+      question: 'Does it run games today?',
+      answer:
+        'Not end to end. Stage 3, the runner core, is open now and is built on the proofs of concept that already closed. The status panel on this page is the honest picture: it is generated from the task board, not written by hand.',
+    },
+    {
+      question: 'Where does the project stand overall?',
+      answer:
+        'Foundation and studies are closed, proofs of concept and core run at the same time, and fidelity and reach has not started. Gates G1 to G3 pass on every change, which is why the numbers above can be trusted.',
+    },
+    {
+      question: 'What is the licence?',
+      answer:
+        'Core code and tooling are GPL-3.0-or-later. The project derives from an existing Xbox compatibility ecosystem, so the copyleft position is settled from the first commit rather than negotiated later.',
+    },
+    {
+      question: 'Are game files or keys part of the project?',
+      answer:
+        'Never. No retail keys, no proprietary Microsoft or Xbox binaries, and no commercial game data live in any repository. The runner works on unpacked titles that the user already owns, and that is a boundary, not a promise.',
+    },
+    {
+      question: 'How current are the numbers on this page?',
+      answer:
+        'They come from a committed snapshot: the last sync date is printed in the status section. One command, npm run status, refreshes it from the task board and the last CI run, so the page never calls the GitHub API while a visitor is reading it.',
+    },
+  ],
   ui: {
     languageName: 'English',
     languageToggle: 'Português',
@@ -112,17 +182,74 @@ export const en: SiteData = {
       simple: 'Simple',
       advanced: 'Advanced',
       ranking: 'Ranking',
+      faq: 'FAQ',
+      contribute: 'Contribute',
       source: 'Source',
     },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
-      title: 'Xbox Series X|S titles, running natively on Windows x64.',
+      title: 'Xbox Series X|S titles,',
+      titleAccent: 'running natively on Windows x64.',
       lead:
         'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
       ofWord: 'of',
       core: 'C++20 core',
+      statStages: 'Stage',
+      statTasks: 'committed tasks',
+      statGates: 'Gates passing',
+      statStack: 'Core stack',
+      statStackValue: 'C++20 · D3D12 · DXIL',
+      scrollHint: 'Current state',
+    },
+    features: {
+      eyebrow: 'Inside the runner',
+      title: 'Six parts, one job each',
+      intro:
+        'Each layer of the runner has a single responsibility and a measured cost. That split is what makes a slow frame attributable instead of mysterious.',
+    },
+    faq: {
+      eyebrow: 'Straight answers',
+      title: 'Questions people ask first',
+      intro: 'The short answers, with the parts that usually get glossed over left in.',
+    },
+    contribute: {
+      eyebrow: 'Contributing',
+      title: 'Help build the runner',
+      intro:
+        'The project is open and reviewed. Scope is agreed before code, every change arrives as a pull request, and the same gates run on it as on the maintainers\' work.',
+      stepsTitle: 'How a change lands',
+      steps: [
+        {
+          title: 'Open an issue first',
+          body: 'Say what you want to change and which stage it serves. Agreeing scope first is why pull requests here do not bounce on direction.',
+        },
+        {
+          title: 'Branch, build, check',
+          body: 'Branch from main, run the site or the tool you touched locally, and keep the change to one subject. Run npm run verify before you push.',
+        },
+        {
+          title: 'Open the pull request',
+          body: 'Write it in English, state what you verified, and attach the evidence the change needs: a measurement for performance work, a test for behaviour.',
+        },
+        {
+          title: 'Review and merge',
+          body: 'Two maintainers review. The author does not merge their own change, and a substantive review counts toward the contributor ranking.',
+        },
+      ],
+      commandsTitle: 'Run the site locally',
+      rulesTitle: 'Rules that are not negotiable',
+      rules: [
+        'GPL-3.0-or-later. Contributions arrive under the same licence.',
+        'Pull requests, commits and review comments in English.',
+        'No game data, retail keys, captures or proprietary binaries in any commit.',
+        'Component-level language changes need a measurement, not a preference.',
+      ],
+      ctaRepo: 'Repository',
+      ctaGuide: 'Contributing guide',
+      ctaIssues: 'Open issues',
+      commandNote: 'Node 20 or newer. The build is offline and reproducible; no secrets are needed.',
     },
     status: {
       title: 'Project status',
@@ -133,6 +260,7 @@ export const en: SiteData = {
         'Stages 2 and 3 are open at the same time: core work started on the proofs of concept that are already closed.',
       gatesTitle: 'Gates',
       gatesNote: 'Run on every pull request and every push to main.',
+      stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote: 'Closed tasks are done; open tasks with an in-progress label are active; the rest are queued.',
       ciTitle: 'Continuous integration',

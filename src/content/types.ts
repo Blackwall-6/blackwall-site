@@ -19,8 +19,22 @@ export interface Section {
   code?: string
 }
 
+export interface Feature {
+  meta: string
+  title: string
+  body: string
+  tag: string
+}
+
+export interface FaqItem {
+  question: string
+  answer: string
+}
+
 export interface SiteData {
   tabs: Record<TabId, TabContent>
+  features: Feature[]
+  faq: FaqItem[]
   ui: UiStrings
 }
 
@@ -34,16 +48,49 @@ export interface UiStrings {
     simple: string
     advanced: string
     ranking: string
+    faq: string
+    contribute: string
     source: string
   }
   hero: {
     eyebrow: string
     title: string
+    titleAccent: string
     lead: string
     license: string
     stageWord: string
     ofWord: string
     core: string
+    statStages: string
+    statTasks: string
+    statGates: string
+    statStack: string
+    statStackValue: string
+    scrollHint: string
+  }
+  features: {
+    eyebrow: string
+    title: string
+    intro: string
+  }
+  faq: {
+    eyebrow: string
+    title: string
+    intro: string
+  }
+  contribute: {
+    eyebrow: string
+    title: string
+    intro: string
+    stepsTitle: string
+    steps: { title: string; body: string }[]
+    commandsTitle: string
+    rulesTitle: string
+    rules: string[]
+    ctaRepo: string
+    ctaGuide: string
+    ctaIssues: string
+    commandNote: string
   }
   status: {
     title: string
@@ -53,6 +100,7 @@ export interface UiStrings {
     stageNote: string
     gatesTitle: string
     gatesNote: string
+    stageProgress: string
     tracksTitle: string
     tracksNote: string
     ciTitle: string
@@ -83,7 +131,7 @@ export interface UiStrings {
 export interface StatusData {
   updated: string
   stage: { current: number; total: number }
-  stages: { id: number; state: StageState }[]
+  stages: { id: number; state: StageState; percent: number }[]
   gates: { id: string; state: GateState }[]
   tracks: { id: TrackId; done: number; active: number; queued: number; total: number }[]
   totals: { done: number; active: number; queued: number; total: number }

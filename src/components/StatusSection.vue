@@ -109,6 +109,12 @@ const activePercent = computed(() =>
           >
             <span class="stage-num">{{ stage.id }}</span>
             <span class="stage-name">{{ ui.status.stageNames[String(stage.id)] }}</span>
+            <span class="stage-pct" :title="`${stage.percent}% ${ui.status.stageProgress}`">
+              <span class="pct-value mono">{{ stage.percent }}%</span>
+              <span class="pct-bar" aria-hidden="true">
+                <span class="pct-fill" :style="{ width: `${stage.percent}%` }"></span>
+              </span>
+            </span>
             <span class="stage-state">{{ ui.status.stateLabels[stage.state] }}</span>
           </li>
         </ol>
@@ -282,11 +288,7 @@ h2 {
 }
 
 .fill.active {
-  background: repeating-linear-gradient(
-    115deg,
-    rgba(238, 178, 100, 0.85) 0 6px,
-    rgba(238, 178, 100, 0.45) 6px 12px
-  );
+  background: linear-gradient(90deg, rgba(238, 178, 100, 0.55), var(--warm));
 }
 
 .legend {
@@ -442,6 +444,46 @@ h3 {
   text-transform: uppercase;
   color: var(--faint);
   margin-top: 0.35rem;
+}
+
+.stage-pct {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.pct-value {
+  font-size: 0.72rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  min-width: 2.4rem;
+}
+
+.pct-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: #182231;
+  overflow: hidden;
+}
+
+.pct-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--border-strong);
+}
+
+.stage[data-state='done'] .pct-fill {
+  background: linear-gradient(90deg, #3fb4e0, var(--accent));
+}
+
+.stage[data-state='active'] .pct-fill {
+  background: linear-gradient(90deg, rgba(238, 178, 100, 0.55), var(--warm));
 }
 
 .stage[data-state='done'] {
