@@ -6,7 +6,6 @@ import StatusSection from './components/StatusSection.vue'
 import FeatureSection from './components/FeatureSection.vue'
 import ContentTabs from './components/ContentTabs.vue'
 import FaqSection from './components/FaqSection.vue'
-import ContributeSection from './components/ContributeSection.vue'
 import AppFooter from './components/AppFooter.vue'
 import { en, pt, status } from './content'
 import type { Lang, TabId } from './content/types'
@@ -83,7 +82,6 @@ function selectTab(tab: TabId) {
       <FeatureSection :ui="ui" :features="data.features" />
       <ContentTabs v-model:active-tab="activeTab" :ui="ui" :data="data" />
       <FaqSection :ui="ui" :items="data.faq" />
-      <ContributeSection :ui="ui" />
     </main>
 
     <AppFooter :ui="ui" :license="LICENSE" />

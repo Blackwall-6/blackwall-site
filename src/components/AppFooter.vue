@@ -31,19 +31,6 @@ const year = new Date().getFullYear()
           <a href="#faq">{{ ui.nav.faq }}</a>
         </nav>
 
-        <nav class="footer-nav" :aria-label="ui.nav.contribute">
-          <p class="label">{{ ui.nav.contribute }}</p>
-          <a href="#contribute">{{ ui.contribute.ctaGuide }}</a>
-          <a :href="`${REPO}/blob/main/CONTRIBUTING.md`" target="_blank" rel="noreferrer noopener">
-            CONTRIBUTING.md
-          </a>
-          <a :href="`${REPO}/issues`" target="_blank" rel="noreferrer noopener">
-            {{ ui.contribute.ctaIssues }}
-          </a>
-          <a :href="REPO" target="_blank" rel="noreferrer noopener">{{ ui.contribute.ctaRepo }}</a>
-          <a href="https://github.com/Blackwall-6" target="_blank" rel="noreferrer noopener">GitHub org</a>
-        </nav>
-
         <div class="meta">
           <p class="label">{{ ui.footer.license }}</p>
           <p class="license">{{ license }}</p>
@@ -53,7 +40,9 @@ const year = new Date().getFullYear()
 
       <div class="bottom">
         <p class="muted">© {{ year }} Blackwall · {{ license }}</p>
-        <p class="muted">{{ ui.footer.built }}</p>
+        <a class="muted hover:text-accent transition-colors" href="https://discord.gg/eeuYhcP3av" target="_blank" rel="noreferrer noopener">
+          {{ ui.footer.discord }}
+        </a>
       </div>
     </div>
   </footer>
