@@ -3,39 +3,75 @@ import type { SiteData } from './types'
 export const pt: SiteData = {
   tabs: {
     simple: {
-      title: 'O que é o Blackwall?',
+      title: 'O que é o Blackwall',
       intro:
-        'O Blackwall é um runner experimental para títulos do Xbox Series X|S no Windows x64. Ele mapeia o código x64 do título para a CPU do host, substitui as bibliotecas do console e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL.',
+        'O Blackwall corre títulos do Xbox Series X|S no Windows x64 sem emular o hardware da consola. Pega no código x64 do próprio título, mapeia-o para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz as chamadas gráficas para os equivalentes de PC.',
       sections: [
         {
           id: 'overview',
-          heading: 'Visão geral',
+          heading: 'Em uma frase',
           paragraphs: [
-            'O Blackwall não emula o hardware do console. Ele traduz chamadas de API do console para equivalentes de PC, executando o código do título nativamente no host.',
-            'O projeto é dividido em estágios: fundação, estudos, PoCs, núcleo (estágio 3) e fidelidade/alcance (estágio 4).',
+            'A consola já traz silício de classe PC: uma CPU x86-64, uma GPU RDNA2 e bibliotecas de sistema assentes em Windows. Emular esse hardware seria lento e inútil, por isso o Blackwall traduz em vez de emular.',
+            'Cada chamada que o título faz a uma biblioteca da consola é encaminhada para um equivalente no computador, e cada shader que o título traz é convertido para uma forma que o driver da GPU do computador aceita.',
+          ],
+          bullets: [
+            'CPU: o código x86-64 do título corre nativamente, mapeado para as threads do computador.',
+            'Bibliotecas: as APIs só da consola são substituídas por implementações locais com o mesmo comportamento.',
+            'Gráficos: as chamadas D3D12.X tornam-se D3D12 de PC, e os contentores de shaders RDNA2 tornam-se DXIL.',
+          ],
+        },
+        {
+          id: 'non-goals',
+          heading: 'O que não faz',
+          paragraphs: [
+            'O âmbito é estreito de propósito, e estes limites fazem parte do desenho, não são uma funcionalidade em falta.',
+          ],
+          bullets: [
+            'Não emula a CPU nem o hardware da consola.',
+            'Não ajuda a encontrar nem a obter jogos: o runner recebe títulos já descompactados que o utilizador possui.',
+            'Não inclui dados de jogo, chaves de varejo ou binários proprietários em nenhum repositório do projeto.',
           ],
         },
         {
           id: 'license',
           heading: 'Licença',
           paragraphs: [
-            'O código do núcleo é licenciado sob GPL-3.0-or-later.',
-            'Não são incluídas chaves de varejo, binários proprietários da Microsoft/Xbox ou dados de jogo comerciais.',
+            'O código do núcleo está licenciado sob GPL-3.0-or-later, para que qualquer derivação futura do ecossistema de compatibilidade Xbox existente esteja conforme desde o primeiro commit.',
+            'Não são incluídas chaves de varejo, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em nenhuma parte do projeto.',
           ],
         },
       ],
     },
     advanced: {
-      title: 'Detalhes técnicos',
+      title: 'Como funciona por dentro',
       intro:
-        'O núcleo do Blackwall é escrito em C++20 (base ScarlettX) e inclui carregador PE, tradução de descritores, tradução de shaders RDNA2 → DXIL, mapeamento de memória XMem e tradução de camada D3D12.X.',
+        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later. Inclui um carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL, mapeamento de memória XMem e a camada de tradução de D3D12.X para D3D12 de PC.',
       sections: [
         {
-          id: 'architecture',
-          heading: 'Arquitetura',
+          id: 'pipeline',
+          heading: 'O percurso de um frame',
           paragraphs: [
-            'Estágio 2: PoCs de tradutor de shader, mapeamento de endereço XMem, tradução de descritores e instrumentação de fila de comando.',
-            'Estágio 3: núcleo do runner em C++ (setup, carregador PE, camada D3D12.X, integração XMem).',
+            'O trabalho divide-se entre o carregador, a camada de memória e a camada gráfica. Cada peça tem uma função e um custo medido, para que um frame lento possa ser atribuído a uma delas.',
+          ],
+          code: `title.exe (x64, GDK)\n  |\n  +-- Carregador PE ... mapeia secções, encaminha imports\n  +-- XMem ............ endereço do jogo -> endereço do host\n  +-- Camada D3D12.X .. device, filas, descritores\n  |     |\n  |     +-- Shaders RDNA2 --> DXIL\n  |     +-- D3D12 de PC ---> driver da GPU\n  |\n  +-- PresentX ........ entrega do frame`,
+        },
+        {
+          id: 'architecture',
+          heading: 'Etapas do trabalho',
+          paragraphs: [],
+          bullets: [
+            'Etapa 1, estudos: comportamento do XCL, superfície D3D12.X e contentores de shaders RDNA2, cada um fechado com um nível de evidência.',
+            'Etapa 2, provas de conceito: tradutor de shaders, mapeamento de endereços XMem, tradução de descritores e instrumentação de filas de comando, cada uma atrás do seu interruptor e da sua métrica.',
+            'Etapa 3, núcleo: o runner em si, em C++20 com CMake, construído sobre a evidência da etapa 2.',
+            'Etapa 4, fidelidade e alcance: mais títulos, tempo de frame, caches e arranque a quente, medidos por título.',
+          ],
+        },
+        {
+          id: 'method',
+          heading: 'Como entram as alterações',
+          paragraphs: [
+            'Tudo entra por pull request com âmbito fechado, e as verificações do repositório correm em cada pull request e em cada push para a main: a G1 procura caminhos pessoais e extensões de binários ou dados de jogo proibidas, a G2 valida o cabeçalho das tarefas e as ligações relativas, a G3 verifica a sintaxe dos scripts de automação.',
+            'Outra linguagem além de C++ é permitida por componente, mas só com uma medição anexada à decisão.',
           ],
         },
       ],
@@ -43,35 +79,230 @@ export const pt: SiteData = {
     ranking: {
       title: 'Ranking de contribuidores',
       intro:
-        'Contribuidores ranqueados por impacto técnico no núcleo do runner.',
+        'O ranking mede impacto técnico no núcleo do runner, não o número de commits. Cada alteração integrada é pontuada pelo quanto do runner desbloqueia, e cada revisão vale meio ponto.',
       sections: [
         {
-          id: 'contributors',
-          heading: 'Contribuidores',
+          id: 'how-it-works',
+          heading: 'Como a pontuação é construída',
           paragraphs: [
-            'O ranking é calculado automaticamente a partir de dados externos.',
-            'Veja scripts/ranking.mjs para detalhes do cálculo.',
+            'As pontuações vêm do registo de revisão das alterações integradas. O impacto é a pontuação da alteração mais meio ponto por revisão substantiva, e a tabela é publicada nesta página quando o processo tiver dados suficientes para ser útil.',
+          ],
+          bullets: [
+            'Conta o impacto revisto; o volume de alterações não conta.',
+            'A pontuação é recalculada a partir de dados externos, nunca editada à mão.',
+          ],
+        },
+        {
+          id: 'current-state',
+          heading: 'Estado atual',
+          paragraphs: [
+            'O projeto está na etapa do núcleo, por isso o ranking ainda não está publicado. Enquanto o primeiro título não chegar a um frame, o painel de estado acima é o retrato honesto de onde o trabalho está.',
           ],
         },
       ],
     },
   },
-  languages: {
-    pt: {
-      simpleTab: 'Simples',
-      advancedTab: 'Avançado',
-      rankingTab: 'Ranking',
-      languageToggle: 'English',
-      projectName: 'Blackwall',
-      projectTagline: 'Xbox Series X|S title runner for Windows x64',
+  features: [
+    {
+      meta: 'Etapa 1 · Carregador',
+      title: 'Carregador PE',
+      body: 'Lê o executável do título, mapeia as secções onde a imagem as espera e encaminha cada símbolo importado para uma implementação local com o mesmo contrato.',
+      tag: 'imagem x64',
     },
-    en: {
-      simpleTab: 'Simple',
-      advancedTab: 'Advanced',
-      rankingTab: 'Ranking',
-      languageToggle: 'Português',
-      projectName: 'Blackwall',
-      projectTagline: 'Xbox Series X|S title runner for Windows x64',
+    {
+      meta: 'Etapa 2 · Memória',
+      title: 'Mapeamento de endereços XMem',
+      body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, não só para o runner.',
+      tag: 'medido por título',
+    },
+    {
+      meta: 'Etapa 2 · Gráficos',
+      title: 'D3D12.X para D3D12 de PC',
+      body: 'A criação de dispositivo, fila e descritores é traduzida chamada a chamada, por isso o driver recebe trabalho D3D12 comum, sem objetos que só existem na consola.',
+      tag: 'contrato de descritores',
+    },
+    {
+      meta: 'Etapa 2 · Shaders',
+      title: 'RDNA2 para DXIL',
+      body: 'Os contentores de shaders são descodificados, reescritos e entregues ao compilador do computador. O contrato do contentor é a referência fixa, para que uma falha seja reproduzível.',
+      tag: 'contrato do contentor',
+    },
+    {
+      meta: 'Etapa 3 · Frame',
+      title: 'Entrega em PresentX',
+      body: 'O frame terminado é apresentado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU.',
+      tag: 'tempo de frame',
+    },
+    {
+      meta: 'Em cada pull request',
+      title: 'Verificações do repositório',
+      body: 'Três verificações correm em cada pull request e em cada push para a main: G1 higiene, G2 documentação e tarefas, G3 scripts. Uma alteração que falhe uma verificação não chega à main.',
+      tag: 'G1 · G2 · G3',
+    },
+  ],
+  faq: [
+    {
+      question: 'O Blackwall é um emulador?',
+      answer:
+        'Não. O código do título é x86-64, o mesmo conjunto de instruções da CPU do computador, por isso corre nativamente. Emular uma CPU de consola custaria desempenho sem ganho. O Blackwall traduz: bibliotecas da consola tornam-se bibliotecas locais e chamadas gráficas da consola tornam-se chamadas gráficas de PC.',
+    },
+    {
+      question: 'Já corre jogos?',
+      answer:
+        'Ainda não de ponta a ponta. A etapa 3, o núcleo do runner, está aberta agora e é construída sobre as provas de conceito já fechadas. O painel de estado desta página é o retrato honesto: é gerado a partir do quadro de tarefas, não escrito à mão.',
+    },
+    {
+      question: 'Onde está o projeto no conjunto?',
+      answer:
+        'A fundação e os estudos estão fechados, as provas de conceito e o núcleo correm ao mesmo tempo, e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração, e é por isso que os números acima merecem confiança.',
+    },
+    {
+      question: 'Qual é a licença?',
+      answer:
+        'O código do núcleo e as ferramentas são GPL-3.0-or-later. O projeto deriva de um ecossistema de compatibilidade Xbox já existente, por isso a posição de copyleft fica resolvida no primeiro commit em vez de ser negociada mais tarde.',
+    },
+    {
+      question: 'Ficheiros de jogos ou chaves fazem parte do projeto?',
+      answer:
+        'Nunca. Não há chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em repositório algum. O runner trabalha sobre títulos já descompactados que o utilizador possui, e essa é uma fronteira, não uma promessa.',
+    },
+    {
+      question: 'Qual é a idade destes números?',
+      answer:
+        'Vêm de um retrato guardado no repositório: a data da última sincronização está impressa na secção de estado. Um comando, npm run status, atualiza-o a partir do quadro de tarefas e da última execução de CI, por isso a página nunca chama a API do GitHub enquanto alguém a lê.',
+    },
+  ],
+  ui: {
+    languageName: 'Português',
+    languageToggle: 'English',
+    skipTo: 'Saltar para o estado do projeto',
+    contentEyebrow: 'O projeto',
+    nav: {
+      status: 'Estado',
+      simple: 'Simples',
+      advanced: 'Avançado',
+      ranking: 'Ranking',
+      faq: 'Perguntas',
+      contribute: 'Contribuir',
+      features: 'Camadas do runner',
+      source: 'Código',
+    },
+    hero: {
+      eyebrow: 'Runner experimental de títulos · Windows x64',
+      title: 'Títulos do Xbox Series X|S,',
+      titleAccent: 'a correr nativamente no Windows x64.',
+      lead:
+        'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola.',
+      license: 'GPL-3.0-or-later',
+      stageWord: 'Etapa',
+      ofWord: 'de',
+      core: 'Núcleo em C++20',
+      statStages: 'Etapa',
+      statTasks: 'tarefas fechadas',
+      statGates: 'Verificações a passar',
+      statStack: 'Stack do núcleo',
+      statStackValue: 'C++20 · D3D12 · DXIL',
+      scrollHint: 'Estado atual',
+    },
+    features: {
+      eyebrow: 'Dentro do runner',
+      title: 'Seis partes, um trabalho cada',
+      intro:
+        'Cada camada do runner tem uma responsabilidade e um custo medido. É essa divisão que torna um frame lento atribuível em vez de misterioso.',
+    },
+    faq: {
+      eyebrow: 'Respostas diretas',
+      title: 'Perguntas que aparecem primeiro',
+      intro: 'As respostas curtas, com a parte que costuma ficar de fora incluída.',
+    },
+    contribute: {
+      eyebrow: 'Contribuir',
+      title: 'Ajuda a construir o runner',
+      intro:
+        'O projeto é aberto e revisto. O âmbito acorda-se antes do código, cada alteração chega como pull request e as mesmas verificações correm sobre ela como sobre o trabalho dos maintainers.',
+      stepsTitle: 'Como uma alteração entra',
+      steps: [
+        {
+          title: 'Abre primeiro uma issue',
+          body: 'Diz o que queres mudar e a que etapa serve. Acordar o âmbito primeiro é a razão pela qual os pull requests aqui não voltam atrás por falta de direção.',
+        },
+        {
+          title: 'Ramo, build, verificação',
+          body: 'Parte da main, corre localmente o site ou a ferramenta que tocaste e mantém a alteração num só assunto. Corre npm run verify antes de fazer push.',
+        },
+        {
+          title: 'Abre o pull request',
+          body: 'Escreve em inglês, diz o que verificaste e junta a prova que a alteração exige: uma medição para desempenho, um teste para comportamento.',
+        },
+        {
+          title: 'Revisão e merge',
+          body: 'Dois maintainers revêem. O autor não faz merge da sua própria alteração, e uma revisão substantiva conta para o ranking de contribuidores.',
+        },
+      ],
+      commandsTitle: 'Correr o site localmente',
+      rulesTitle: 'Regras que não são negociáveis',
+      rules: [
+        'GPL-3.0-or-later. As contribuições chegam sob a mesma licença.',
+        'Pull requests, commits e comentários de revisão em inglês.',
+        'Sem dados de jogos, chaves de retalho, capturas ou binários proprietários em nenhum commit.',
+        'Mudar a linguagem de um componente exige uma medição, não uma preferência.',
+      ],
+      ctaRepo: 'Repositório',
+      ctaGuide: 'Guia de contribuição',
+      ctaIssues: 'Issues abertas',
+      commandNote: 'Node 20 ou mais recente. A build é offline e reproduzível; não precisa de segredos.',
+    },
+    status: {
+      title: 'Estado do projeto',
+      intro: 'Etapas, verificações do repositório e progresso das tarefas, retirados do quadro de tarefas e da última execução de CI.',
+      updated: 'Retrato atualizado a',
+      stageTitle: 'Etapas',
+      stageNote:
+        'As etapas 2 e 3 estão abertas ao mesmo tempo: o trabalho do núcleo começou sobre as provas de conceito já fechadas.',
+      gatesTitle: 'Verificações',
+      gatesNote: 'Correm em cada pull request e em cada push para a main.',
+      stageProgress: 'progresso',
+      tracksTitle: 'Progresso das tarefas',
+      tracksNote: 'Tarefas fechadas estão concluídas; abertas com etiqueta in-progress estão ativas; as restantes estão em fila.',
+      ciTitle: 'Integração contínua',
+      ciSuccess: 'A passar',
+      ciFailure: 'A falhar',
+      ciUnknown: 'Sem resultado',
+      ciLastRun: 'Última execução',
+      done: 'concluídas',
+      active: 'ativas',
+      queued: 'em fila',
+      ofTasks: 'tarefas',
+      stateLabels: { done: 'Concluída', active: 'Em curso', pending: 'Não iniciada' },
+      gateLabels: { pass: 'A passar', fail: 'A falhar', unknown: 'Desconhecido' },
+      runLabels: { success: 'A passar', failure: 'A falhar', running: 'A correr', unknown: 'Desconhecido' },
+      stageNames: {
+        '0': 'Fundação',
+        '1': 'Estudos',
+        '2': 'Provas de conceito',
+        '3': 'Núcleo',
+        '4': 'Fidelidade e alcance',
+      },
+      gateNames: {
+        G1: { name: 'Higiene', checks: 'Sem caminhos pessoais nem binários proibidos nos ficheiros versionados' },
+        G2: { name: 'Documentação e tarefas', checks: 'Cabeçalho das tarefas válido e ligações relativas a resolver' },
+        G3: { name: 'Scripts', checks: 'Verificação de sintaxe da automação do repositório' },
+      },
+      trackNames: {
+        studies: 'Estudos',
+        pocs: 'Provas de conceito',
+        core: 'Núcleo do runner',
+        bench: 'Benchmark',
+      },
+      snapshotNote:
+        'Um retrato versionado: a página nunca chama a API do GitHub em execução, e os números são atualizados a partir do quadro de tarefas com um comando.',
+    },
+    footer: {
+      license: 'Licença',
+      licenseNote: 'Código do núcleo e ferramentas, para toda a organização.',
+      built: 'Site estático construído com Vite, Vue e TypeScript. Sem rastreadores, sem cookies.',
+      linksTitle: 'Projeto',
+      backToTop: 'Voltar ao topo',
     },
   },
 }

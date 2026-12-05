@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -10,14 +13,13 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    # Runs on every pull request too, so a broken build is caught before the
+    # merge that would publish it.
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,17 +34,47 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Chromium for the site checks
+        if: github.event_name == 'pull_request'
+        run: npx playwright install --with-deps chromium
+
       - name: Build
         run: npm run build
 
+      - name: Run the site checks
+        if: github.event_name == 'pull_request'
+        run: npm run verify
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html || { echo "dist/index.html missing"; exit 1; }
+          test -f dist/.nojekyll || { echo "dist/.nojekyll missing"; exit 1; }
+          grep -q '/blackwall-site/assets/' dist/index.html || {
+            echo "dist/index.html does not reference the /blackwall-site/ base path"; exit 1;
+          }
+          grep -q 'lang="en"' dist/index.html || {
+            echo "dist/index.html does not declare the English default"; exit 1;
+          }
+          ls -l dist dist/assets
+
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
 
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

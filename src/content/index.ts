@@ -1,3 +1,4 @@
 export { pt } from './pt'
 export { en } from './en'
-export type { SiteData } from './types'
+export { default as status } from './status.json'
+export type { SiteData, StatusData, Lang, TabId, TrackId } from './types'

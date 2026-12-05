@@ -3,39 +3,75 @@ import type { SiteData } from './types'
 export const en: SiteData = {
   tabs: {
     simple: {
-      title: 'What is Blackwall?',
+      title: 'What Blackwall is',
       intro:
-        'Blackwall is an experimental runner for Xbox Series X|S titles on Windows x64. It maps title x64 code to the host CPU, replaces console libraries, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL.',
+        'Blackwall runs Xbox Series X|S titles on Windows x64 without emulating console hardware. It takes the title\'s own x64 code, maps it onto the host CPU, replaces the console libraries Windows does not have, and translates the graphics calls to their PC equivalents.',
       sections: [
         {
           id: 'overview',
-          heading: 'Overview',
+          heading: 'One sentence',
           paragraphs: [
-            'Blackwall does not emulate console hardware. It translates console API calls to PC equivalents, running title code natively on the host.',
-            'The project is divided into stages: foundation, studies, PoCs, core (stage 3) and fidelity/reach (stage 4).',
+            'The console already ships PC-class silicon: an x86-64 CPU, an RDNA2 GPU, and Windows-based system libraries. Emulating that hardware would be slow and pointless, so Blackwall translates instead of emulating.',
+            'Every call the title makes to a console library is routed to an equivalent on the host, and every shader the title ships is converted to a form the host GPU driver accepts.',
+          ],
+          bullets: [
+            'CPU: the title\'s x86-64 code runs natively, mapped onto the host threads.',
+            'Libraries: console-only APIs are replaced by host implementations that behave the same way.',
+            'Graphics: D3D12.X calls become PC D3D12, and RDNA2 shader containers become DXIL.',
+          ],
+        },
+        {
+          id: 'non-goals',
+          heading: 'What it will not do',
+          paragraphs: [
+            'The scope is deliberately narrow, and these limits are part of the design rather than a missing feature.',
+          ],
+          bullets: [
+            'No emulation of console CPU or console hardware.',
+            'No help finding or obtaining games: the runner takes unpacked titles the user already owns.',
+            'No game data, retail keys or proprietary binaries in any repository of the project.',
           ],
         },
         {
           id: 'license',
           heading: 'License',
           paragraphs: [
-            'Core code is licensed under GPL-3.0-or-later.',
-            'No retail keys, proprietary Microsoft/Xbox binaries, or commercial game data are included.',
+            'Core code is licensed under GPL-3.0-or-later, so any future derivation from the existing Xbox compatibility ecosystem is compliant from the first commit.',
+            'No retail keys, proprietary Microsoft or Xbox binaries, or commercial game data are included anywhere in the project.',
           ],
         },
       ],
     },
     advanced: {
-      title: 'Technical details',
+      title: 'How it works inside',
       intro:
-        'The Blackwall core is written in C++20 (ScarlettX base) and includes a PE loader, descriptor translation, RDNA2 → DXIL shader translation, XMem memory mapping, and D3D12.X translation layer.',
+        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later. It carries a PE loader, descriptor translation, an RDNA2 to DXIL shader path, XMem memory mapping, and the D3D12.X to PC D3D12 translation layer.',
       sections: [
         {
-          id: 'architecture',
-          heading: 'Architecture',
+          id: 'pipeline',
+          heading: 'The path of one frame',
           paragraphs: [
-            'Stage 2: PoCs for shader translator, XMem address mapping, descriptor translation, and command queue instrumentation.',
-            'Stage 3: C++ core runner (setup, PE loader, D3D12.X layer, XMem integration).',
+            'Work is split between the loader, the memory layer and the graphics layer. Each piece has one job and a measured cost, so a slow frame can be attributed to one of them.',
+          ],
+          code: `title.exe (x64, GDK)\n  |\n  +-- PE loader ....... map sections, route imports\n  +-- XMem ............ game address -> host address\n  +-- D3D12.X layer ... device, queues, descriptors\n  |     |\n  |     +-- RDNA2 shaders --> DXIL\n  |     +-- PC D3D12 ------> host GPU driver\n  |\n  +-- PresentX ........ frame hand-off`,
+        },
+        {
+          id: 'architecture',
+          heading: 'Stages of the work',
+          paragraphs: [],
+          bullets: [
+            'Stage 1, studies: XCL behaviour, the D3D12.X surface, and RDNA2 shader containers, each closed with an evidence level.',
+            'Stage 2, proofs of concept: shader translator, XMem address mapping, descriptor translation, command queue instrumentation, each behind its own switch and metric.',
+            'Stage 3, core: the runner itself, in C++20 with CMake, built on the stage 2 evidence.',
+            'Stage 4, fidelity and reach: more titles, frame time, caches and warm-up, measured per title.',
+          ],
+        },
+        {
+          id: 'method',
+          heading: 'How changes land',
+          paragraphs: [
+            'Everything goes through a pull request with closed scope, and repository gates run on every pull request and every push to main: G1 checks for personal paths and forbidden binary or game-asset extensions, G2 validates task front matter and relative links, G3 syntax-checks the automation scripts.',
+            'A language other than C++ is allowed per component, but only with a measurement attached to the decision.',
           ],
         },
       ],
@@ -43,35 +79,230 @@ export const en: SiteData = {
     ranking: {
       title: 'Contributor ranking',
       intro:
-        'Contributors ranked by technical impact on the runner core.',
+        'The ranking scores technical impact on the runner core, not commit count. Each merged change is scored on how much of the runner it unblocks, and reviews weigh in at half a point each.',
       sections: [
         {
-          id: 'contributors',
-          heading: 'Contributors',
+          id: 'how-it-works',
+          heading: 'How the score is built',
           paragraphs: [
-            'The ranking is calculated automatically from external data.',
-            'See scripts/ranking.mjs for calculation details.',
+            'Scores come from the review record of merged changes. Impact is the change score plus half a point per substantive review, and the table is published on this page once the pipeline has enough data to be meaningful.',
+          ],
+          bullets: [
+            'Reviewed impact counts; drive-by volume does not.',
+            'The score is recomputed from external data, never edited by hand.',
+          ],
+        },
+        {
+          id: 'current-state',
+          heading: 'Current state',
+          paragraphs: [
+            'The project is in its core stage, so the ranking is not published yet. Until the first title reaches a frame, the project status panel above is the honest picture of where the work stands.',
           ],
         },
       ],
     },
   },
-  languages: {
-    pt: {
-      simpleTab: 'Simples',
-      advancedTab: 'Avançado',
-      rankingTab: 'Ranking',
-      languageToggle: 'English',
-      projectName: 'Blackwall',
-      projectTagline: 'Xbox Series X|S title runner for Windows x64',
+  features: [
+    {
+      meta: 'Stage 1 · Loader',
+      title: 'PE loader',
+      body: 'Reads the title executable, maps its sections where the image expects them, and routes every imported symbol to a host implementation with the same contract.',
+      tag: 'x64 image',
     },
-    en: {
-      simpleTab: 'Simple',
-      advancedTab: 'Advanced',
-      rankingTab: 'Ranking',
-      languageToggle: 'Português',
-      projectName: 'Blackwall',
-      projectTagline: 'Xbox Series X|S title runner for Windows x64',
+    {
+      meta: 'Stage 2 · Memory',
+      title: 'XMem address mapping',
+      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, not just to the runner.',
+      tag: 'measured per title',
+    },
+    {
+      meta: 'Stage 2 · Graphics',
+      title: 'D3D12.X to PC D3D12',
+      body: 'Device, queue and descriptor creation are translated call by call, so the host driver receives an ordinary D3D12 workload with no console-only objects left in it.',
+      tag: 'descriptor contract',
+    },
+    {
+      meta: 'Stage 2 · Shaders',
+      title: 'RDNA2 to DXIL',
+      body: 'Shader containers are decoded, rewritten and handed to the host compiler. The container contract is the fixed reference, so a failure is reproducible.',
+      tag: 'container contract',
+    },
+    {
+      meta: 'Stage 3 · Frame',
+      title: 'PresentX hand-off',
+      body: 'The finished frame is presented on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path.',
+      tag: 'frame time',
+    },
+    {
+      meta: 'Every pull request',
+      title: 'Repository gates',
+      body: 'Three gates run on every pull request and every push to main: G1 hygiene, G2 docs and tasks, G3 scripts. A change that fails a gate never reaches main.',
+      tag: 'G1 · G2 · G3',
+    },
+  ],
+  faq: [
+    {
+      question: 'Is Blackwall an emulator?',
+      answer:
+        'No. The title code is x86-64, the same instruction set the host CPU runs, so it executes natively. Emulating a console CPU would cost performance for no gain. What Blackwall does is translate: console libraries become host libraries, and console graphics calls become PC graphics calls.',
+    },
+    {
+      question: 'Does it run games today?',
+      answer:
+        'Not end to end. Stage 3, the runner core, is open now and is built on the proofs of concept that already closed. The status panel on this page is the honest picture: it is generated from the task board, not written by hand.',
+    },
+    {
+      question: 'Where does the project stand overall?',
+      answer:
+        'Foundation and studies are closed, proofs of concept and core run at the same time, and fidelity and reach has not started. Gates G1 to G3 pass on every change, which is why the numbers above can be trusted.',
+    },
+    {
+      question: 'What is the licence?',
+      answer:
+        'Core code and tooling are GPL-3.0-or-later. The project derives from an existing Xbox compatibility ecosystem, so the copyleft position is settled from the first commit rather than negotiated later.',
+    },
+    {
+      question: 'Are game files or keys part of the project?',
+      answer:
+        'Never. No retail keys, no proprietary Microsoft or Xbox binaries, and no commercial game data live in any repository. The runner works on unpacked titles that the user already owns, and that is a boundary, not a promise.',
+    },
+    {
+      question: 'How current are the numbers on this page?',
+      answer:
+        'They come from a committed snapshot: the last sync date is printed in the status section. One command, npm run status, refreshes it from the task board and the last CI run, so the page never calls the GitHub API while a visitor is reading it.',
+    },
+  ],
+  ui: {
+    languageName: 'English',
+    languageToggle: 'Português',
+    skipTo: 'Skip to project status',
+    contentEyebrow: 'The project',
+    nav: {
+      status: 'Status',
+      simple: 'Simple',
+      advanced: 'Advanced',
+      ranking: 'Ranking',
+      faq: 'FAQ',
+      contribute: 'Contribute',
+      features: 'Runner layers',
+      source: 'Source',
+    },
+    hero: {
+      eyebrow: 'Experimental title runner · Windows x64',
+      title: 'Xbox Series X|S titles,',
+      titleAccent: 'running natively on Windows x64.',
+      lead:
+        'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
+      license: 'GPL-3.0-or-later',
+      stageWord: 'Stage',
+      ofWord: 'of',
+      core: 'C++20 core',
+      statStages: 'Stage',
+      statTasks: 'committed tasks',
+      statGates: 'Gates passing',
+      statStack: 'Core stack',
+      statStackValue: 'C++20 · D3D12 · DXIL',
+      scrollHint: 'Current state',
+    },
+    features: {
+      eyebrow: 'Inside the runner',
+      title: 'Six parts, one job each',
+      intro:
+        'Each layer of the runner has a single responsibility and a measured cost. That split is what makes a slow frame attributable instead of mysterious.',
+    },
+    faq: {
+      eyebrow: 'Straight answers',
+      title: 'Questions people ask first',
+      intro: 'The short answers, with the parts that usually get glossed over left in.',
+    },
+    contribute: {
+      eyebrow: 'Contributing',
+      title: 'Help build the runner',
+      intro:
+        'The project is open and reviewed. Scope is agreed before code, every change arrives as a pull request, and the same gates run on it as on the maintainers\' work.',
+      stepsTitle: 'How a change lands',
+      steps: [
+        {
+          title: 'Open an issue first',
+          body: 'Say what you want to change and which stage it serves. Agreeing scope first is why pull requests here do not bounce on direction.',
+        },
+        {
+          title: 'Branch, build, check',
+          body: 'Branch from main, run the site or the tool you touched locally, and keep the change to one subject. Run npm run verify before you push.',
+        },
+        {
+          title: 'Open the pull request',
+          body: 'Write it in English, state what you verified, and attach the evidence the change needs: a measurement for performance work, a test for behaviour.',
+        },
+        {
+          title: 'Review and merge',
+          body: 'Two maintainers review. The author does not merge their own change, and a substantive review counts toward the contributor ranking.',
+        },
+      ],
+      commandsTitle: 'Run the site locally',
+      rulesTitle: 'Rules that are not negotiable',
+      rules: [
+        'GPL-3.0-or-later. Contributions arrive under the same licence.',
+        'Pull requests, commits and review comments in English.',
+        'No game data, retail keys, captures or proprietary binaries in any commit.',
+        'Component-level language changes need a measurement, not a preference.',
+      ],
+      ctaRepo: 'Repository',
+      ctaGuide: 'Contributing guide',
+      ctaIssues: 'Open issues',
+      commandNote: 'Node 20 or newer. The build is offline and reproducible; no secrets are needed.',
+    },
+    status: {
+      title: 'Project status',
+      intro: 'Stages, repository gates and task progress, taken from the task board and the last CI run.',
+      updated: 'Snapshot updated',
+      stageTitle: 'Stages',
+      stageNote:
+        'Stages 2 and 3 are open at the same time: core work started on the proofs of concept that are already closed.',
+      gatesTitle: 'Gates',
+      gatesNote: 'Run on every pull request and every push to main.',
+      stageProgress: 'progress',
+      tracksTitle: 'Task progress',
+      tracksNote: 'Closed tasks are done; open tasks with an in-progress label are active; the rest are queued.',
+      ciTitle: 'Continuous integration',
+      ciSuccess: 'Passing',
+      ciFailure: 'Failing',
+      ciUnknown: 'Not reported yet',
+      ciLastRun: 'Last run',
+      done: 'done',
+      active: 'active',
+      queued: 'queued',
+      ofTasks: 'tasks',
+      stateLabels: { done: 'Done', active: 'In progress', pending: 'Not started' },
+      gateLabels: { pass: 'Passing', fail: 'Failing', unknown: 'Unknown' },
+      runLabels: { success: 'Passing', failure: 'Failing', running: 'Running', unknown: 'Unknown' },
+      stageNames: {
+        '0': 'Foundation',
+        '1': 'Studies',
+        '2': 'Proofs of concept',
+        '3': 'Core',
+        '4': 'Fidelity and reach',
+      },
+      gateNames: {
+        G1: { name: 'Hygiene', checks: 'No personal paths or forbidden binary assets in tracked files' },
+        G2: { name: 'Docs and tasks', checks: 'Valid task front matter and resolving relative links' },
+        G3: { name: 'Scripts', checks: 'Syntax check on the repository automation' },
+      },
+      trackNames: {
+        studies: 'Studies',
+        pocs: 'Proofs of concept',
+        core: 'Core runner',
+        bench: 'Benchmark',
+      },
+      snapshotNote:
+        'A committed snapshot: the page never calls the GitHub API at runtime, and the numbers are refreshed from the task board with one command.',
+    },
+    footer: {
+      license: 'License',
+      licenseNote: 'Core code and tooling, org-wide.',
+      built: 'Static site built with Vite, Vue and TypeScript. No trackers, no cookies.',
+      linksTitle: 'Project',
+      backToTop: 'Back to top',
     },
   },
 }

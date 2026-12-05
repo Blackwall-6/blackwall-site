@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output (published by the Pages workflow, never committed)
+dist/
+dist-ssr/
+.vite/
+
+# Local env and editor files
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Test output
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
