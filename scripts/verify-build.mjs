@@ -31,6 +31,27 @@ function check(name, condition, detail = '') {
   }
 }
 
+function rgbChannels(value) {
+  const match = value.match(/rgba?\(([^)]+)\)/)
+  if (!match) return null
+  const [r, g, b] = match[1].split(',').map(Number)
+  return [r, g, b].every(Number.isFinite) ? [r, g, b] : null
+}
+
+function luminance([r, g, b]) {
+  const channel = (value) => {
+    const channelValue = value / 255
+    return channelValue <= 0.04045 ? channelValue / 12.92 : ((channelValue + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+}
+
+function contrastRatio(foreground, background) {
+  const a = luminance(foreground)
+  const b = luminance(background)
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
@@ -177,6 +198,50 @@ try {
     'done and active stage fills use different colours',
     new Set(statusColours.stageFills).size === 2 && statusColours.stageFills.every(Boolean),
     statusColours.stageFills.join(' | '),
+  )
+  const palette = await page.evaluate(() => {
+    const probe = document.createElement('span')
+    document.body.appendChild(probe)
+    const tokens = Object.fromEntries(
+      ['done', 'active', 'blocked', 'queued', 'pass', 'fail'].map((state) => {
+        probe.style.color = `var(--status-${state})`
+        return [state, window.getComputedStyle(probe).color]
+      }),
+    )
+    probe.remove()
+    return {
+      tokens,
+      panel: window.getComputedStyle(document.querySelector('.score')).backgroundColor,
+      track: window.getComputedStyle(document.querySelector('.score-bars .bar')).backgroundColor,
+    }
+  })
+  const panel = rgbChannels(palette.panel)
+  const track = rgbChannels(palette.track)
+  const panelContrast = Object.fromEntries(
+    Object.entries(palette.tokens).map(([state, color]) => {
+      const channels = rgbChannels(color)
+      return [state, channels && panel ? contrastRatio(channels, panel) : Number.NaN]
+    }),
+  )
+  const trackContrast = Object.fromEntries(
+    Object.entries(palette.tokens).map(([state, color]) => {
+      const channels = rgbChannels(color)
+      return [state, channels && track ? contrastRatio(channels, track) : Number.NaN]
+    }),
+  )
+  const formatRatios = (ratios) =>
+    Object.entries(ratios)
+      .map(([state, ratio]) => `${state} ${Number.isFinite(ratio) ? ratio.toFixed(2) : 'n/a'}`)
+      .join(', ')
+  check(
+    'status colours meet 4.5:1 against the panel',
+    Object.values(panelContrast).every((ratio) => ratio >= 4.5),
+    formatRatios(panelContrast),
+  )
+  check(
+    'status bar fills meet 3:1 against the track',
+    Object.values(trackContrast).every((ratio) => ratio >= 3),
+    formatRatios(trackContrast),
   )
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
   const stagePercents = await page.locator('.stage .pct-value').allTextContents()

@@ -27,7 +27,7 @@
   --status-done: var(--signal-cyan);
   --status-active: var(--signal-amber);
   --status-blocked: var(--signal-magenta);
-  --status-queued: #71717a;
+  --status-queued: #a1a1aa;
   --status-pass: var(--signal-green);
   --status-fail: var(--signal-red);
   --radius: 0px;

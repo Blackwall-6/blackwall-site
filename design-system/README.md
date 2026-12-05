@@ -2,7 +2,7 @@
 > Assets live in `assets/`; the Tailwind token sample is `tailwind.config.sample.js`.
 
 # BLACKWALL Design System & Style Guide
-**Version:** 1.1.0
+**Version:** 1.1.1
 **Aesthetic:** Industrial security interface: aggressive firewall framing, high contrast, controlled signal effects.
 
 ---
@@ -46,7 +46,7 @@ Status is data, not decoration. Every state gets its own hue and a text label in
 | **Done** | `--status-done` | `#22D3EE` | Completed tasks and finished stages |
 | **Active** | `--status-active` | `#FBBF24` | In-progress tasks and the current stage |
 | **Blocked** | `--status-blocked` | `#E879F9` | Blocked work |
-| **Queued** | `--status-queued` | `#71717A` | Work that has not started |
+| **Queued** | `--status-queued` | `#A1A1AA` | Work that has not started |
 | **Pass** | `--status-pass` | `#4ADE80` | Passing gates and CI |
 | **Fail** | `--status-fail` | `#F87171` | Failing gates and CI |
 
@@ -57,7 +57,8 @@ Implementation rules:
 - Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
 - Components use `var(--status-*)` for state and `var(--signal-*)` for non-semantic accents. Do not hardcode state hex values in components.
 - Every filled bar or swatch has a legend label. Never rely on colour alone.
-- Adding a state means adding a token, a legend entry, and a distinct-colour check in `npm run verify`.
+- Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track. `npm run verify` calculates both ratios.
+- Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in `npm run verify`.
 
 ---
 

@@ -24,7 +24,7 @@ module.exports = {
           done: '#22D3EE',
           active: '#FBBF24',
           blocked: '#E879F9',
-          queued: '#71717A',
+          queued: '#A1A1AA',
           pass: '#4ADE80',
           fail: '#F87171',
         }
