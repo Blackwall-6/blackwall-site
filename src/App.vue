@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 import type { SiteData } from './content/types'
+import progressSvg from './assets/progress.svg?url'
 
 interface Props {
   initialLang: 'pt' | 'en'
@@ -54,7 +55,7 @@ function toggleLang() {
     </main>
 
     <footer class="footer">
-      <img src="/blackwall-site/progress.svg" alt="Progress" />
+      <img :src="progressSvg" alt="Progress" />
       <p>Licença {{ currentLang === props.data.languages.pt ? 'GPL-3.0-or-later' : 'GPL-3.0-or-later' }}</p>
     </footer>
   </div>
