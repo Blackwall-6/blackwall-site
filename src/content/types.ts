@@ -51,7 +51,6 @@ export interface UiStrings {
     faq: string
     features: string
     contribute: string
-    source: string
     discord: string
     menu: string
     close: string
@@ -130,7 +129,6 @@ export interface UiStrings {
     intro: string
     ctaDiscord: string
     ctaStatus: string
-    ctaSite: string
     stepsTitle: string
     steps: { title: string; body: string }[]
     boardTitle: string

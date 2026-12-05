@@ -190,7 +190,6 @@ export const en: SiteData = {
       faq: 'FAQ',
       features: 'Runner layers',
       contribute: 'Contribute',
-      source: 'Source',
       discord: 'Discord',
       menu: 'Menu',
       close: 'Close',
@@ -298,7 +297,6 @@ export const en: SiteData = {
         'Blackwall is developed in a private repository. This site is the public status window. If you want to contribute, join the Discord and talk to the maintainer before you write anything.',
       ctaDiscord: 'Join the Discord',
       ctaStatus: 'See the status',
-      ctaSite: 'Site source',
       stepsTitle: 'How access works',
       steps: [
         {

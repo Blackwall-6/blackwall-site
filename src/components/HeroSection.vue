@@ -179,8 +179,8 @@ h1 {
   max-width: 58ch;
   margin: -0.2rem 0 0;
   padding: 0.6rem 0.75rem;
-  border-left: 2px solid var(--accent);
-  background: rgba(229, 9, 20, 0.06);
+  border-left: 2px solid var(--status-active);
+  background: rgba(251, 191, 36, 0.06);
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.6;
@@ -189,7 +189,7 @@ h1 {
 .privacy-label {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--warm);
+  color: var(--status-active);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -222,9 +222,9 @@ h1 {
 }
 
 .chip-accent {
-  color: var(--warm);
-  border-color: rgba(229, 9, 20, 0.55);
-  background: var(--accent-dim);
+  color: var(--status-active);
+  border-color: rgba(251, 191, 36, 0.55);
+  background: rgba(251, 191, 36, 0.1);
 }
 
 .actions {
@@ -305,15 +305,15 @@ h1 {
 .cover::before {
   top: -1px;
   left: -1px;
-  border-top: 2px solid var(--accent);
-  border-left: 2px solid var(--accent);
+  border-top: 2px solid var(--signal-cyan);
+  border-left: 2px solid var(--signal-cyan);
 }
 
 .cover::after {
   bottom: -1px;
   right: -1px;
-  border-bottom: 2px solid var(--accent);
-  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--signal-magenta);
+  border-right: 2px solid var(--signal-magenta);
 }
 
 .cover img {
@@ -391,7 +391,7 @@ h1 {
 
 .step {
   font-size: 0.64rem;
-  color: var(--accent);
+  color: var(--signal-cyan);
   letter-spacing: 0.08em;
   padding-top: 0.18rem;
 }

@@ -6,7 +6,6 @@ defineProps<{
 }>()
 
 const DISCORD = 'https://discord.gg/eeuYhcP3av'
-const REPO = 'https://github.com/Blackwall-6/blackwall-site'
 </script>
 
 <template>
@@ -24,9 +23,6 @@ const REPO = 'https://github.com/Blackwall-6/blackwall-site'
             {{ ui.contribute.ctaDiscord }}
           </a>
           <a class="btn" href="#status">{{ ui.contribute.ctaStatus }}</a>
-          <a class="btn" :href="REPO" target="_blank" rel="noreferrer noopener">
-            {{ ui.contribute.ctaSite }}
-          </a>
         </div>
       </div>
 

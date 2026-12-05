@@ -151,6 +151,33 @@ try {
   const blockedLegend = page.locator('.legend .legend-blocked')
   const blockedText = (await blockedLegend.innerText()) ?? ''
   check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
+  check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
+  const statusColours = await page.evaluate(() => {
+    const background = (selector) => {
+      const el = document.querySelector(selector)
+      return el ? window.getComputedStyle(el).backgroundColor : ''
+    }
+    return {
+      swatches: ['.swatch-done', '.swatch-active', '.swatch-blocked', '.swatch-queued'].map(background),
+      barFills: ['.bar .fill.done', '.bar .fill.active', '.bar .fill.blocked'].map(background),
+      stageFills: ['.stage[data-state="done"] .pct-fill', '.stage[data-state="active"] .pct-fill'].map(background),
+    }
+  })
+  check(
+    'status legend uses four distinct colours',
+    new Set(statusColours.swatches).size === 4 && statusColours.swatches.every(Boolean),
+    statusColours.swatches.join(' | '),
+  )
+  check(
+    'done, active and blocked bars use different colours',
+    new Set(statusColours.barFills).size === 3 && statusColours.barFills.every(Boolean),
+    statusColours.barFills.join(' | '),
+  )
+  check(
+    'done and active stage fills use different colours',
+    new Set(statusColours.stageFills).size === 2 && statusColours.stageFills.every(Boolean),
+    statusColours.stageFills.join(' | '),
+  )
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
   const stagePercents = await page.locator('.stage .pct-value').allTextContents()
   check(
@@ -179,13 +206,27 @@ try {
     'hero states the private repository',
     ((await page.textContent('.hero .privacy')) ?? '').toLowerCase().includes('private repository'),
   )
-  const discordHref = await page.getAttribute('.links .discord', 'href')
+  const discordHref = await page.getAttribute('.header-discord', 'href')
   check(
     'header Discord button points at the invite',
     discordHref === 'https://discord.gg/eeuYhcP3av',
     discordHref ?? '',
   )
-  check('header Discord button is visible', await page.locator('.links .discord').isVisible())
+  check('header Discord button is visible', await page.locator('.header-discord').isVisible())
+  const navBox = await page.locator('.links').boundingBox()
+  const discordBox = await page.locator('.header-discord').boundingBox()
+  const langBox = await page.locator('.lang').boundingBox()
+  check(
+    'Discord sits between navigation and language switch',
+    !!navBox &&
+      !!discordBox &&
+      !!langBox &&
+      navBox.x + navBox.width <= discordBox.x + 1 &&
+      discordBox.x + discordBox.width <= langBox.x + 1,
+    [navBox?.x, discordBox?.x, langBox?.x].join(' | '),
+  )
+  check('Source button removed from header', (await page.locator('.site-header .source, .site-header .mobile-source').count()) === 0)
+  check('no public source links rendered', (await page.locator('a[href^="https://github.com/"]').count()) === 0)
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''
@@ -239,7 +280,7 @@ try {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )
   check('no horizontal overflow at 1024px', tabletOverflow <= 0, `${tabletOverflow}px`)
-  check('header Discord button visible at 1024px', await tablet.locator('.links .discord').isVisible())
+  check('header Discord button visible at 1024px', await tablet.locator('.header-discord').isVisible())
   await tablet.close()
 
   // Mobile layout must not scroll sideways.

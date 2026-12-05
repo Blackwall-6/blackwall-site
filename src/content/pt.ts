@@ -190,7 +190,6 @@ export const pt: SiteData = {
       faq: 'Perguntas',
       features: 'Camadas do runner',
       contribute: 'Contribuir',
-      source: 'Código',
       discord: 'Discord',
       menu: 'Menu',
       close: 'Fechar',
@@ -298,7 +297,6 @@ export const pt: SiteData = {
         'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado. Se queres contribuir, entra no Discord e fala com o maintainer antes de escreveres qualquer coisa.',
       ctaDiscord: 'Entrar no Discord',
       ctaStatus: 'Ver o estado',
-      ctaSite: 'Código do site',
       stepsTitle: 'Como funciona o acesso',
       steps: [
         {

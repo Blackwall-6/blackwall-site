@@ -6,7 +6,6 @@ defineProps<{
   license: string
 }>()
 
-const REPO = 'https://github.com/Blackwall-6/blackwall-site'
 const year = new Date().getFullYear()
 </script>
 
