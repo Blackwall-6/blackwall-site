@@ -184,7 +184,10 @@ export const en: SiteData = {
       ranking: 'Ranking',
       faq: 'FAQ',
       features: 'Runner layers',
+      contribute: 'Contribute',
       source: 'Source',
+      menu: 'Menu',
+      close: 'Close',
     },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',

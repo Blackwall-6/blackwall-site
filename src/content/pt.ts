@@ -184,7 +184,10 @@ export const pt: SiteData = {
       ranking: 'Ranking',
       faq: 'Perguntas',
       features: 'Camadas do runner',
+      contribute: 'Contribuir',
       source: 'Código',
+      menu: 'Menu',
+      close: 'Fechar',
     },
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',

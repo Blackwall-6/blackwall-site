@@ -25,6 +25,7 @@ const links: { href: string; label: string; tab: TabId | null; section: string }
 
 const progress = ref(0)
 const current = ref<string>('')
+const menuOpen = ref(false)
 let frame = 0
 
 function readProgress() {
@@ -39,12 +40,30 @@ function onScroll() {
   frame = window.requestAnimationFrame(readProgress)
 }
 
+function onResize() {
+  onScroll()
+  if (window.innerWidth > 900) menuOpen.value = false
+}
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+}
+
+function closeMenu() {
+  menuOpen.value = false
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') closeMenu()
+}
+
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
   readProgress()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('keydown', onKeydown)
 
   observer = new IntersectionObserver(
     (entries) => {
@@ -62,7 +81,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('keydown', onKeydown)
   observer?.disconnect()
 })
 </script>
@@ -70,7 +90,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top" :aria-label="ui.hero.title">
+      <a class="brand" href="#top" :aria-label="ui.hero.title" @click="closeMenu">
         <span class="monogram" aria-hidden="true">BW</span>
         <span class="wordmark">Blackwall</span>
         <span class="badge mono">x64</span>
@@ -107,7 +127,43 @@ onBeforeUnmount(() => {
         <span class="sep" aria-hidden="true">/</span>
         <span :class="{ on: lang === 'pt' }" @click.stop="emit('select-lang', 'pt')">PT</span>
       </button>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        :aria-expanded="menuOpen"
+        aria-controls="mobile-nav"
+        :aria-label="menuOpen ? ui.nav.close : ui.nav.menu"
+        @click="toggleMenu"
+      >
+        <span>{{ menuOpen ? ui.nav.close : ui.nav.menu }}</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
     </div>
+
+    <nav v-if="menuOpen" id="mobile-nav" class="mobile-nav" aria-label="Primary">
+      <a
+        v-for="(link, index) in links"
+        :key="link.label"
+        :href="link.href"
+        :data-current="link.tab === null ? current === link.section : activeTab === link.tab"
+        @click="closeMenu(); link.tab && emit('select-tab', link.tab)"
+      >
+        <span>{{ link.label }}</span>
+        <span class="idx mono" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+      </a>
+      <a
+        class="mobile-source"
+        href="https://github.com/Blackwall-6"
+        target="_blank"
+        rel="noreferrer noopener"
+        @click="closeMenu"
+      >
+        <span>{{ ui.nav.source }}</span>
+        <span class="idx mono" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
     <div class="progress" aria-hidden="true">
       <span :style="{ transform: `scaleX(${progress})` }"></span>
     </div>
@@ -288,6 +344,83 @@ onBeforeUnmount(() => {
   padding: 0;
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex: none;
+  transition:
+    border-color 0.05s steps(1),
+    color 0.05s steps(1);
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--warm);
+}
+
+.menu-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 11px;
+}
+
+.menu-bars i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+}
+
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: rgba(8, 8, 8, 0.98);
+  padding: 0.35rem 0 0.55rem;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-left: 2px solid transparent;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a[data-current="true"] {
+  color: var(--warm);
+  background: rgba(229, 9, 20, 0.07);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+
+.mobile-nav .idx {
+  font-size: 0.56rem;
+  color: var(--border-strong);
+}
+
+.mobile-nav .mobile-source {
+  margin-top: 0.3rem;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
 .progress {
   height: 2px;
   background: transparent;
@@ -311,16 +444,21 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 900px) {
-  .links a:nth-child(5),
-  .links a:nth-child(6) {
+  .links {
     display: none;
+  }
+  .lang {
+    margin-left: auto;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .mobile-nav {
+    display: block;
   }
 }
 
 @media (max-width: 720px) {
-  .links a:not(.source) {
-    display: none;
-  }
   .badge {
     display: none;
   }

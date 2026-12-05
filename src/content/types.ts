@@ -50,7 +50,10 @@ export interface UiStrings {
     ranking: string
     faq: string
     features: string
+    contribute: string
     source: string
+    menu: string
+    close: string
   }
   hero: {
     eyebrow: string
