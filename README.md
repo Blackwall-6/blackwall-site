@@ -5,9 +5,17 @@ Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
 Live: https://blackwall-6.github.io/blackwall-site/
 
-The runner core is developed in a private repository. Its contribution flow is
-invite-only via the Blackwall Discord (<https://discord.gg/eeuYhcP3av>); this
-site repository is public and accepts public pull requests.
+The runner core is a private repository, `Blackwall-6/blackwall-core`, and the
+task board is a second private repository, `Blackwall-6/blackwall-plan-tasks`.
+Neither can be read without an invitation. The way in is the Blackwall Discord
+(<https://discord.gg/eeuYhcP3av>): join it, say what you want to work on, and a
+maintainer sends the invitation to both. This site repository is public and
+accepts public pull requests.
+
+## What exists today
+
+No build is published yet: there is no release, no download and no installer.
+Testing on other people's machines is not open at this stage.
 
 ## Stack
 

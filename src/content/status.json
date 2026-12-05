@@ -48,27 +48,27 @@
   "tracks": [
     {
       "id": "studies",
-      "done": 4,
-      "active": 3,
+      "done": 5,
+      "active": 2,
       "queued": 0,
       "blocked": 0,
       "total": 7
     },
     {
       "id": "pocs",
-      "done": 2,
-      "active": 2,
+      "done": 4,
+      "active": 0,
       "queued": 0,
       "blocked": 0,
       "total": 4
     },
     {
       "id": "core",
-      "done": 0,
-      "active": 4,
-      "queued": 0,
-      "blocked": 0,
-      "total": 4
+      "done": 2,
+      "active": 2,
+      "queued": 1,
+      "blocked": 2,
+      "total": 7
     },
     {
       "id": "bench",
@@ -80,16 +80,16 @@
     }
   ],
   "totals": {
-    "done": 6,
-    "active": 9,
-    "queued": 0,
-    "blocked": 1,
-    "total": 16
+    "done": 11,
+    "active": 4,
+    "queued": 1,
+    "blocked": 3,
+    "total": 19
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-05T00:07:31Z"
+    "at": "2026-12-05T20:55:25Z"
   }
 }
