@@ -184,6 +184,7 @@ export const pt: SiteData = {
       ranking: 'Ranking',
       faq: 'Perguntas',
       contribute: 'Contribuir',
+      features: 'Camadas do runner',
       source: 'Código',
     },
     hero: {
@@ -301,6 +302,7 @@ export const pt: SiteData = {
       licenseNote: 'Código do núcleo e ferramentas, para toda a organização.',
       built: 'Site estático construído com Vite, Vue e TypeScript. Sem rastreadores, sem cookies.',
       linksTitle: 'Projeto',
+      backToTop: 'Voltar ao topo',
     },
   },
 }

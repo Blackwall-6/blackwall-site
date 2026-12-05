@@ -18,13 +18,13 @@ const year = new Date().getFullYear()
           <p class="wordmark">Blackwall</p>
           <p class="tagline">{{ ui.hero.eyebrow }}</p>
           <p class="blurb">{{ ui.status.intro }}</p>
-          <a class="top-link mono" href="#top">↑ Back to top</a>
+          <a class="top-link mono" href="#top">↑ {{ ui.footer.backToTop }}</a>
         </div>
 
         <nav class="footer-nav" :aria-label="ui.footer.linksTitle">
           <p class="label">{{ ui.footer.linksTitle }}</p>
           <a href="#status">{{ ui.nav.status }}</a>
-          <a href="#features">{{ ui.features.eyebrow }}</a>
+          <a href="#features">{{ ui.nav.features }}</a>
           <a href="#content">{{ ui.nav.simple }}</a>
           <a href="#content">{{ ui.nav.advanced }}</a>
           <a href="#content">{{ ui.nav.ranking }}</a>

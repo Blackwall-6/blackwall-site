@@ -50,6 +50,7 @@ export interface UiStrings {
     ranking: string
     faq: string
     contribute: string
+    features: string
     source: string
   }
   hero: {
@@ -125,6 +126,7 @@ export interface UiStrings {
     licenseNote: string
     built: string
     linksTitle: string
+    backToTop: string
   }
 }
 

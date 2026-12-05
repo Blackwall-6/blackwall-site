@@ -184,6 +184,7 @@ export const en: SiteData = {
       ranking: 'Ranking',
       faq: 'FAQ',
       contribute: 'Contribute',
+      features: 'Runner layers',
       source: 'Source',
     },
     hero: {
@@ -301,6 +302,7 @@ export const en: SiteData = {
       licenseNote: 'Core code and tooling, org-wide.',
       built: 'Static site built with Vite, Vue and TypeScript. No trackers, no cookies.',
       linksTitle: 'Project',
+      backToTop: 'Back to top',
     },
   },
 }
