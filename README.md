@@ -104,4 +104,5 @@ game data, and `npm run verify` passing before you push.
 
 ## License
 
-GPL-3.0-or-later, like the rest of the organisation.
+GPL-3.0-or-later, like the rest of the organisation. The full licence text is
+in [LICENSE](LICENSE).
