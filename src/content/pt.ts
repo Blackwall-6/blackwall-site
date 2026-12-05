@@ -210,7 +210,6 @@ export const pt: SiteData = {
       privacy:
         'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado; o acesso ao código é por convite.',
       privacyLink: 'Como contribuir',
-      coverCaption: 'NETWATCH // BARREIRA ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
       ofWord: 'de',

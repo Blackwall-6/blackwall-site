@@ -60,7 +60,6 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
       <aside class="side">
         <figure class="cover slide-up">
           <img :src="banner" alt="" width="1100" height="1100" fetchpriority="high" />
-          <figcaption class="mono">{{ ui.hero.coverCaption }}</figcaption>
         </figure>
 
         <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
@@ -322,14 +321,6 @@ h1 {
   width: 100%;
   height: auto;
   filter: contrast(1.04) saturate(1.05);
-}
-
-.cover figcaption {
-  padding: 0.45rem 0.2rem 0.1rem;
-  font-size: 0.58rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--faint);
 }
 
 .panel {

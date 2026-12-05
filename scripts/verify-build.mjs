@@ -200,9 +200,8 @@ try {
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
   check(
-    'hero cover caption follows the toggle',
-    ((await page.textContent('.cover figcaption')) ?? '').includes('BARREIRA'),
-    (await page.textContent('.cover figcaption')) ?? '',
+    'no Netwatch/barrier caption remains',
+    !/NETWATCH|BARRIER ONLINE|BARREIRA ONLINE/i.test((await page.textContent('body')) ?? ''),
   )
   check(
     'primary nav label follows the toggle',

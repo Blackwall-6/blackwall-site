@@ -3,33 +3,33 @@
 
 # BLACKWALL Design System & Style Guide
 **Version:** 1.0.0  
-**Aesthetic:** Cyber-Brutalist, Aggressive Digital Firewall, NetWatch Cybernetics, Glitched Cyberpunk.
+**Aesthetic:** Industrial security interface: aggressive firewall framing, high contrast, controlled signal effects.
 
 ---
 
 ## 1. Vision & Core Philosophy
 
-The **BLACKWALL** visual identity is inspired by the legendary cyber-barrier from *Cyberpunk 2077*—a violent, high-contrast, security-focused digital wall isolating humanity's network from rogue AI.
+The **BLACKWALL** visual identity is built around a digital security barrier: a high-contrast interface that separates a protected network from untrusted traffic, with no soft edges and no decorative noise.
 
 ### Core Principles:
 *   **High Contrast & Threat:** The digital environment is dangerous. Use absolute blacks, dark carbon grays, and razor-sharp, glowing crimson-to-neon red accents.
 *   **No Curves, No Softness:** Use 100% hard angles, chamfers (45-degree cuts), square corners, and geometric borders. There is no place for organic curves.
 *   **Segmented & Structural:** Leverage brackets, HUD grids, code-scraps, and UI frame indicators to partition information (Segmented Architecture).
-*   **Volatile & Digital:** Integrate subtle glitch patterns, scanlines, digital noise, and data overflow effects to suggest a barrier under constant cybernetic strain.
+*   **Volatile & Digital:** Integrate subtle glitch patterns, scanlines and signal-noise effects to suggest a barrier under constant load.
 
 ---
 
-## 2. Color Palette (Netwatch Protocol)
+## 2. Color Palette (Security Protocol)
 
 Always prioritize deep blacks to ensure your glowing red and high-contrast digital elements pop, maintaining readability.
 
 | Color Role | HEX Code | CSS Variable | Description |
 | :--- | :--- | :--- | :--- |
 | **Void Black** | `#080808` | `--bg-void` | Background / Main Interface backdrop |
-| **Cyber Carbon** | `#121212` | `--bg-card` | Elevate containers, terminal cards, sidebars |
-| **Dark Cyber Gray** | `#1E1E1E` | `--border-dark` | Inactive borders, grid overlay lines, inactive status |
+| **Carbon** | `#121212` | `--bg-card` | Elevate containers, terminal cards, sidebars |
+| **Dark Gray** | `#1E1E1E` | `--border-dark` | Inactive borders, grid overlay lines, inactive status |
 | **Blackwall Red** | `#E50914` | `--brand-red` | Accent base, primary interactive border, high alert |
-| **Rogue Glitch** | `#FF1F29` | `--brand-neon` | True neon glow, active state hover, critical data, text accents |
+| **Signal Red** | `#FF1F29` | `--brand-neon` | Signal glow, active state hover, critical data, text accents |
 | **Digital Ash** | `#8E8E93` | `--text-sub` | Muted descriptions, code inputs, inactive menus |
 | **Data White** | `#F2F2F7` | `--text-main` | High-importance UI, active headers |
 
@@ -49,7 +49,7 @@ Fonts must feel militarized, machine-generated, or industrial. Use only sharp, h
 
 ## 4. UI Layout & HUD Architecture
 
-The interfaces must look like militarized cyber-security networks or command terminals. Use grid frameworks and cybernetic frames.
+The interfaces must look like security operations consoles or command terminals. Use grid frameworks and structural frames.
 
 ### Border & Corner Treatment (Bracket Framing):
 Never use standard border-radius. To create containment:
@@ -60,7 +60,7 @@ Never use standard border-radius. To create containment:
     ```
 
 ### Modular UI Grids:
-Build with heavy modular layouts using UI scanning crosshairs (`+`), cybernetic boundaries, and HUD grid data streams (`010011` overlays).
+Build with heavy modular layouts using UI scanning crosshairs (`+`), structural boundaries, and HUD grid data streams (`010011` overlays).
 
 ---
 

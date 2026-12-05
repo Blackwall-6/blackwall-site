@@ -14,7 +14,7 @@ module.exports = {
         }
       },
       fontFamily: {
-        cyber: ['Orbitron', 'Share Tech Mono', 'monospace'],
+        display: ['Orbitron', 'Share Tech Mono', 'monospace'],
         mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
       },
       boxShadow: {

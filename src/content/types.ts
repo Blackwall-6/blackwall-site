@@ -69,7 +69,6 @@ export interface UiStrings {
     privacyLabel: string
     privacy: string
     privacyLink: string
-    coverCaption: string
     license: string
     stageWord: string
     ofWord: string

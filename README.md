@@ -15,7 +15,7 @@ site repository is public and accepts public pull requests.
   `.ts` files and Vite compiles the single-file components).
 - No UI framework and no webfonts: one global stylesheet with CSS custom
   properties in `src/styles/base.css`, component styles scoped per component.
-- Visual language: the BLACKWALL cyber-brutalist design system in
+- Visual language: the BLACKWALL industrial security design system in
   `design-system/` (palette, typography, HUD framing, no rounded corners). The
   site uses the system font stacks, so no webfont requests are made.
 - English is the default language. The PT/EN toggle lives in the header and the

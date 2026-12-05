@@ -210,7 +210,6 @@ export const en: SiteData = {
       privacy:
         'Blackwall is built in a private repository. This site is the public status window; access to the code is by invitation.',
       privacyLink: 'How to contribute',
-      coverCaption: 'NETWATCH // BARRIER ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
       ofWord: 'of',
