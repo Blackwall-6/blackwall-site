@@ -1,19 +1,25 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import type { SiteData } from './content/types'
+import { ref, computed, watch } from 'vue'
+import { pt, en } from './content'
 import progressSvg from './assets/progress.svg?url'
 
 interface Props {
   initialLang: 'pt' | 'en'
-  data: SiteData
 }
 
 const props = defineProps<Props>()
 const lang = ref<'pt' | 'en'>(props.initialLang)
 const activeTab = ref<'simple' | 'advanced' | 'ranking'>('simple')
 
-const currentTab = computed(() => props.data.tabs[activeTab.value])
-const currentLang = computed(() => props.data.languages[lang.value])
+const LICENSE = 'GPL-3.0-or-later'
+
+const data = computed(() => (lang.value === 'pt' ? pt : en))
+const currentTab = computed(() => data.value.tabs[activeTab.value])
+const currentLang = computed(() => data.value.languages[lang.value])
+
+watch(lang, (value) => {
+  document.documentElement.lang = value === 'pt' ? 'pt-BR' : 'en'
+})
 
 function switchTab(tab: 'simple' | 'advanced' | 'ranking') {
   activeTab.value = tab
@@ -56,7 +62,7 @@ function toggleLang() {
 
     <footer class="footer">
       <img :src="progressSvg" alt="Progress" />
-      <p>Licença {{ currentLang === props.data.languages.pt ? 'GPL-3.0-or-later' : 'GPL-3.0-or-later' }}</p>
+      <p>{{ lang === 'pt' ? 'Licença' : 'License' }} {{ LICENSE }}</p>
     </footer>
   </div>
 </template>
@@ -67,6 +73,8 @@ function toggleLang() {
   max-width: 800px;
   margin: 0 auto;
   padding: 2rem;
+  box-sizing: border-box;
+  color: #111827;
 }
 .header {
   margin-bottom: 2rem;
@@ -81,6 +89,7 @@ function toggleLang() {
 }
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   margin-bottom: 2rem;
 }
@@ -107,5 +116,18 @@ function toggleLang() {
   border-top: 1px solid #eee;
   font-size: 0.9rem;
   color: #666;
+}
+.footer img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 480px) {
+  .container {
+    padding: 1.25rem;
+  }
+  .header h1 {
+    font-size: 1.6rem;
+  }
 }
 </style>

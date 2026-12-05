@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import App from './App.vue'
-import { pt, en } from './content'
 
-const app = createApp(App, { initialLang: 'pt', data: pt })
+const app = createApp(App, { initialLang: 'pt' })
 app.mount('#app')
