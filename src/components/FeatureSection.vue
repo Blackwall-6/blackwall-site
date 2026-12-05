@@ -13,7 +13,7 @@ const accents = [
   'var(--signal-amber)',
   'var(--signal-magenta)',
   'var(--signal-green)',
-  'var(--accent)',
+  'var(--signal-red)',
   'var(--signal-violet)',
 ]
 

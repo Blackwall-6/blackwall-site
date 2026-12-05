@@ -2,7 +2,7 @@
 > Assets live in `assets/`; the Tailwind token sample is `tailwind.config.sample.js`.
 
 # BLACKWALL Design System & Style Guide
-**Version:** 1.1.1
+**Version:** 1.1.2
 **Aesthetic:** Industrial security interface: aggressive firewall framing, high contrast, controlled signal effects.
 
 ---
@@ -36,6 +36,8 @@ Always prioritize deep blacks to ensure your glowing red and high-contrast digit
 | **Signal Amber** | `#FBBF24` | `--signal-amber` | Active/in-progress states, warnings |
 | **Signal Magenta** | `#E879F9` | `--signal-magenta` | Blocked states, secondary card accents |
 | **Signal Violet** | `#8B5CF6` | `--signal-violet` | Decorative card accents |
+| **Signal Green** | `#4ADE80` | `--signal-green` | Passing states, decorative accents |
+| **Signal Red** | `#F87171` | `--signal-red` | Failing states, decorative accents |
 
 ### 2.1 Semantic Status Colors
 
@@ -56,6 +58,7 @@ Implementation rules:
 
 - Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
 - Components use `var(--status-*)` for state and `var(--signal-*)` for non-semantic accents. Do not hardcode state hex values in components.
+- Non-semantic decoration (feature cards, FAQ rows, footer links) cycles the signal palette; it must not imply a state.
 - Every filled bar or swatch has a legend label. Never rely on colour alone.
 - Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track. `npm run verify` calculates both ratios.
 - Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in `npm run verify`.

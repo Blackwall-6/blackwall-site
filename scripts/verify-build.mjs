@@ -259,6 +259,24 @@ try {
   await page.locator('#faq summary').first().click()
   const faqOpen = await page.locator('#faq details').first().getAttribute('open')
   check('faq accordion opens', faqOpen !== null)
+  const faqAccents = await page.evaluate(() =>
+    [...document.querySelectorAll('#faq .item')].map((item) => window.getComputedStyle(item).borderLeftColor),
+  )
+  check(
+    'FAQ rows use the signal palette',
+    new Set(faqAccents).size >= 5 && faqAccents.every(Boolean),
+    [...new Set(faqAccents)].join(' | '),
+  )
+  const footerAccents = await page.evaluate(() =>
+    [...document.querySelectorAll('.footer-nav a')].map((link) =>
+      window.getComputedStyle(link, '::before').backgroundColor,
+    ),
+  )
+  check(
+    'footer links use the signal palette',
+    new Set(footerAccents).size >= 5 && footerAccents.every(Boolean),
+    [...new Set(footerAccents)].join(' | '),
+  )
 
   // The contribution section is mounted and the private-access message is explicit.
   const contribute = page.locator('#contribute')

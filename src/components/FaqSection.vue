@@ -5,6 +5,17 @@ defineProps<{
   ui: UiStrings
   items: FaqItem[]
 }>()
+
+const accents = [
+  'var(--signal-cyan)',
+  'var(--signal-amber)',
+  'var(--signal-magenta)',
+  'var(--signal-green)',
+  'var(--signal-red)',
+  'var(--signal-violet)',
+]
+
+const accent = (index: number) => accents[index % accents.length]
 </script>
 
 <template>
@@ -17,7 +28,12 @@ defineProps<{
       </header>
 
       <div class="list">
-        <details v-for="item in items" :key="item.question" class="item">
+        <details
+          v-for="(item, index) in items"
+          :key="item.question"
+          class="item"
+          :style="{ '--faq-accent': accent(index) }"
+        >
           <summary>
             <span class="q">{{ item.question }}</span>
             <span class="mark" aria-hidden="true"></span>
@@ -60,14 +76,16 @@ h2 {
 
 .item {
   border: 1px solid var(--border);
+  border-left: 2px solid var(--faq-accent, var(--signal-cyan));
   border-radius: 0;
   background: var(--panel);
   overflow: hidden;
 }
 
 .item[open] {
-  border-color: rgba(229, 9, 20, 0.55);
-  background: linear-gradient(180deg, rgba(229, 9, 20, 0.06), var(--panel));
+  border-color: color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 55%, var(--border));
+  border-left-color: var(--faq-accent, var(--signal-cyan));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 6%, var(--panel)), var(--panel));
 }
 
 summary {
@@ -87,7 +105,7 @@ summary::-webkit-details-marker {
 }
 
 summary:hover {
-  color: var(--warm);
+  background: color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 5%, transparent);
 }
 
 .q {
@@ -106,7 +124,7 @@ summary:hover {
 .mark::after {
   content: '';
   position: absolute;
-  background: var(--faint);
+  background: var(--faq-accent, var(--signal-cyan));
   border-radius: 0;
   transition: transform 0.05s steps(1);
 }
