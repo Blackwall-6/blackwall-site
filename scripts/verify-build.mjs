@@ -96,6 +96,34 @@ check('dist/index.html exists', indexHtml.length > 0)
 check('dist assets use the Pages base path', indexHtml.includes(`${BASE}assets/`))
 check('dist html declares English', /<html lang="en"/.test(indexHtml))
 
+// Metadata: a 1200x630 unfurl card, an explicit canonical URL and a title that
+// says the project is not shipping yet.
+check('title says in development', /<title>[^<]*in development[^<]*<\/title>/.test(indexHtml), indexHtml.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')
+check('meta description drops the live claim', !/Live project status/i.test(indexHtml))
+check('canonical url present', indexHtml.includes('rel="canonical"') && indexHtml.includes('https://blackwall-6.github.io/blackwall-site/'))
+check('og:url and og:locale present', indexHtml.includes('property="og:url"') && indexHtml.includes('property="og:locale"'))
+check(
+  'og:image is declared 1200x630',
+  /property="og:image:width" content="1200"/.test(indexHtml) && /property="og:image:height" content="630"/.test(indexHtml),
+)
+const ogImage = join(DIST, 'og-blackwall-1200x630.jpg')
+check('og image file is published', existsSync(ogImage))
+if (existsSync(ogImage)) {
+  const bytes = readFileSync(ogImage)
+  // JPEG SOF marker: dimensions are the two 16-bit big-endian words after it.
+  let size = null
+  for (let i = 2; i < bytes.length - 8; i += 1) {
+    if (bytes[i] === 0xff && [0xc0, 0xc1, 0xc2].includes(bytes[i + 1])) {
+      size = [bytes.readUInt16BE(i + 7), bytes.readUInt16BE(i + 5)]
+      break
+    }
+  }
+  check('og image is 1200x630 pixels', !!size && size[0] === 1200 && size[1] === 630, size ? size.join('x') : 'unreadable')
+}
+
+const favicon = readFileSync(join(DIST, 'favicon.svg'), 'utf8')
+check('favicon draws letters as paths', !/<text/i.test(favicon) && !/font-family/i.test(favicon))
+
 mkdirSync(OUT, { recursive: true })
 const server = await serve()
 
@@ -154,7 +182,7 @@ try {
   check('document lang is en', (await page.getAttribute('html', 'lang')) === 'en')
   const h1 = (await page.textContent('h1'))?.trim() ?? ''
   check('hero headline is English', h1.includes('Xbox Series X|S titles'), h1)
-  check('stage chip comes from status data', (await page.textContent('.chip-accent'))?.includes('Stage 3 of 4'))
+  check('stage chip comes from status data', (await page.textContent('.chip-accent'))?.includes('Stage 3 of 4 · Core'))
 
   // Status section.
   const stageCards = await page.locator('.stage').count()
@@ -173,6 +201,30 @@ try {
   const blockedText = (await blockedLegend.innerText()) ?? ''
   check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
   check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
+  const queuedBar = await page.evaluate(() => {
+    const queued = document.querySelector('.score-bars .bar .fill.queued')
+    return queued ? queued.getBoundingClientRect().width : 0
+  })
+  check('queued bar segment rendered', queuedBar > 0, `${queuedBar.toFixed(1)}px`)
+  const stageStates = await page.evaluate(() =>
+    [...document.querySelectorAll('.stage')].map((stage) => ({
+      state: stage.getAttribute('data-state'),
+      percent: stage.querySelector('.pct-value')?.textContent?.trim(),
+    })),
+  )
+  check(
+    'closed proofs-of-concept stage is done and 100%',
+    stageStates[2]?.state === 'done' && stageStates[2]?.percent === '100%',
+    JSON.stringify(stageStates[2]),
+  )
+  check(
+    'stage cards are numbered from 01',
+    (await page.locator('.stage .stage-num').first().innerText()).trim() === '01',
+  )
+  check(
+    'status copy names the source repository',
+    ((await page.textContent('.status .intro')) ?? '').includes('blackwall-plan-tasks'),
+  )
   const statusColours = await page.evaluate(() => {
     const background = (selector) => {
       const el = document.querySelector(selector)
@@ -180,7 +232,7 @@ try {
     }
     return {
       swatches: ['.swatch-done', '.swatch-active', '.swatch-blocked', '.swatch-queued'].map(background),
-      barFills: ['.bar .fill.done', '.bar .fill.active', '.bar .fill.blocked'].map(background),
+      barFills: ['.bar .fill.done', '.bar .fill.active', '.bar .fill.blocked', '.bar .fill.queued'].map(background),
       stageFills: ['.stage[data-state="done"] .pct-fill', '.stage[data-state="active"] .pct-fill'].map(background),
     }
   })
@@ -190,8 +242,8 @@ try {
     statusColours.swatches.join(' | '),
   )
   check(
-    'done, active and blocked bars use different colours',
-    new Set(statusColours.barFills).size === 3 && statusColours.barFills.every(Boolean),
+    'done, active, blocked and queued bars use different colours',
+    new Set(statusColours.barFills).size === 4 && statusColours.barFills.every(Boolean),
     statusColours.barFills.join(' | '),
   )
   check(
@@ -255,27 +307,158 @@ try {
   const featureCards = await page.locator('#features .card').count()
   check('feature cards rendered', featureCards === 6, String(featureCards))
   const faqItems = await page.locator('#faq details').count()
-  check('faq items rendered', faqItems === 7, String(faqItems))
+  check('faq items rendered', faqItems === 8, String(faqItems))
   await page.locator('#faq summary').first().click()
   const faqOpen = await page.locator('#faq details').first().getAttribute('open')
   check('faq accordion opens', faqOpen !== null)
-  const faqAccents = await page.evaluate(() =>
-    [...document.querySelectorAll('#faq .item')].map((item) => window.getComputedStyle(item).borderLeftColor),
-  )
-  check(
-    'FAQ rows use the signal palette',
-    new Set(faqAccents).size >= 5 && faqAccents.every(Boolean),
-    [...new Set(faqAccents)].join(' | '),
-  )
-  const footerAccents = await page.evaluate(() =>
-    [...document.querySelectorAll('.footer-nav a')].map((link) =>
-      window.getComputedStyle(link, '::before').backgroundColor,
+
+  // Decoration is cyan, violet or ash. A status hue (green, amber, magenta, red)
+  // used as a card, FAQ or footer accent would read as a state.
+  const DECORATION = ['rgb(34, 211, 238)', 'rgb(139, 92, 246)', 'rgb(142, 142, 147)']
+  const decorativeAccents = (colours) => {
+    const unique = [...new Set(colours)]
+    return {
+      ok: unique.length >= 2 && unique.every((colour) => DECORATION.includes(colour)),
+      detail: unique.join(' | '),
+    }
+  }
+  const faqAccents = decorativeAccents(
+    await page.evaluate(() =>
+      [...document.querySelectorAll('#faq .item')].map((item) => window.getComputedStyle(item).borderLeftColor),
     ),
   )
+  check('FAQ rows use decoration colours only', faqAccents.ok, faqAccents.detail)
+  const footerAccents = decorativeAccents(
+    await page.evaluate(() =>
+      [...document.querySelectorAll('.footer-nav a')].map((link) =>
+        window.getComputedStyle(link, '::before').backgroundColor,
+      ),
+    ),
+  )
+  check('footer links use decoration colours only', footerAccents.ok, footerAccents.detail)
+  const cardAccents = decorativeAccents(
+    await page.evaluate(() =>
+      [...document.querySelectorAll('#features .card')].map((card) =>
+        window.getComputedStyle(card).borderTopColor,
+      ),
+    ),
+  )
+  check('feature cards use decoration colours only', cardAccents.ok, cardAccents.detail)
+  const statusHues = ['rgb(74, 222, 128)', 'rgb(251, 191, 36)', 'rgb(232, 121, 249)', 'rgb(248, 113, 113)']
+  const privacyBorder = await page.evaluate(
+    () => window.getComputedStyle(document.querySelector('.hero .privacy')).borderLeftColor,
+  )
+  check('private-access callout is not the in-progress hue', !statusHues.includes(privacyBorder), privacyBorder)
+
+  // The hero and the footer must actually move the content tab, not just scroll.
+  const activeTabTitle = async () => (await page.textContent('#content-title'))?.trim() ?? ''
+  await page.getByRole('link', { name: 'Advanced', exact: true }).first().click()
+  await page.waitForTimeout(150)
+  const tabAfterHero = await activeTabTitle()
+  check('hero Advanced button selects the advanced tab', tabAfterHero === 'How it works inside', tabAfterHero)
+  await page.locator('.footer-nav a', { hasText: 'Simple' }).click()
+  await page.waitForTimeout(150)
+  const tabAfterFooter = await activeTabTitle()
+  check('footer Simple link selects the simple tab', tabAfterFooter === 'What Blackwall is', tabAfterFooter)
+  const tabHeights = await page.evaluate(() =>
+    [...document.querySelectorAll('.tablist .tab')].map((tab) => tab.getBoundingClientRect().height),
+  )
+  check('content tabs are 44px tall or more', tabHeights.every((height) => height >= 44), tabHeights.join(', '))
+  const langTargets = await page.evaluate(() =>
+    [...document.querySelectorAll('.lang .lang-btn')].map((button) => {
+      const box = button.getBoundingClientRect()
+      return [box.width, box.height]
+    }),
+  )
   check(
-    'footer links use the signal palette',
-    new Set(footerAccents).size >= 5 && footerAccents.every(Boolean),
-    [...new Set(footerAccents)].join(' | '),
+    'language buttons are 44px tap targets',
+    langTargets.length === 2 && langTargets.every(([width, height]) => width >= 44 && height >= 44),
+    JSON.stringify(langTargets),
+  )
+  const ariaControls = await page.evaluate(() => {
+    const dangling = []
+    for (const element of document.querySelectorAll('[aria-controls]')) {
+      const ids = (element.getAttribute('aria-controls') ?? '').split(/\s+/).filter(Boolean)
+      for (const id of ids) if (!document.getElementById(id)) dangling.push(`${element.tagName}#${element.id}->${id}`)
+    }
+    return dangling
+  })
+  check('every aria-controls target exists', ariaControls.length === 0, ariaControls.join(', '))
+  check(
+    'brand link is announced as the home link',
+    (await page.getAttribute('.brand', 'aria-label')) === 'Blackwall, back to top',
+    (await page.getAttribute('.brand', 'aria-label')) ?? '',
+  )
+  const linkLabels = (await page.locator('.links a').allTextContents()).map((text) => text.trim())
+  check('navigation is four destinations', linkLabels.length === 4, linkLabels.join(' | '))
+  check('ranking is not in the navigation', !linkLabels.some((text) => /ranking/i.test(text)), linkLabels.join(' | '))
+
+  // Muted body text has to stay readable outside the status tokens too.
+  const mutedContrast = await page.evaluate(() => {
+    const parse = (value) => {
+      const match = value.match(/rgba?\(([^)]+)\)/)
+      return match ? match[1].split(',').slice(0, 3).map(Number) : null
+    }
+    const lum = ([r, g, b]) => {
+      const channel = (v) => {
+        const c = v / 255
+        return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+      }
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b)
+    }
+    const ratio = (text, background) => {
+      const a = lum(parse(text))
+      const b = lum(parse(background))
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+    }
+    const samples = [
+      ['.content .intro', '.content'],
+      ['.content .body p', '.content .section'],
+      ['.faq .intro', '.faq'],
+      ['.contribute .intro', '.contribute'],
+      ['.site-footer .blurb', '.site-footer'],
+    ]
+    return samples.map(([textSelector, backgroundSelector]) => {
+      const text = document.querySelector(textSelector)
+      const background = document.querySelector(backgroundSelector)
+      if (!text || !background) return [textSelector, Number.NaN]
+      return [textSelector, ratio(getComputedStyle(text).color, getComputedStyle(background).backgroundColor)]
+    })
+  })
+  check(
+    'muted copy meets 4.5:1 on its own background',
+    mutedContrast.every(([, ratio]) => ratio >= 4.5),
+    mutedContrast.map(([name, ratio]) => `${name} ${Number.isFinite(ratio) ? ratio.toFixed(2) : 'n/a'}`).join(', '),
+  )
+
+  // The no-build message is explicit, in the hero and in the FAQ.
+  check('hero says no build is downloadable', /no build to download/i.test((await page.textContent('.hero .no-build')) ?? ''))
+  check(
+    'faq answers whether it can be downloaded',
+    (await page.locator('#faq details summary', { hasText: 'download it today' }).count()) === 1,
+  )
+  // The hero image is the LCP element: give it priority and fixed dimensions.
+  const heroImage = await page.evaluate(() => {
+    const img = document.querySelector('.hero .cover img')
+    if (!img) return null
+    const entry = performance.getEntriesByType('resource').find((item) => item.name === img.currentSrc)
+    return {
+      src: img.currentSrc,
+      fetchpriority: img.getAttribute('fetchpriority'),
+      width: img.getAttribute('width'),
+      height: img.getAttribute('height'),
+      loaded: !!entry && entry.transferSize > 0,
+    }
+  })
+  check(
+    'hero image is the size it claims and loads with priority',
+    !!heroImage &&
+      heroImage.fetchpriority === 'high' &&
+      heroImage.width === '1100' &&
+      heroImage.height === '825' &&
+      /webp$/.test(heroImage.src) &&
+      heroImage.loaded,
+    JSON.stringify(heroImage),
   )
 
   // The contribution section is mounted and the private-access message is explicit.
@@ -309,7 +492,19 @@ try {
     [navBox?.x, discordBox?.x, langBox?.x].join(' | '),
   )
   check('Source button removed from header', (await page.locator('.site-header .source, .site-header .mobile-source').count()) === 0)
-  check('no public source links rendered', (await page.locator('a[href^="https://github.com/"]').count()) === 0)
+  const repoLinks = await page.evaluate(() =>
+    [...document.querySelectorAll('a[href*="github.com"]')].map((link) => link.getAttribute('href')),
+  )
+  check(
+    'no private repository is linked',
+    !repoLinks.some((href) => /blackwall-core|blackwall-plan-tasks/.test(href ?? '')),
+    repoLinks.join(' | '),
+  )
+  check(
+    'the public site repository is linked once',
+    repoLinks.filter((href) => href === 'https://github.com/Blackwall-6/blackwall-site').length === 1,
+    repoLinks.join(' | '),
+  )
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''
@@ -317,12 +512,29 @@ try {
   const secondTitle = (await page.textContent('#content-title'))?.trim() ?? ''
   check('tabs switch content', firstTitle !== secondTitle, `${firstTitle} -> ${secondTitle}`)
   check('advanced panel has a code block', (await page.locator('.code').count()) === 1)
+  const tabLabelsEn = (await page.locator('.tablist .tab').allTextContents()).map((text) => text.trim())
+  check('tab strip lists the two detail views', tabLabelsEn.length === 2, tabLabelsEn.join(' | '))
 
-  // Language toggle keeps working and returns to English.
+  // Language switch: two real buttons, and every string follows, tabs included.
   await page.getByRole('button', { name: 'Português' }).click()
   const ptHeadline = (await page.textContent('h1'))?.trim() ?? ''
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
+  const tabLabelsPt = (await page.locator('.tablist .tab').allTextContents()).map((text) => text.trim())
+  check('tab labels follow the language change', tabLabelsPt.join('|') === 'Simples|Avançado', tabLabelsPt.join(' | '))
+  const pressedStates = await page.evaluate(() =>
+    [...document.querySelectorAll('.lang .lang-btn')].map((button) => ({
+      label: button.getAttribute('aria-label'),
+      pressed: button.getAttribute('aria-pressed'),
+    })),
+  )
+  check(
+    'language buttons expose aria-pressed',
+    pressedStates.length === 2 &&
+      pressedStates.some((state) => state.label === 'Português' && state.pressed === 'true') &&
+      pressedStates.some((state) => state.label === 'English' && state.pressed === 'false'),
+    JSON.stringify(pressedStates),
+  )
   check(
     'no Netwatch/barrier caption remains',
     !/NETWATCH|BARRIER ONLINE|BARREIRA ONLINE/i.test((await page.textContent('body')) ?? ''),
@@ -341,9 +553,20 @@ try {
     'private notice follows the toggle',
     ((await page.textContent('.hero .privacy')) ?? '').includes('repositório privado'),
   )
+  check(
+    'status copy follows the toggle',
+    ((await page.textContent('.status .intro')) ?? '').includes('quadro privado do plano'),
+  )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
   check('toggle returns to English', ((await page.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
+
+  // One current marker in the navigation, not one per mechanism.
+  const currentMarkers = await page.evaluate(() => {
+    window.scrollTo({ top: document.getElementById('status').offsetTop + 40, behavior: 'instant' })
+    return [...document.querySelectorAll('.links a')].filter((link) => link.dataset.current === 'true').length
+  })
+  check('the navigation marks one current item', currentMarkers === 1, String(currentMarkers))
 
   // Smooth scrolling would race the capture, so jump instantly.
   const jump = async (target) => {
@@ -385,6 +608,22 @@ try {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )
   check('no horizontal overflow at 390px', overflow <= 0, `${overflow}px`)
+
+  // Chips wrap instead of one chip stretching across the whole content width.
+  const chipLayout = await mobile.evaluate(() => {
+    const list = document.querySelector('.chips')
+    const listWidth = list.getBoundingClientRect().width
+    const chips = [...list.querySelectorAll('.chip')].map((chip) => {
+      const box = chip.getBoundingClientRect()
+      return { width: box.width, top: Math.round(box.top) }
+    })
+    return { listWidth, chips, rows: new Set(chips.map((chip) => chip.top)).size }
+  })
+  check(
+    'hero chips wrap with a row gap at 390px',
+    chipLayout.rows >= 2 && chipLayout.chips.every((chip) => chip.width < chipLayout.listWidth - 8),
+    JSON.stringify(chipLayout),
+  )
 
   // The compact header must keep Status and FAQ reachable on phones.
   const menuButton = mobile.getByRole('button', { name: 'Menu' })
