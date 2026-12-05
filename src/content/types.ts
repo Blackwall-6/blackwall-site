@@ -1,3 +1,10 @@
+export type Lang = 'en' | 'pt'
+export type TabId = 'simple' | 'advanced' | 'ranking'
+export type TrackId = 'studies' | 'pocs' | 'core' | 'bench'
+export type StageState = 'done' | 'active' | 'pending'
+export type GateState = 'pass' | 'fail' | 'unknown'
+export type RunState = 'success' | 'failure' | 'running' | 'unknown'
+
 export interface TabContent {
   title: string
   intro: string
@@ -8,19 +15,77 @@ export interface Section {
   id: string
   heading: string
   paragraphs: string[]
+  bullets?: string[]
   code?: string
 }
 
 export interface SiteData {
-  tabs: Record<'simple' | 'advanced' | 'ranking', TabContent>
-  languages: Record<'pt' | 'en', LanguageStrings>
+  tabs: Record<TabId, TabContent>
+  ui: UiStrings
 }
 
-export interface LanguageStrings {
-  simpleTab: string
-  advancedTab: string
-  rankingTab: string
+export interface UiStrings {
+  languageName: string
   languageToggle: string
-  projectName: string
-  projectTagline: string
+  skipTo: string
+  contentEyebrow: string
+  nav: {
+    status: string
+    simple: string
+    advanced: string
+    ranking: string
+    source: string
+  }
+  hero: {
+    eyebrow: string
+    title: string
+    lead: string
+    license: string
+    stageWord: string
+    ofWord: string
+    core: string
+  }
+  status: {
+    title: string
+    intro: string
+    updated: string
+    stageTitle: string
+    stageNote: string
+    gatesTitle: string
+    gatesNote: string
+    tracksTitle: string
+    tracksNote: string
+    ciTitle: string
+    ciSuccess: string
+    ciFailure: string
+    ciUnknown: string
+    ciLastRun: string
+    done: string
+    active: string
+    queued: string
+    ofTasks: string
+    stateLabels: Record<StageState, string>
+    gateLabels: Record<GateState, string>
+    runLabels: Record<RunState, string>
+    stageNames: Record<string, string>
+    gateNames: Record<string, { name: string; checks: string }>
+    trackNames: Record<TrackId, string>
+    snapshotNote: string
+  }
+  footer: {
+    license: string
+    licenseNote: string
+    built: string
+    linksTitle: string
+  }
+}
+
+export interface StatusData {
+  updated: string
+  stage: { current: number; total: number }
+  stages: { id: number; state: StageState }[]
+  gates: { id: string; state: GateState }[]
+  tracks: { id: TrackId; done: number; active: number; queued: number; total: number }[]
+  totals: { done: number; active: number; queued: number; total: number }
+  ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
 }

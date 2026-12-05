@@ -1,0 +1,85 @@
+{
+  "updated": "2026-12-05",
+  "stage": {
+    "current": 3,
+    "total": 4
+  },
+  "stages": [
+    {
+      "id": 0,
+      "state": "done"
+    },
+    {
+      "id": 1,
+      "state": "done"
+    },
+    {
+      "id": 2,
+      "state": "active"
+    },
+    {
+      "id": 3,
+      "state": "active"
+    },
+    {
+      "id": 4,
+      "state": "pending"
+    }
+  ],
+  "gates": [
+    {
+      "id": "G1",
+      "state": "pass"
+    },
+    {
+      "id": "G2",
+      "state": "pass"
+    },
+    {
+      "id": "G3",
+      "state": "pass"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "studies",
+      "done": 4,
+      "active": 2,
+      "queued": 1,
+      "total": 7
+    },
+    {
+      "id": "pocs",
+      "done": 2,
+      "active": 2,
+      "queued": 0,
+      "total": 4
+    },
+    {
+      "id": "core",
+      "done": 0,
+      "active": 3,
+      "queued": 1,
+      "total": 4
+    },
+    {
+      "id": "bench",
+      "done": 0,
+      "active": 0,
+      "queued": 1,
+      "total": 1
+    }
+  ],
+  "totals": {
+    "done": 6,
+    "active": 7,
+    "queued": 3,
+    "total": 16
+  },
+  "ci": {
+    "workflow": "CI",
+    "conclusion": "success",
+    "branch": "main",
+    "at": "2026-12-05T00:07:31Z"
+  }
+}

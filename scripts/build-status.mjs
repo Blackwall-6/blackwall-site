@@ -1,0 +1,149 @@
+#!/usr/bin/env node
+// Regenerates src/content/status.json from the GitHub task board and CI runs.
+//
+// Usage:
+//   npm run status                 # uses the local `gh` login
+//   BLACKWALL_STATUS_TOKEN=... npm run status
+//
+// The site never calls GitHub at runtime: it renders the committed snapshot, so
+// the build stays offline and reproducible. Run this to refresh the snapshot.
+import { execFileSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const OUT = resolve(ROOT, 'src/content/status.json')
+
+const REPO = 'Blackwall-6/Blackwall-private'
+const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
+const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
+
+// Stages are a plan decision, not something the API can tell us. Stages 0 and 1
+// closed; 2 and 3 are open at the same time while the proofs of concept finish.
+const STAGES = [
+  { id: 0, state: 'done' },
+  { id: 1, state: 'done' },
+  { id: 2, state: 'active' },
+  { id: 3, state: 'active' },
+  { id: 4, state: 'pending' },
+]
+const CURRENT_STAGE = 3
+
+function hasGh() {
+  try {
+    execFileSync('gh', ['--version'], { stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+}
+
+function ghApi(path) {
+  const env = { ...process.env }
+  if (process.env.BLACKWALL_STATUS_TOKEN) env.GH_TOKEN = process.env.BLACKWALL_STATUS_TOKEN
+  // --slurp wraps every page in one array, so the output is always valid JSON.
+  const out = execFileSync('gh', ['api', '--paginate', '--slurp', path], {
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+    env,
+  })
+  const pages = JSON.parse(out)
+  return pages.flatMap((page) => (Array.isArray(page) ? page : [page]))
+}
+
+function keepCommitted(reason) {
+  console.warn(`status: ${reason}; keeping the committed snapshot.`)
+  try {
+    readFileSync(OUT, 'utf8')
+    process.exit(0)
+  } catch {
+    console.error('status: no committed snapshot to fall back to.')
+    process.exit(1)
+  }
+}
+
+if (!hasGh()) keepCommitted('the gh CLI is not available')
+
+let issues
+let runs
+try {
+  issues = ghApi(`repos/${REPO}/issues?state=all&per_page=100`)
+  runs = ghApi(`repos/${REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+} catch (error) {
+  keepCommitted(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
+}
+
+// Task issues carry the `task` label and a title that starts with their ID.
+// One task can have an older duplicate issue, so keep the newest per ID.
+const byId = new Map()
+for (const issue of issues) {
+  if (issue.pull_request) continue
+  const labels = (issue.labels ?? []).map((label) => (typeof label === 'string' ? label : label.name))
+  if (!labels.includes('task')) continue
+  const match = /^([EVNM]\d+)\b/.exec(issue.title ?? '')
+  if (!match) continue
+  const id = match[1]
+  const previous = byId.get(id)
+  if (!previous || previous.number < issue.number) {
+    byId.set(id, { id, number: issue.number, state: issue.state, labels })
+  }
+}
+
+const tracks = new Map(TRACK_ORDER.map((id) => [id, { id, done: 0, active: 0, queued: 0, total: 0 }]))
+for (const task of byId.values()) {
+  const track = tracks.get(TRACK_BY_PREFIX[task.id[0]])
+  if (!track) continue
+  track.total += 1
+  if (task.state === 'closed') track.done += 1
+  else if (task.labels.includes('in-progress')) track.active += 1
+  else track.queued += 1
+}
+
+const ordered = TRACK_ORDER.map((id) => tracks.get(id))
+const totals = ordered.reduce(
+  (acc, track) => ({
+    done: acc.done + track.done,
+    active: acc.active + track.active,
+    queued: acc.queued + track.queued,
+    total: acc.total + track.total,
+  }),
+  { done: 0, active: 0, queued: 0, total: 0 },
+)
+
+// The runs endpoint answers with { workflow_runs: [...] }, not a bare array.
+const latest = runs.flatMap((page) => page.workflow_runs ?? [page])[0]
+const conclusion = !latest
+  ? 'unknown'
+  : latest.status !== 'completed'
+    ? 'running'
+    : latest.conclusion === 'success'
+      ? 'success'
+      : 'failure'
+
+const gates = ['G1', 'G2', 'G3'].map((id) => ({
+  id,
+  state: conclusion === 'success' ? 'pass' : conclusion === 'failure' ? 'fail' : 'unknown',
+}))
+
+const status = {
+  updated: new Date().toISOString().slice(0, 10),
+  stage: { current: CURRENT_STAGE, total: 4 },
+  stages: STAGES,
+  gates,
+  tracks: ordered,
+  totals,
+  ci: {
+    workflow: 'CI',
+    conclusion,
+    branch: latest?.head_branch ?? 'main',
+    at: latest?.created_at ?? null,
+  },
+}
+
+writeFileSync(OUT, `${JSON.stringify(status, null, 2)}\n`, 'utf8')
+console.log(
+  `status: wrote ${OUT} (${totals.done}/${totals.total} tasks done, gates ${gates
+    .map((gate) => `${gate.id}:${gate.state}`)
+    .join(' ')})`,
+)

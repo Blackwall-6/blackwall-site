@@ -1,0 +1,215 @@
+<script setup lang="ts">
+import type { TabId, UiStrings, SiteData } from '../content/types'
+
+const props = defineProps<{
+  ui: UiStrings
+  data: SiteData
+  activeTab: TabId
+}>()
+
+const emit = defineEmits<{
+  (event: 'update:activeTab', tab: TabId): void
+}>()
+
+const tabs: { id: TabId; label: string }[] = [
+  { id: 'simple', label: props.ui.nav.simple },
+  { id: 'advanced', label: props.ui.nav.advanced },
+  { id: 'ranking', label: props.ui.nav.ranking },
+]
+
+function select(tab: TabId) {
+  emit('update:activeTab', tab)
+}
+
+function onKeydown(event: KeyboardEvent, index: number) {
+  const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, Home: 0, End: tabs.length - 1 }
+  const step = keys[event.key]
+  if (step === undefined) return
+  event.preventDefault()
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + step + tabs.length) % tabs.length
+  select(tabs[next].id)
+  const el = document.getElementById(`tab-${tabs[next].id}`)
+  el?.focus()
+}
+</script>
+
+<template>
+  <section id="content" class="content" aria-labelledby="content-title">
+    <div class="wrap">
+      <div class="tabs-head">
+        <p class="eyebrow">{{ ui.contentEyebrow }}</p>
+        <h2 id="content-title">{{ data.tabs[activeTab].title }}</h2>
+        <p class="intro">{{ data.tabs[activeTab].intro }}</p>
+      </div>
+
+      <div class="tablist" role="tablist" aria-label="Content views">
+        <button
+          v-for="(tab, index) in tabs"
+          :id="`tab-${tab.id}`"
+          :key="tab.id"
+          class="tab"
+          role="tab"
+          type="button"
+          :aria-selected="activeTab === tab.id"
+          :aria-controls="`panel-${tab.id}`"
+          :tabindex="activeTab === tab.id ? 0 : -1"
+          :data-active="activeTab === tab.id"
+          @click="select(tab.id)"
+          @keydown="onKeydown($event, index)"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+
+      <div
+        :id="`panel-${activeTab}`"
+        class="panel"
+        role="tabpanel"
+        :aria-labelledby="`tab-${activeTab}`"
+        tabindex="0"
+      >
+        <article v-for="section in data.tabs[activeTab].sections" :id="section.id" :key="section.id" class="section">
+          <h3>{{ section.heading }}</h3>
+          <div class="body">
+            <p v-for="paragraph in section.paragraphs" :key="paragraph">{{ paragraph }}</p>
+            <ul v-if="section.bullets" class="bullets">
+              <li v-for="bullet in section.bullets" :key="bullet">{{ bullet }}</li>
+            </ul>
+            <pre v-if="section.code" class="code"><code>{{ section.code }}</code></pre>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.content {
+  padding: 3.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.tabs-head {
+  max-width: 70ch;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-top: 0.6rem;
+}
+
+.intro {
+  color: var(--muted);
+  margin-top: 0.7rem;
+  font-size: 0.95rem;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 1.75rem 0 0;
+  padding: 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: var(--panel);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.tab {
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 0.42rem 0.95rem;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[data-active='true'] {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.panel {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.section {
+  background: var(--panel);
+  padding: 1.5rem 1.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 0.5fr) minmax(0, 1.5fr);
+  gap: 1.5rem;
+}
+
+h3 {
+  font-size: 0.95rem;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.body p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bullets {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.bullets li::marker {
+  color: var(--accent);
+}
+
+.code {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  background: #080d14;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  color: #b9cbdd;
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 820px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    padding: 1.25rem 1.15rem;
+  }
+  .content {
+    padding: 2.75rem 0;
+  }
+}
+</style>

@@ -1,133 +1,85 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
-import { pt, en } from './content'
-import progressSvg from './assets/progress.svg?url'
+import { computed, ref, watch } from 'vue'
+import AppHeader from './components/AppHeader.vue'
+import HeroSection from './components/HeroSection.vue'
+import StatusSection from './components/StatusSection.vue'
+import ContentTabs from './components/ContentTabs.vue'
+import AppFooter from './components/AppFooter.vue'
+import { en, pt, status } from './content'
+import type { Lang, TabId } from './content/types'
 
 interface Props {
-  initialLang: 'pt' | 'en'
+  initialLang?: Lang
 }
 
-const props = defineProps<Props>()
-const lang = ref<'pt' | 'en'>(props.initialLang)
-const activeTab = ref<'simple' | 'advanced' | 'ranking'>('simple')
+const props = withDefaults(defineProps<Props>(), { initialLang: 'en' })
 
 const LICENSE = 'GPL-3.0-or-later'
+const STORAGE_KEY = 'blackwall.lang'
+
+function storedLang(): Lang | null {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY)
+    return value === 'pt' || value === 'en' ? value : null
+  } catch {
+    return null
+  }
+}
+
+const lang = ref<Lang>(props.initialLang)
+const activeTab = ref<TabId>('simple')
 
 const data = computed(() => (lang.value === 'pt' ? pt : en))
-const currentTab = computed(() => data.value.tabs[activeTab.value])
-const currentLang = computed(() => data.value.languages[lang.value])
+const ui = computed(() => data.value.ui)
 
-watch(lang, (value) => {
-  document.documentElement.lang = value === 'pt' ? 'pt-BR' : 'en'
-})
+watch(
+  lang,
+  (value) => {
+    document.documentElement.lang = value === 'pt' ? 'pt-PT' : 'en'
+    try {
+      localStorage.setItem(STORAGE_KEY, value)
+    } catch {
+      /* storage can be blocked; the page still works */
+    }
+  },
+  { immediate: true },
+)
 
-function switchTab(tab: 'simple' | 'advanced' | 'ranking') {
-  activeTab.value = tab
+// A stored preference wins, but English stays the default for new visitors.
+const preferred = storedLang()
+if (preferred) lang.value = preferred
+
+function setLang(value: Lang) {
+  lang.value = value
 }
 
 function toggleLang() {
   lang.value = lang.value === 'pt' ? 'en' : 'pt'
 }
+
+function selectTab(tab: TabId) {
+  activeTab.value = tab
+}
 </script>
 
 <template>
-  <div class="container">
-    <header class="header">
-      <h1>{{ currentLang.projectName }}</h1>
-      <p class="tagline">{{ currentLang.projectTagline }}</p>
-      <button @click="toggleLang">{{ currentLang.languageToggle }}</button>
-    </header>
+  <div id="top">
+    <a class="skip-link" href="#status">{{ ui.skipTo }}</a>
 
-    <nav class="tabs">
-      <button
-        v-for="tab in ['simple', 'advanced', 'ranking']"
-        :key="tab"
-        :class="{ active: activeTab === tab }"
-        @click="switchTab(tab)"
-      >
-        {{ currentLang[tab + 'Tab'] }}
-      </button>
-    </nav>
+    <AppHeader
+      :ui="ui"
+      :lang="lang"
+      @toggle-lang="toggleLang"
+      @select-lang="setLang"
+      @select-tab="selectTab"
+    />
 
-    <main class="content">
-      <h2>{{ currentTab.title }}</h2>
-      <p>{{ currentTab.intro }}</p>
-
-      <section v-for="section in currentTab.sections" :key="section.id" class="section">
-        <h3>{{ section.heading }}</h3>
-        <p v-for="p in section.paragraphs" :key="p">{{ p }}</p>
-        <pre v-if="section.code">{{ section.code }}</pre>
-      </section>
+    <main>
+      <HeroSection :ui="ui" :status="status" />
+      <StatusSection :ui="ui" :status="status" :lang="lang" />
+      <ContentTabs v-model:active-tab="activeTab" :ui="ui" :data="data" />
     </main>
 
-    <footer class="footer">
-      <img :src="progressSvg" alt="Progress" />
-      <p>{{ lang === 'pt' ? 'Licença' : 'License' }} {{ LICENSE }}</p>
-    </footer>
+    <AppFooter :ui="ui" :license="LICENSE" />
   </div>
 </template>
-
-<style scoped>
-.container {
-  font-family: system-ui, -apple-system, sans-serif;
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 2rem;
-  box-sizing: border-box;
-  color: #111827;
-}
-.header {
-  margin-bottom: 2rem;
-}
-.header h1 {
-  font-size: 2rem;
-  margin: 0;
-}
-.tagline {
-  color: #666;
-  margin: 0.5rem 0;
-}
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
-}
-.tabs button {
-  padding: 0.5rem 1rem;
-  border: 1px solid #ccc;
-  background: #fff;
-  cursor: pointer;
-}
-.tabs button.active {
-  background: #2563eb;
-  color: #fff;
-  border-color: #2563eb;
-}
-.section {
-  margin-bottom: 1.5rem;
-}
-.section h3 {
-  margin-top: 0;
-}
-.footer {
-  margin-top: 2rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
-  font-size: 0.9rem;
-  color: #666;
-}
-.footer img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-@media (max-width: 480px) {
-  .container {
-    padding: 1.25rem;
-  }
-  .header h1 {
-    font-size: 1.6rem;
-  }
-}
-</style>
