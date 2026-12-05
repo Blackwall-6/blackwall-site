@@ -256,7 +256,8 @@ export const pt: SiteData = {
       gatesNote: 'Correm em cada pull request e em cada push para a main.',
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
-      tracksNote: 'Tarefas fechadas estão concluídas; abertas com etiqueta in-progress estão ativas; as restantes estão em fila.',
+      tracksNote:
+        'Tarefas fechadas estão concluídas; abertas com etiqueta in-progress estão ativas; bloqueadas estão bloqueadas; as restantes estão em fila.',
       ciTitle: 'Integração contínua',
       ciSuccess: 'A passar',
       ciFailure: 'A falhar',
@@ -264,6 +265,7 @@ export const pt: SiteData = {
       ciLastRun: 'Última execução',
       done: 'concluídas',
       active: 'ativas',
+      blocked: 'bloqueadas',
       queued: 'em fila',
       ofTasks: 'tarefas',
       stateLabels: { done: 'Concluída', active: 'Em curso', pending: 'Não iniciada' },

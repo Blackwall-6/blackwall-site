@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/status.json')
 
-const REPO = 'Blackwall-6/Blackwall-private'
+const REPO = 'Blackwall-6/blackwall-plan-tasks'
 const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
 const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
 
@@ -92,12 +92,15 @@ for (const issue of issues) {
   }
 }
 
-const tracks = new Map(TRACK_ORDER.map((id) => [id, { id, done: 0, active: 0, queued: 0, total: 0 }]))
+const tracks = new Map(
+  TRACK_ORDER.map((id) => [id, { id, done: 0, active: 0, queued: 0, blocked: 0, total: 0 }]),
+)
 for (const task of byId.values()) {
   const track = tracks.get(TRACK_BY_PREFIX[task.id[0]])
   if (!track) continue
   track.total += 1
   if (task.state === 'closed') track.done += 1
+  else if (task.labels.includes('blocked')) track.blocked += 1
   else if (task.labels.includes('in-progress')) track.active += 1
   else track.queued += 1
 }
@@ -108,9 +111,10 @@ const totals = ordered.reduce(
     done: acc.done + track.done,
     active: acc.active + track.active,
     queued: acc.queued + track.queued,
+    blocked: acc.blocked + track.blocked,
     total: acc.total + track.total,
   }),
-  { done: 0, active: 0, queued: 0, total: 0 },
+  { done: 0, active: 0, queued: 0, blocked: 0, total: 0 },
 )
 
 // The runs endpoint answers with { workflow_runs: [...] }, not a bare array.
@@ -145,7 +149,7 @@ const status = {
 
 writeFileSync(OUT, `${JSON.stringify(status, null, 2)}\n`, 'utf8')
 console.log(
-  `status: wrote ${OUT} (${totals.done}/${totals.total} tasks done, gates ${gates
+  `status: wrote ${OUT} (${totals.done}/${totals.total} tasks done, ${totals.blocked} blocked, gates ${gates
     .map((gate) => `${gate.id}:${gate.state}`)
     .join(' ')})`,
 )

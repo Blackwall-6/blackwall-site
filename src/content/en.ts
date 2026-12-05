@@ -256,7 +256,8 @@ export const en: SiteData = {
       gatesNote: 'Run on every pull request and every push to main.',
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
-      tracksNote: 'Closed tasks are done; open tasks with an in-progress label are active; the rest are queued.',
+      tracksNote:
+        'Closed tasks are done; open tasks with an in-progress label are active; blocked tasks are blocked; the rest are queued.',
       ciTitle: 'Continuous integration',
       ciSuccess: 'Passing',
       ciFailure: 'Failing',
@@ -264,6 +265,7 @@ export const en: SiteData = {
       ciLastRun: 'Last run',
       done: 'done',
       active: 'active',
+      blocked: 'blocked',
       queued: 'queued',
       ofTasks: 'tasks',
       stateLabels: { done: 'Done', active: 'In progress', pending: 'Not started' },

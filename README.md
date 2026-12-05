@@ -66,7 +66,8 @@ The status section (`src/components/StatusSection.vue`) renders
 - `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
   `main` passed.
 - `tracks` / `totals`: task counts per track, from the task issues
-  (closed = done, open with the `in-progress` label = active, the rest = queued).
+  (closed = done, open with the `blocked` label = blocked, open with the
+  `in-progress` label = active, the rest = queued).
 - `ci`: the last `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: reading a private repository

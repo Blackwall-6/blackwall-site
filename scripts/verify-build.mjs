@@ -148,6 +148,9 @@ try {
   check('four task tracks rendered', trackRows === 4, String(trackRows))
   const overall = (await page.textContent('.score-value'))?.replace(/\s+/g, '') ?? ''
   check('task totals rendered', /^\d+\/\d+$/.test(overall), overall)
+  const blockedLegend = page.locator('.legend .legend-blocked')
+  const blockedText = (await blockedLegend.innerText()) ?? ''
+  check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
   const stagePercents = await page.locator('.stage .pct-value').allTextContents()
   check(

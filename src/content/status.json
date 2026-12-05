@@ -51,6 +51,7 @@
       "done": 4,
       "active": 3,
       "queued": 0,
+      "blocked": 0,
       "total": 7
     },
     {
@@ -58,27 +59,31 @@
       "done": 2,
       "active": 2,
       "queued": 0,
+      "blocked": 0,
       "total": 4
     },
     {
       "id": "core",
       "done": 0,
-      "active": 3,
-      "queued": 1,
+      "active": 4,
+      "queued": 0,
+      "blocked": 0,
       "total": 4
     },
     {
       "id": "bench",
       "done": 0,
       "active": 0,
-      "queued": 1,
+      "queued": 0,
+      "blocked": 1,
       "total": 1
     }
   ],
   "totals": {
     "done": 6,
-    "active": 8,
-    "queued": 2,
+    "active": 9,
+    "queued": 0,
+    "blocked": 1,
     "total": 16
   },
   "ci": {

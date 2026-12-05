@@ -114,6 +114,7 @@ export interface UiStrings {
     ciLastRun: string
     done: string
     active: string
+    blocked: string
     queued: string
     ofTasks: string
     stateLabels: Record<StageState, string>
@@ -153,7 +154,7 @@ export interface StatusData {
   stage: { current: number; total: number }
   stages: { id: number; state: StageState; percent: number }[]
   gates: { id: string; state: GateState }[]
-  tracks: { id: TrackId; done: number; active: number; queued: number; total: number }[]
-  totals: { done: number; active: number; queued: number; total: number }
+  tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
+  totals: { done: number; active: number; queued: number; blocked: number; total: number }
   ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
 }

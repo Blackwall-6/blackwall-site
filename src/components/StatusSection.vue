@@ -104,6 +104,7 @@ const activePercent = computed(() =>
           <ul class="legend flex flex-wrap gap-[1rem] list-none p-0 m-0 text-[0.78rem] text-muted" role="list">
             <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-accent"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
             <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px]  inline-block bg-warm"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
+            <li class="legend-blocked inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-blocked w-[9px] h-[9px]  inline-block bg-danger"></span>{{ status.totals.blocked }} {{ ui.status.blocked }}</li>
             <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px]  inline-block bg-border-strong"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
           </ul>
         </div>
@@ -178,7 +179,7 @@ const activePercent = computed(() =>
             <li v-for="track in status.tracks" :key="track.id" class="track p-[0.6rem_0.85rem] border border-border  bg-panel">
               <span class="track-top flex items-baseline justify-between gap-[0.75rem] mb-[0.5rem]">
                 <span class="track-name text-[0.86rem]">{{ ui.status.trackNames[track.id] }}</span>
-                <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}</span>
+                <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}<span v-if="track.blocked > 0" class="track-blocked text-danger"> · {{ track.blocked }} {{ ui.status.blocked }}</span></span>
               </span>
               <span class="bar track-bar h-[6px] relative w-full  bg-[#1e1e1e] overflow-hidden">
                 <span class="fill done absolute inset-y-0 left-0  bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
