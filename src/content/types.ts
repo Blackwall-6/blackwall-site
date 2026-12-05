@@ -59,6 +59,8 @@ export interface UiStrings {
     primaryNav: string
     contentTabs: string
     discord: string
+    brandHome: string
+    languageGroup: string
   }
   hero: {
     eyebrow: string
@@ -74,6 +76,7 @@ export interface UiStrings {
     core: string
     statStages: string
     statTasks: string
+    noBuild: string
     statGates: string
     statStack: string
     statStackValue: string
@@ -143,6 +146,9 @@ export interface UiStrings {
     linksTitle: string
     backToTop: string
     discord: string
+    tagline: string
+    blurb: string
+    siteRepo: string
   }
 }
 

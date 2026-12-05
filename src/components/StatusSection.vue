@@ -73,6 +73,7 @@ const activePercent = computed(() =>
     : Math.round((props.status.totals.active / props.status.totals.total) * 100),
 )
 const blockedPercent = computed(() => percent(props.status.totals.blocked, props.status.totals.total))
+const queuedPercent = computed(() => percent(props.status.totals.queued, props.status.totals.total))
 </script>
 
 <template>
@@ -102,6 +103,7 @@ const blockedPercent = computed(() => percent(props.status.totals.blocked, props
             <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${overall}%` }"></span>
             <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
             <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${blockedPercent}%`, left: `${overall + activePercent}%` }"></span>
+            <span class="fill queued absolute inset-y-0  bg-[var(--status-queued)]" :style="{ width: `${queuedPercent}%`, left: `${overall + activePercent + blockedPercent}%` }"></span>
           </div>
           <ul class="legend flex flex-wrap gap-[1rem] list-none p-0 m-0 text-[0.78rem] text-muted" role="list">
             <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-[var(--status-done)]"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
@@ -130,13 +132,13 @@ const blockedPercent = computed(() => percent(props.status.totals.blocked, props
         </div>
         <ol class="stages list-none m-0 p-0 grid grid-cols-[repeat(5,_minmax(0_,_1fr))] gap-[0.75rem]">
           <li
-            v-for="stage in status.stages"
+            v-for="(stage, index) in status.stages"
             :key="stage.id"
             class="stage relative flex flex-col gap-[0.3rem] p-[0.9rem_0.95rem_1rem] border border-border  bg-panel"
             :data-state="stage.state"
             :aria-current="stage.state === 'active' ? 'step' : undefined"
           >
-            <span class="stage-num mono text-[0.68rem] text-faint tracking-[0.1em]">{{ stage.id }}</span>
+            <span class="stage-num mono text-[0.68rem] text-faint tracking-[0.1em]">{{ String(index + 1).padStart(2, '0') }}</span>
             <span class="stage-name text-[0.88rem] leading-[1.3]">{{ ui.status.stageNames[String(stage.id)] }}</span>
             <div class="stage-pct flex items-center gap-[0.45rem] mt-[0.55rem]">
               <span class="pct-value mono text-[0.72rem] text-text tracking-[0.02em] min-w-[2.4rem]">{{ stage.percent }}%</span>
@@ -182,6 +184,7 @@ const blockedPercent = computed(() => percent(props.status.totals.blocked, props
                 <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
                 <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
                 <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${percent(track.blocked, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total)}%` }"></span>
+                <span class="fill queued absolute inset-y-0  bg-[var(--status-queued)]" :style="{ width: `${percent(track.queued, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total) + percent(track.blocked, track.total)}%` }"></span>
               </span>
             </li>
           </ul>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import type { TabId, UiStrings, SiteData } from '../content/types'
 
 const props = defineProps<{
@@ -11,24 +12,28 @@ const emit = defineEmits<{
   (event: 'update:activeTab', tab: TabId): void
 }>()
 
-const tabs: { id: TabId; label: string }[] = [
+// The strip lists detail levels only. The ranking copy stays in both language
+// files, but the tab is hidden until there is data to rank.
+const tabs = computed<{ id: TabId; label: string }[]>(() => [
   { id: 'simple', label: props.ui.nav.simple },
   { id: 'advanced', label: props.ui.nav.advanced },
-  { id: 'ranking', label: props.ui.nav.ranking },
-]
+])
+
+const PANEL_ID = 'content-panel'
 
 function select(tab: TabId) {
   emit('update:activeTab', tab)
 }
 
 function onKeydown(event: KeyboardEvent, index: number) {
-  const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, Home: 0, End: tabs.length - 1 }
+  const list = tabs.value
+  const keys: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1, Home: 0, End: list.length - 1 }
   const step = keys[event.key]
   if (step === undefined) return
   event.preventDefault()
-  const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + step + tabs.length) % tabs.length
-  select(tabs[next].id)
-  const el = document.getElementById(`tab-${tabs[next].id}`)
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? list.length - 1 : (index + step + list.length) % list.length
+  select(list[next].id)
+  const el = document.getElementById(`tab-${list[next].id}`)
   el?.focus()
 }
 </script>
@@ -51,7 +56,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
           role="tab"
           type="button"
           :aria-selected="activeTab === tab.id"
-          :aria-controls="`panel-${tab.id}`"
+          :aria-controls="PANEL_ID"
           :tabindex="activeTab === tab.id ? 0 : -1"
           :data-active="activeTab === tab.id"
           @click="select(tab.id)"
@@ -62,7 +67,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
       </div>
 
       <div
-        :id="`panel-${activeTab}`"
+        :id="PANEL_ID"
         class="panel"
         role="tabpanel"
         :aria-labelledby="`tab-${activeTab}`"
@@ -127,6 +132,9 @@ h2 {
   border: 1px solid transparent;
   border-radius: 0;
   padding: 0.46rem 0.95rem;
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
   transition:
     color 0.05s steps(1),

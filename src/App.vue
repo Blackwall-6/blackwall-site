@@ -56,10 +56,6 @@ function setLang(value: Lang) {
   lang.value = value
 }
 
-function toggleLang() {
-  lang.value = lang.value === 'pt' ? 'en' : 'pt'
-}
-
 function selectTab(tab: TabId) {
   activeTab.value = tab
 }
@@ -72,14 +68,11 @@ function selectTab(tab: TabId) {
     <AppHeader
       :ui="ui"
       :lang="lang"
-      :active-tab="activeTab"
-      @toggle-lang="toggleLang"
       @select-lang="setLang"
-      @select-tab="selectTab"
     />
 
     <main>
-      <HeroSection :ui="ui" :status="status" />
+      <HeroSection :ui="ui" :status="status" @select-tab="selectTab" />
       <StatusSection :ui="ui" :status="status" :lang="lang" />
       <FeatureSection :ui="ui" :features="data.features" />
       <ContentTabs v-model:active-tab="activeTab" :ui="ui" :data="data" />
@@ -87,6 +80,6 @@ function selectTab(tab: TabId) {
       <ContributeSection :ui="ui" />
     </main>
 
-    <AppFooter :ui="ui" :license="LICENSE" />
+    <AppFooter :ui="ui" :license="LICENSE" @select-tab="selectTab" />
   </div>
 </template>
