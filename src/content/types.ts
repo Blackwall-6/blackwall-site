@@ -49,7 +49,6 @@ export interface UiStrings {
     advanced: string
     ranking: string
     faq: string
-    contribute: string
     features: string
     source: string
   }
@@ -78,20 +77,6 @@ export interface UiStrings {
     eyebrow: string
     title: string
     intro: string
-  }
-  contribute: {
-    eyebrow: string
-    title: string
-    intro: string
-    stepsTitle: string
-    steps: { title: string; body: string }[]
-    commandsTitle: string
-    rulesTitle: string
-    rules: string[]
-    ctaRepo: string
-    ctaGuide: string
-    ctaIssues: string
-    commandNote: string
   }
   status: {
     title: string
@@ -124,9 +109,9 @@ export interface UiStrings {
   footer: {
     license: string
     licenseNote: string
-    built: string
     linksTitle: string
     backToTop: string
+    discord: string
   }
 }
 

@@ -183,7 +183,6 @@ export const pt: SiteData = {
       advanced: 'Avançado',
       ranking: 'Ranking',
       faq: 'Perguntas',
-      contribute: 'Contribuir',
       features: 'Camadas do runner',
       source: 'Código',
     },
@@ -214,43 +213,6 @@ export const pt: SiteData = {
       eyebrow: 'Respostas diretas',
       title: 'Perguntas que aparecem primeiro',
       intro: 'As respostas curtas, com a parte que costuma ficar de fora incluída.',
-    },
-    contribute: {
-      eyebrow: 'Contribuir',
-      title: 'Ajuda a construir o runner',
-      intro:
-        'O projeto é aberto e revisto. O âmbito acorda-se antes do código, cada alteração chega como pull request e as mesmas verificações correm sobre ela como sobre o trabalho dos maintainers.',
-      stepsTitle: 'Como uma alteração entra',
-      steps: [
-        {
-          title: 'Abre primeiro uma issue',
-          body: 'Diz o que queres mudar e a que etapa serve. Acordar o âmbito primeiro é a razão pela qual os pull requests aqui não voltam atrás por falta de direção.',
-        },
-        {
-          title: 'Ramo, build, verificação',
-          body: 'Parte da main, corre localmente o site ou a ferramenta que tocaste e mantém a alteração num só assunto. Corre npm run verify antes de fazer push.',
-        },
-        {
-          title: 'Abre o pull request',
-          body: 'Escreve em inglês, diz o que verificaste e junta a prova que a alteração exige: uma medição para desempenho, um teste para comportamento.',
-        },
-        {
-          title: 'Revisão e merge',
-          body: 'Dois maintainers revêem. O autor não faz merge da sua própria alteração, e uma revisão substantiva conta para o ranking de contribuidores.',
-        },
-      ],
-      commandsTitle: 'Correr o site localmente',
-      rulesTitle: 'Regras que não são negociáveis',
-      rules: [
-        'GPL-3.0-or-later. As contribuições chegam sob a mesma licença.',
-        'Pull requests, commits e comentários de revisão em inglês.',
-        'Sem dados de jogos, chaves de retalho, capturas ou binários proprietários em nenhum commit.',
-        'Mudar a linguagem de um componente exige uma medição, não uma preferência.',
-      ],
-      ctaRepo: 'Repositório',
-      ctaGuide: 'Guia de contribuição',
-      ctaIssues: 'Issues abertas',
-      commandNote: 'Node 20 ou mais recente. A build é offline e reproduzível; não precisa de segredos.',
     },
     status: {
       title: 'Estado do projeto',
@@ -300,9 +262,9 @@ export const pt: SiteData = {
     footer: {
       license: 'Licença',
       licenseNote: 'Código do núcleo e ferramentas, para toda a organização.',
-      built: 'Site estático construído com Vite, Vue e TypeScript. Sem rastreadores, sem cookies.',
       linksTitle: 'Projeto',
       backToTop: 'Voltar ao topo',
+      discord: 'Discord',
     },
   },
 }

@@ -131,7 +131,7 @@ try {
   check('document lang is en', (await page.getAttribute('html', 'lang')) === 'en')
   const h1 = (await page.textContent('h1'))?.trim() ?? ''
   check('hero headline is English', h1.includes('Xbox Series X|S titles'), h1)
-  check('stage chip comes from status data', (await page.textContent('.chip.accent'))?.includes('Stage 3 of 4'))
+  check('stage chip comes from status data', (await page.textContent('.chip-accent'))?.includes('Stage 3 of 4'))
 
   // Status section.
   const stageCards = await page.locator('.stage').count()
@@ -162,11 +162,6 @@ try {
   await page.locator('#faq summary').first().click()
   const faqOpen = await page.locator('#faq details').first().getAttribute('open')
   check('faq accordion opens', faqOpen !== null)
-  await page.locator('#faq summary').first().click()
-  const commands = (await page.textContent('#contribute .commands')) ?? ''
-  check('contribution commands shown', commands.includes('npm ci') && commands.includes('npm run verify'))
-  const contributeLinks = await page.locator('#contribute .cta a').count()
-  check('contribution links rendered', contributeLinks === 3, String(contributeLinks))
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''

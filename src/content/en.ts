@@ -183,7 +183,6 @@ export const en: SiteData = {
       advanced: 'Advanced',
       ranking: 'Ranking',
       faq: 'FAQ',
-      contribute: 'Contribute',
       features: 'Runner layers',
       source: 'Source',
     },
@@ -214,43 +213,6 @@ export const en: SiteData = {
       eyebrow: 'Straight answers',
       title: 'Questions people ask first',
       intro: 'The short answers, with the parts that usually get glossed over left in.',
-    },
-    contribute: {
-      eyebrow: 'Contributing',
-      title: 'Help build the runner',
-      intro:
-        'The project is open and reviewed. Scope is agreed before code, every change arrives as a pull request, and the same gates run on it as on the maintainers\' work.',
-      stepsTitle: 'How a change lands',
-      steps: [
-        {
-          title: 'Open an issue first',
-          body: 'Say what you want to change and which stage it serves. Agreeing scope first is why pull requests here do not bounce on direction.',
-        },
-        {
-          title: 'Branch, build, check',
-          body: 'Branch from main, run the site or the tool you touched locally, and keep the change to one subject. Run npm run verify before you push.',
-        },
-        {
-          title: 'Open the pull request',
-          body: 'Write it in English, state what you verified, and attach the evidence the change needs: a measurement for performance work, a test for behaviour.',
-        },
-        {
-          title: 'Review and merge',
-          body: 'Two maintainers review. The author does not merge their own change, and a substantive review counts toward the contributor ranking.',
-        },
-      ],
-      commandsTitle: 'Run the site locally',
-      rulesTitle: 'Rules that are not negotiable',
-      rules: [
-        'GPL-3.0-or-later. Contributions arrive under the same licence.',
-        'Pull requests, commits and review comments in English.',
-        'No game data, retail keys, captures or proprietary binaries in any commit.',
-        'Component-level language changes need a measurement, not a preference.',
-      ],
-      ctaRepo: 'Repository',
-      ctaGuide: 'Contributing guide',
-      ctaIssues: 'Open issues',
-      commandNote: 'Node 20 or newer. The build is offline and reproducible; no secrets are needed.',
     },
     status: {
       title: 'Project status',
@@ -300,9 +262,9 @@ export const en: SiteData = {
     footer: {
       license: 'License',
       licenseNote: 'Core code and tooling, org-wide.',
-      built: 'Static site built with Vite, Vue and TypeScript. No trackers, no cookies.',
       linksTitle: 'Project',
       backToTop: 'Back to top',
+      discord: 'Discord',
     },
   },
 }
