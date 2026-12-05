@@ -5,7 +5,7 @@ export const en: SiteData = {
     simple: {
       title: 'What Blackwall is',
       intro:
-        'Blackwall runs Xbox Series X|S titles on Windows x64 without emulating console hardware. It takes the title\'s own x64 code, maps it onto the host CPU, replaces the console libraries Windows does not have, and translates the graphics calls to their PC equivalents.',
+        'Blackwall is a native x64 title runner for Xbox Series X|S software on Windows x64, and it is not an emulator: no console hardware is emulated. It is built to take a title\'s own x64 code, map it onto the host CPU, replace the console libraries Windows does not have and translate the graphics calls to their PC equivalents. No title runs end to end on it today.',
       sections: [
         {
           id: 'overview',
@@ -149,7 +149,7 @@ export const en: SiteData = {
     {
       question: 'Does it run games today?',
       answer:
-        'Not end to end. Stage 3, the runner core, is open now and is built on the proofs of concept that already closed. The status panel on this page is the honest picture: it is generated from the task board, not written by hand.',
+        'No. Nothing runs end to end today: the runner is still being built (stage 3, the core) on top of the proofs of concept that already closed, and no commercial title has been taken through a full boot to a playable frame. The status panel on this page is the honest picture: it comes from the task board, not written by hand.',
     },
     {
       question: 'Where does the project stand overall?',
@@ -202,9 +202,9 @@ export const en: SiteData = {
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
       title: 'Xbox Series X|S titles,',
-      titleAccent: 'running natively on Windows x64.',
+      titleAccent: 'built to run natively on Windows x64.',
       lead:
-        'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
+        'Blackwall is built to map a title\'s own x64 code onto the host CPU, replace the console libraries Windows does not have, and translate D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation, and no title runs end to end today.',
       privacyLabel: 'Private repository',
       privacy:
         'Blackwall is built in a private repository. This site is the public status window; access to the code is by invitation.',

@@ -5,7 +5,7 @@ export const pt: SiteData = {
     simple: {
       title: 'O que é o Blackwall',
       intro:
-        'O Blackwall corre títulos do Xbox Series X|S no Windows x64 sem emular o hardware da consola. Pega no código x64 do próprio título, mapeia-o para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz as chamadas gráficas para os equivalentes de PC.',
+        'O Blackwall é um runner nativo x64 de títulos do Xbox Series X|S no Windows x64, e não é um emulador: não emula hardware da consola. Foi feito para pegar no código x64 do próprio título, mapeá-lo para a CPU do computador, substituir as bibliotecas da consola que o Windows não tem e traduzir as chamadas gráficas para os equivalentes de PC. Hoje não corre nenhum título de ponta a ponta.',
       sections: [
         {
           id: 'overview',
@@ -149,7 +149,7 @@ export const pt: SiteData = {
     {
       question: 'Já corre jogos?',
       answer:
-        'Ainda não de ponta a ponta. A etapa 3, o núcleo do runner, está aberta agora e é construída sobre as provas de conceito já fechadas. O painel de estado desta página é o retrato honesto: é gerado a partir do quadro de tarefas, não escrito à mão.',
+        'Não. Hoje nada corre de ponta a ponta: o runner ainda está a ser construído (etapa 3, o núcleo) sobre as provas de conceito já fechadas, e nenhum título comercial chegou a um arranque completo com um frame jogável. O painel de estado desta página é o retrato honesto: vem do quadro de tarefas, não é escrito à mão.',
     },
     {
       question: 'Onde está o projeto no conjunto?',
@@ -202,9 +202,9 @@ export const pt: SiteData = {
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',
       title: 'Títulos do Xbox Series X|S,',
-      titleAccent: 'a correr nativamente no Windows x64.',
+      titleAccent: 'feitos para correr nativamente no Windows x64.',
       lead:
-        'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola.',
+        'O Blackwall foi feito para mapear o código x64 do próprio título para a CPU do computador, substituir as bibliotecas da consola que o Windows não tem e traduzir D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola, e hoje nenhum título corre de ponta a ponta.',
       privacyLabel: 'Repositório privado',
       privacy:
         'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado; o acesso ao código é por convite.',
