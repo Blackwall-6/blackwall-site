@@ -366,6 +366,18 @@ try {
   check('header Discord button visible at 1024px', await tablet.locator('.header-discord').isVisible())
   await tablet.close()
 
+  // Narrow tablet and small-phone widths must keep the header controls inside the page.
+  for (const width of [360, 768]) {
+    const viewportPage = await browser.newPage({ viewport: { width, height: 800 } })
+    await viewportPage.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })
+    const viewportOverflow = await viewportPage.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    )
+    check(`no horizontal overflow at ${width}px`, viewportOverflow <= 0, `${viewportOverflow}px`)
+    check(`header Discord button visible at ${width}px`, await viewportPage.locator('.header-discord').isVisible())
+    await viewportPage.close()
+  }
+
   // Mobile layout must not scroll sideways.
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
   await mobile.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })

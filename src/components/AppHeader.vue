@@ -302,6 +302,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.4rem;
   flex: none;
+  min-height: 2rem;
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
@@ -433,7 +434,13 @@ onBeforeUnmount(() => {
 .mobile-nav .mobile-discord {
   margin-top: 0.3rem;
   border-top: 1px solid var(--border);
-  color: var(--warm);
+  color: var(--signal-cyan);
+}
+
+.mobile-nav .mobile-discord:hover {
+  color: var(--signal-magenta);
+  background: rgba(232, 121, 249, 0.07);
+  border-left-color: var(--signal-magenta);
 }
 
 .progress {
