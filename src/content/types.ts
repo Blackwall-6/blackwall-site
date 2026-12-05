@@ -55,11 +55,16 @@ export interface UiStrings {
     menu: string
     close: string
   }
+  a11y: {
+    primaryNav: string
+    contentTabs: string
+  }
   hero: {
     eyebrow: string
     title: string
     titleAccent: string
     lead: string
+    coverCaption: string
     license: string
     stageWord: string
     ofWord: string

@@ -54,7 +54,7 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
       <aside class="side">
         <figure class="cover slide-up">
           <img :src="banner" alt="" width="1100" height="1100" fetchpriority="high" />
-          <figcaption class="mono">NETWATCH // BARRIER ONLINE</figcaption>
+          <figcaption class="mono">{{ ui.hero.coverCaption }}</figcaption>
         </figure>
 
         <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">

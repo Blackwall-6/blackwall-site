@@ -177,6 +177,16 @@ try {
   const ptHeadline = (await page.textContent('h1'))?.trim() ?? ''
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
+  check(
+    'hero cover caption follows the toggle',
+    ((await page.textContent('.cover figcaption')) ?? '').includes('BARREIRA'),
+    (await page.textContent('.cover figcaption')) ?? '',
+  )
+  check(
+    'primary nav label follows the toggle',
+    (await page.getAttribute('.links', 'aria-label')) === 'Navegação principal',
+    (await page.getAttribute('.links', 'aria-label')) ?? '',
+  )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
   check('toggle returns to English', ((await page.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))

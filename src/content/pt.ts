@@ -189,12 +189,17 @@ export const pt: SiteData = {
       menu: 'Menu',
       close: 'Fechar',
     },
+    a11y: {
+      primaryNav: 'Navegação principal',
+      contentTabs: 'Vistas de conteúdo',
+    },
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',
       title: 'Títulos do Xbox Series X|S,',
       titleAccent: 'a correr nativamente no Windows x64.',
       lead:
         'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola.',
+      coverCaption: 'NETWATCH // BARREIRA ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
       ofWord: 'de',

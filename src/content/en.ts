@@ -189,12 +189,17 @@ export const en: SiteData = {
       menu: 'Menu',
       close: 'Close',
     },
+    a11y: {
+      primaryNav: 'Primary',
+      contentTabs: 'Content views',
+    },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
       title: 'Xbox Series X|S titles,',
       titleAccent: 'running natively on Windows x64.',
       lead:
         'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
+      coverCaption: 'NETWATCH // BARRIER ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
       ofWord: 'of',

@@ -42,7 +42,7 @@ function onKeydown(event: KeyboardEvent, index: number) {
         <p class="intro">{{ data.tabs[activeTab].intro }}</p>
       </div>
 
-      <div class="tablist" role="tablist" aria-label="Content views">
+      <div class="tablist" role="tablist" :aria-label="ui.a11y.contentTabs">
         <button
           v-for="(tab, index) in tabs"
           :id="`tab-${tab.id}`"

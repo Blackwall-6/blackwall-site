@@ -96,7 +96,7 @@ onBeforeUnmount(() => {
         <span class="badge mono">x64</span>
       </a>
 
-      <nav class="links" aria-label="Primary">
+      <nav class="links" :aria-label="ui.a11y.primaryNav">
         <a
           v-for="link in links"
           :key="link.label"
@@ -141,7 +141,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <nav v-if="menuOpen" id="mobile-nav" class="mobile-nav" aria-label="Primary">
+    <nav v-if="menuOpen" id="mobile-nav" class="mobile-nav" :aria-label="ui.a11y.primaryNav">
       <a
         v-for="(link, index) in links"
         :key="link.label"
