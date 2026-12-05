@@ -1,0 +1,72 @@
+# blackwall-site
+
+Public site for Blackwall: the experimental Xbox Series X|S title runner for
+Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
+
+Live: https://blackwall-6.github.io/blackwall-site/
+
+## Stack
+
+- Vite 5 + Vue 3 + TypeScript (`vue-tsc` is not used; `tsc --noEmit` covers the
+  `.ts` files and Vite compiles the single-file components).
+- No UI framework and no webfonts: one global stylesheet with CSS custom
+  properties in `src/styles/base.css`, component styles scoped per component.
+- English is the default language. The PT/EN toggle lives in the header and the
+  choice is kept in `localStorage`; a first visit is always English.
+
+## Commands
+
+```sh
+npm ci            # install exactly what package-lock.json pins
+npm run dev       # dev server at http://localhost:5173/blackwall-site/
+npm run build     # tsc, then vite build into dist/
+npm run preview   # serve the built dist/
+npm run status    # refresh the status snapshot from the task board
+npm run verify    # build, serve dist under /blackwall-site/, drive it in Chromium
+```
+
+`npm run verify` is the check that matters before a pull request: it rebuilds the
+site, serves `dist/` under the same path prefix GitHub Pages uses, and asserts
+the default language, the status section data, the tabs, the language toggle, no
+console errors, no failed requests and no horizontal overflow at 390px. It writes
+screenshots to `test-results/`.
+
+## The status snapshot
+
+The status section (`src/components/StatusSection.vue`) renders
+`src/content/status.json`:
+
+- `stages`: plan stages and their state.
+- `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
+  `main` passed.
+- `tracks` / `totals`: task counts per track, from the task issues
+  (closed = done, open with the `in-progress` label = active, the rest = queued).
+- `ci`: the last `CI` workflow run on `main`.
+
+The page never calls the GitHub API at runtime: reading a private repository
+from a public page is not possible, and a static snapshot keeps the build
+offline and reproducible. `npm run status` regenerates the file with the local
+`gh` login (or `BLACKWALL_STATUS_TOKEN`), and the refreshed file is committed
+with the change that moved the numbers. When `gh` is missing or the call fails,
+the script keeps the committed snapshot and exits without touching anything.
+
+Stage states are a plan decision, not something the API reports, so they live at
+the top of `scripts/build-status.mjs` (`STAGES`, `CURRENT_STAGE`).
+
+## Deploy
+
+`.github/workflows/pages.yml` builds and publishes on every push to `main`, and
+can be run by hand (`workflow_dispatch`):
+
+1. `npm ci`, then `npm run build`.
+2. The build fails if `dist/index.html` does not reference `/blackwall-site/`.
+3. `dist/` is uploaded as the Pages artifact and deployed.
+
+`dist/` is not tracked: `.gitignore` keeps it out and the workflow owns it. The
+site is served from `https://blackwall-6.github.io/blackwall-site/`, so
+`vite.config.ts` sets `base: '/blackwall-site/'`; changing that base without
+changing the repository name breaks every asset URL.
+
+## License
+
+GPL-3.0-or-later, like the rest of the organisation.
