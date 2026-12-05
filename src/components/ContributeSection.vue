@@ -92,7 +92,7 @@ npm run status   # refresh the status snapshot`
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
   background:
-    radial-gradient(120% 140% at 0% 0%, rgba(91, 200, 242, 0.1), transparent 62%),
+    radial-gradient(120% 140% at 0% 0%, rgba(229, 9, 20, 0.14), transparent 62%),
     linear-gradient(180deg, var(--panel-2), var(--panel));
 }
 
@@ -118,33 +118,36 @@ h2 {
 }
 
 .btn {
-  border-radius: 9px;
-  border: 1px solid var(--border-strong);
-  padding: 0.55rem 1rem;
-  font-size: 0.85rem;
-  font-weight: 550;
+  border: 1px solid var(--accent);
+  padding: 0.6rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text);
+  background: var(--panel);
   transition:
-    border-color 0.15s ease,
-    color 0.15s ease,
-    background 0.15s ease;
+    border-color 0.05s steps(1),
+    color 0.05s steps(1),
+    background 0.05s steps(1);
 }
 
 .btn:hover {
   text-decoration: none;
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--warm);
+  background: var(--warm);
+  color: #080808;
 }
 
 .btn.solid {
   background: var(--accent);
   border-color: var(--accent);
-  color: #04141c;
+  color: #080808;
 }
 
 .btn.solid:hover {
-  background: #7ad6f7;
-  color: #04141c;
+  background: var(--warm);
+  color: #080808;
 }
 
 .columns {
@@ -189,7 +192,7 @@ h2 {
   letter-spacing: 0.08em;
   color: var(--accent);
   border: 1px solid var(--border-strong);
-  border-radius: 6px;
+  border-radius: 0;
   height: 1.55rem;
   display: inline-flex;
   align-items: center;
@@ -216,8 +219,8 @@ h2 {
 .terminal {
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 11px;
-  background: #080d14;
+  border-radius: 0;
+  background: #0b0b0b;
   overflow: hidden;
 }
 
@@ -227,7 +230,7 @@ h2 {
   gap: 0.7rem;
   padding: 0.55rem 0.85rem;
   border-bottom: 1px solid var(--border);
-  background: rgba(18, 26, 36, 0.7);
+  background: rgba(23, 23, 23, 0.8);
 }
 
 .lights {
@@ -238,7 +241,6 @@ h2 {
 .lights i {
   width: 7px;
   height: 7px;
-  border-radius: 50%;
   background: var(--border-strong);
 }
 
@@ -265,7 +267,7 @@ h2 {
   margin: 0;
   padding: 0.95rem 1rem;
   overflow-x: auto;
-  color: #b9cbdd;
+  color: #c9c9cf;
   font-size: 0.76rem;
   line-height: 1.7;
 }
@@ -304,8 +306,8 @@ h2 {
   top: 0.5rem;
   width: 5px;
   height: 5px;
-  border-radius: 50%;
   background: var(--warm);
+  box-shadow: 0 0 7px rgba(255, 31, 41, 0.8);
 }
 
 @media (max-width: 900px) {

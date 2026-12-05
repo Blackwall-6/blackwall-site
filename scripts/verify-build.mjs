@@ -40,6 +40,8 @@ const MIME = {
   '.map': 'application/json',
   '.ico': 'image/x-icon',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.webp': 'image/webp',
 }
 
 function serve() {
@@ -175,6 +177,16 @@ try {
   const ptHeadline = (await page.textContent('h1'))?.trim() ?? ''
   check('toggle switches to Portuguese', ptHeadline.includes('Títulos do Xbox Series X|S'), ptHeadline)
   check('document lang follows the toggle', (await page.getAttribute('html', 'lang')) === 'pt-PT')
+  check(
+    'hero cover caption follows the toggle',
+    ((await page.textContent('.cover figcaption')) ?? '').includes('BARREIRA'),
+    (await page.textContent('.cover figcaption')) ?? '',
+  )
+  check(
+    'primary nav label follows the toggle',
+    (await page.getAttribute('.links', 'aria-label')) === 'Navegação principal',
+    (await page.getAttribute('.links', 'aria-label')) ?? '',
+  )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
   check('toggle returns to English', ((await page.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
@@ -197,6 +209,24 @@ try {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )
   check('no horizontal overflow at 390px', overflow <= 0, `${overflow}px`)
+
+  // The compact header must keep Status and FAQ reachable on phones.
+  const menuButton = mobile.getByRole('button', { name: 'Menu' })
+  check('mobile menu button is visible', await menuButton.isVisible())
+  await menuButton.click()
+  const mobileNav = mobile.locator('#mobile-nav')
+  check('mobile menu opens', await mobileNav.isVisible())
+  const mobileLinks = (await mobileNav.locator('a').allTextContents()).map((text) => text.trim())
+  check(
+    'mobile menu keeps Status and FAQ',
+    mobileLinks.some((text) => text.startsWith('Status')) && mobileLinks.some((text) => text.startsWith('FAQ')),
+    mobileLinks.join(' | '),
+  )
+  await mobile.screenshot({ path: join(OUT, 'site-en-mobile-menu.png'), fullPage: false })
+  await mobileNav.locator('a[href="#status"]').click()
+  await mobile.waitForTimeout(100)
+  check('mobile menu closes after navigation', (await mobile.locator('#mobile-nav').count()) === 0)
+
   await mobile.screenshot({ path: join(OUT, 'site-en-mobile.png'), fullPage: true })
 
   check('no console errors', errors.length === 0, errors.join(' | '))

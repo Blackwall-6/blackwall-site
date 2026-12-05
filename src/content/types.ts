@@ -50,13 +50,21 @@ export interface UiStrings {
     ranking: string
     faq: string
     features: string
+    contribute: string
     source: string
+    menu: string
+    close: string
+  }
+  a11y: {
+    primaryNav: string
+    contentTabs: string
   }
   hero: {
     eyebrow: string
     title: string
     titleAccent: string
     lead: string
+    coverCaption: string
     license: string
     stageWord: string
     ofWord: string
@@ -67,6 +75,11 @@ export interface UiStrings {
     statStack: string
     statStackValue: string
     scrollHint: string
+    pipeline: {
+      label: string
+      hint: string
+      steps: { what: string; note: string }[]
+    }
   }
   features: {
     eyebrow: string

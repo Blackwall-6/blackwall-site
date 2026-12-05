@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { StatusData, UiStrings } from '../content/types'
+import banner from '../assets/blackwall-banner.webp'
 
 const props = defineProps<{
   ui: UiStrings
@@ -10,95 +11,92 @@ const props = defineProps<{
 const gatesTotal = computed(() => props.status.gates.length)
 const gatesPassing = computed(() => props.status.gates.filter((gate) => gate.state === 'pass').length)
 
-const pipelineSteps = [
-  { id: 1, what: 'title.exe', note: 'x64, GDK' },
-  { id: 2, what: 'PE loader', note: 'sections, imports' },
-  { id: 3, what: 'D3D12.X → D3D12', note: 'device, queues' },
-  { id: 4, what: 'RDNA2 → DXIL', note: 'shaders' },
-  { id: 5, what: 'Host GPU', note: 'frame presented' },
-]
+const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
 </script>
 
 <template>
-  <section class="hero relative pb-0 border-b border-border overflow-hidden">
-    <div class="glow absolute inset-[-30%_-10%_auto_40%] h-[34rem] blur-[10px] pointer-events-none" aria-hidden="true"></div>
+  <section class="hero">
+    <div class="glow" aria-hidden="true"></div>
 
-    <div class="wrap relative z-10">
-      <div class="grid grid-cols-[minmax(0_,_1.3fr)_minmax(0_,_0.82fr)] gap-[3.25rem] items-start">
-        <div class="copy">
-          <p class="eyebrow live inline-flex items-center gap-2 text-muted mb-[1.1rem]" aria-hidden="false">
-            <span class="pip"></span>
-            {{ ui.hero.eyebrow }}
-          </p>
-          <h1 class="text-[clamp(2.15rem_,_4.9vw_,_3.75rem)] leading-[1.04] tracking-[-0.04em] max-w-[24ch] font-[650] mb-[1.35rem] fade-in">
-            {{ ui.hero.title }}
-            <span class="accent block">{{ ui.hero.titleAccent }}</span>
-          </h1>
-          <p class="lead text-muted text-[1.03rem] leading-[1.7] max-w-[56ch] mb-[1.7rem] fade-in" style="animation-delay: 0.1s">
-            {{ ui.hero.lead }}
-          </p>
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="eyebrow live">
+          <span class="pip" aria-hidden="true"></span>
+          {{ ui.hero.eyebrow }}
+        </p>
+        <h1 class="fade-in">
+          {{ ui.hero.title }}
+          <span class="accent block">{{ ui.hero.titleAccent }}</span>
+        </h1>
+        <p class="lead fade-in" style="animation-delay: 0.1s">
+          {{ ui.hero.lead }}
+        </p>
 
-          <ul class="chips flex flex-wrap gap-2 list-none p-0 m-[1.7rem_0_0] fade-in" role="list" style="animation-delay: 0.2s">
-            <li class="chip chip-accent text-accent border border-[rgba(91_,_200_,_242_,_0.45)] bg-[var(--accent-dim)] rounded-full text-[0.72rem] tracking-[0.04em] px-[0.7rem] py-[0.28rem]">
-              {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }}
-            </li>
-            <li class="chip text-muted border border-border-strong bg-[rgba(14_,_20_,_29_,_0.6)] rounded-full text-[0.72rem] tracking-[0.04em] px-[0.7rem] py-[0.28rem]">
-              {{ ui.hero.core }}
-            </li>
-            <li class="chip text-muted border border-border-strong bg-[rgba(14_,_20_,_29_,_0.6)] rounded-full text-[0.72rem] tracking-[0.04em] px-[0.7rem] py-[0.28rem]">
-              {{ ui.hero.license }}
-            </li>
-          </ul>
+        <ul class="chips fade-in" role="list" style="animation-delay: 0.2s">
+          <li class="chip chip-accent">
+            {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }}
+          </li>
+          <li class="chip">{{ ui.hero.core }}</li>
+          <li class="chip">{{ ui.hero.license }}</li>
+        </ul>
 
-          <div class="actions flex flex-wrap gap-4 mt-[2rem] fade-in" style="animation-delay: 0.3s">
-            <a class="btn btn-primary inline-flex items-center gap-[0.45rem] rounded-[9px] px-[1.2rem] py-[0.66rem] text-[0.9rem] font-[550] transition-all duration-150 ease-out hover:-translate-y-[1px]" href="#status">
-              {{ ui.nav.status }}
-              <svg class="w-[0.95rem] h-[0.95rem]" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
-                <path d="M8 3v8M4.5 7.5 8 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </a>
-            <a class="btn btn-ghost inline-flex items-center gap-[0.45rem] rounded-[9px] px-[1.2rem] py-[0.66rem] text-[0.9rem] font-[550] text-text border border-border-strong transition-all duration-150 ease-out" href="#content">{{ ui.nav.advanced }}</a>
-          </div>
+        <div class="actions fade-in" style="animation-delay: 0.3s">
+          <a class="btn btn-primary" href="#status">
+            {{ ui.nav.status }}
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M8 3v8M4.5 7.5 8 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <a class="btn" href="#content">{{ ui.nav.advanced }}</a>
         </div>
-
-        <aside class="panel relative bg-[linear-gradient(180deg,_var(--panel-2)_,_var(--panel))] border border-border rounded-[var(--radius)] p-[1rem_1.1rem_1.25rem] shadow-[0_30px_70px_-34px_rgba(0_,_0_,_0_,_0.95)] slide-up" aria-hidden="true" style="animation-delay: 0.2s">
-          <div class="panel-head flex align-center gap-[0.55rem] pb-[0.8rem] mb-[0.35rem] border-b border-border">
-            <span class="dot w-[7px] h-[7px] rounded-full bg-ok shadow-[0_0_0_3px_rgba(74_,_222_,_128_,_0.14)]"></span>
-            <span class="mono text-[0.72rem] tracking-[0.12em] uppercase text-muted">pipeline</span>
-            <span class="hint ml-auto mono text-[0.7rem] text-faint">x64 · GDK</span>
-          </div>
-          <ol class="flow list-none m-0 p-0">
-            <li class="grid grid-cols-[2rem_1fr] gap-[0.5rem] py-[0.7rem] pl-0 relative" v-for="(step, i) in pipelineSteps" :key="step.id">
-              <span class="step mono text-[0.66rem] text-accent tracking-[0.06em] pt-[0.18rem]">{{ i + 1 }}</span>
-              <span class="what text-[0.9rem] text-text">{{ step.what }}</span>
-              <span class="note mono text-[0.68rem] text-faint tracking-[0.02em]">{{ step.note }}</span>
-            </li>
-          </ol>
-        </aside>
       </div>
 
-      <dl class="stats grid grid-cols-[repeat(3,_minmax(0_,_0.7fr))_minmax(0_,_1.3fr)] gap-[1px] mt-[3rem] border border-border border-b-0 rounded-t-[var(--radius)] overflow-hidden bg-border relative fade-in" style="animation-delay: 0.4s">
-        <div class="stat bg-[rgba(10_,_14_,_21_,_0.92)] p-[1rem_1.35rem_1.1rem]">
-          <dt class="mono text-[0.66rem] tracking-[0.13em] uppercase text-faint">{{ ui.hero.statStages }}</dt>
-          <dd class="mt-[0.3rem] text-[1.55rem] font-[650] tracking-[-0.03em] leading-[1.15]">
-            {{ status.stage.current }}<span class="of text-faint text-[0.95rem] font-[500] ml-[0.1rem]">/{{ status.stage.total }}</span>
+      <aside class="side">
+        <figure class="cover slide-up">
+          <img :src="banner" alt="" width="1100" height="1100" fetchpriority="high" />
+          <figcaption class="mono">{{ ui.hero.coverCaption }}</figcaption>
+        </figure>
+
+        <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
+          <div class="panel-head">
+            <span class="dot"></span>
+            <span class="panel-label mono">{{ ui.hero.pipeline.label }}</span>
+            <span class="panel-hint mono">{{ ui.hero.pipeline.hint }}</span>
+          </div>
+          <ol class="flow">
+            <li v-for="(step, i) in pipelineSteps" :key="i">
+              <span class="step mono">{{ i + 1 }}</span>
+              <span class="what">{{ step.what }}</span>
+              <span class="note mono">{{ step.note }}</span>
+            </li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <dl class="stats fade-in" style="animation-delay: 0.4s">
+        <div class="stat">
+          <dt class="mono">{{ ui.hero.statStages }}</dt>
+          <dd>
+            {{ status.stage.current }}<span class="of">/{{ status.stage.total }}</span>
           </dd>
         </div>
-        <div class="stat bg-[rgba(10_,_14_,_21_,_0.92)] p-[1rem_1.35rem_1.1rem]">
-          <dt class="mono text-[0.66rem] tracking-[0.13em] uppercase text-faint">{{ ui.hero.statTasks }}</dt>
-          <dd class="mt-[0.3rem] text-[1.55rem] font-[650] tracking-[-0.03em] leading-[1.15]">
-            {{ status.totals.done }}<span class="of text-faint text-[0.95rem] font-[500] ml-[0.1rem]">/{{ status.totals.total }}</span>
+        <div class="stat">
+          <dt class="mono">{{ ui.hero.statTasks }}</dt>
+          <dd>
+            {{ status.totals.done }}<span class="of">/{{ status.totals.total }}</span>
           </dd>
         </div>
-        <div class="stat bg-[rgba(10_,_14_,_21_,_0.92)] p-[1rem_1.35rem_1.1rem]">
-          <dt class="mono text-[0.66rem] tracking-[0.13em] uppercase text-faint">{{ ui.hero.statGates }}</dt>
-          <dd class="mt-[0.3rem] text-[1.55rem] font-[650] tracking-[-0.03em] leading-[1.15] text-ok">
-            {{ gatesPassing }}<span class="of text-faint text-[0.95rem] font-[500] ml-[0.1rem]">/{{ gatesTotal }}</span>
+        <div class="stat">
+          <dt class="mono">{{ ui.hero.statGates }}</dt>
+          <dd class="ok">
+            {{ gatesPassing }}<span class="of">/{{ gatesTotal }}</span>
           </dd>
         </div>
-        <div class="stat wide bg-[rgba(10_,_14_,_21_,_0.92)] p-[1rem_1.35rem_1.1rem] border-t border-border">
-          <dt class="mono text-[0.66rem] tracking-[0.13em] uppercase text-faint">{{ ui.hero.statStack }}</dt>
-          <dd class="mt-[0.45rem] text-[0.86rem] font-[500] tracking-[0.02em] text-text stack mono">{{ ui.hero.statStackValue }}</dd>
+        <div class="stat wide">
+          <dt class="mono">{{ ui.hero.statStack }}</dt>
+          <dd class="stack">{{ ui.hero.statStackValue }}</dd>
         </div>
       </dl>
     </div>
@@ -107,78 +105,337 @@ const pipelineSteps = [
 
 <style scoped>
 .hero {
-  padding: 3.5rem 0 0;
+  position: relative;
+  padding: 3.25rem 0 0;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
 }
 
 .glow {
-  background:
-    radial-gradient(closest-side, rgba(91, 200, 242, 0.16), transparent 70%),
-    radial-gradient(closest-side at 30% 40%, rgba(238, 178, 100, 0.12), transparent 72%);
-}
-
-.panel::before {
-  content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(180deg, var(--border-strong), transparent);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
+  inset: -30% -10% auto 40%;
+  height: 34rem;
+  background:
+    radial-gradient(closest-side, rgba(229, 9, 20, 0.18), transparent 70%),
+    radial-gradient(closest-side at 30% 40%, rgba(255, 31, 41, 0.1), transparent 72%);
+  filter: blur(10px);
   pointer-events: none;
 }
 
-.flow li:not(.last)::after {
-  content: '';
-  position: absolute;
-  left: 0.62rem;
-  top: 2.15rem;
-  bottom: -0.15rem;
-  width: 1px;
-  background: linear-gradient(180deg, var(--border-strong), transparent);
+.grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.1rem;
 }
 
 .pip {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
   background: var(--ok);
-  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.13);
+  box-shadow: 0 0 9px rgba(74, 222, 128, 0.9);
+}
+
+h1 {
+  font-size: clamp(2.15rem, 4.8vw, 3.75rem);
+  line-height: 1.02;
+  max-width: 22ch;
+  margin-bottom: 1.3rem;
+  font-weight: 900;
 }
 
 .accent {
-  background: linear-gradient(96deg, #8fd9f7 0%, var(--accent) 42%, #a7b8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  display: block;
+  color: var(--warm);
+  text-shadow:
+    2px 0 rgba(229, 9, 20, 0.45),
+    -2px 0 rgba(142, 142, 147, 0.22),
+    0 0 26px rgba(255, 31, 41, 0.35);
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  max-width: 58ch;
+  margin-bottom: 1.6rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0 0;
+}
+
+.chip {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  background: rgba(18, 18, 18, 0.7);
+  color: var(--muted);
+}
+
+.chip-accent {
+  color: var(--warm);
+  border-color: rgba(229, 9, 20, 0.55);
+  background: var(--accent-dim);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.8rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.05rem;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  color: var(--text);
+  transition:
+    background-color 0.05s steps(1),
+    color 0.05s steps(1),
+    border-color 0.05s steps(1);
+}
+
+.btn svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.btn:hover {
+  text-decoration: none;
+  border-color: var(--warm);
+  color: var(--warm);
+}
+
+.btn:active {
+  transform: scale(0.98);
 }
 
 .btn-primary {
   background: var(--accent);
-  color: #04141c;
+  border-color: var(--accent);
+  color: #080808;
 }
 
 .btn-primary:hover {
-  background: #7ad6f7;
-  text-decoration: none;
+  background: var(--warm);
+  border-color: var(--warm);
+  color: #080808;
 }
 
-.btn-ghost {
-  color: var(--text);
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
-.btn-ghost:hover {
-  border-color: var(--accent);
+.cover {
+  position: relative;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--border-strong);
+  background: #0b0b0b;
+}
+
+.cover::before,
+.cover::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.cover::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--accent);
+  border-left: 2px solid var(--accent);
+}
+
+.cover::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: contrast(1.04) saturate(1.05);
+}
+
+.cover figcaption {
+  padding: 0.45rem 0.2rem 0.1rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.panel {
+  position: relative;
+  padding: 1rem 1.1rem 1.15rem;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: var(--ok);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+}
+
+.panel-label {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.panel-hint {
+  margin-left: auto;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--faint);
+}
+
+.flow {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.66rem 0;
+  margin: 0;
+}
+
+.flow li::after {
+  content: "";
+  position: absolute;
+  left: 0.58rem;
+  top: 2rem;
+  bottom: -0.1rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--border-strong), transparent);
+}
+
+.flow li:last-child::after {
+  display: none;
+}
+
+.step {
+  font-size: 0.64rem;
   color: var(--accent);
-  text-decoration: none;
+  letter-spacing: 0.08em;
+  padding-top: 0.18rem;
+}
+
+.what {
+  font-size: 0.86rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.note {
+  grid-column: 2;
+  font-size: 0.66rem;
+  color: var(--faint);
+  letter-spacing: 0.03em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(0, 1.3fr);
+  gap: 1px;
+  margin: 3rem 0 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  background: var(--border);
+}
+
+.stat {
+  margin: 0;
+  padding: 0.95rem 1.25rem 1.05rem;
+  background: rgba(11, 11, 11, 0.94);
+}
+
+.stat dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.stat dd {
+  margin: 0.3rem 0 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.stat dd.ok {
+  color: var(--ok);
 }
 
 .stat dd .of {
   color: var(--faint);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
   margin-left: 0.1rem;
+}
+
+.stat dd.stack {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
 }
 
 @media (max-width: 900px) {
@@ -197,13 +454,15 @@ const pipelineSteps = [
   }
   .stat.wide {
     grid-column: 1 / -1;
-    border-top: 1px solid var(--border);
+  }
+  .cover {
+    max-width: 30rem;
   }
 }
 
 @media (max-width: 460px) {
   .stat dd {
-    font-size: 1.3rem;
+    font-size: 1.25rem;
   }
 }
 </style>

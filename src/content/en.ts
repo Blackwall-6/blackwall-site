@@ -184,7 +184,14 @@ export const en: SiteData = {
       ranking: 'Ranking',
       faq: 'FAQ',
       features: 'Runner layers',
+      contribute: 'Contribute',
       source: 'Source',
+      menu: 'Menu',
+      close: 'Close',
+    },
+    a11y: {
+      primaryNav: 'Primary',
+      contentTabs: 'Content views',
     },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
@@ -192,6 +199,7 @@ export const en: SiteData = {
       titleAccent: 'running natively on Windows x64.',
       lead:
         'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation.',
+      coverCaption: 'NETWATCH // BARRIER ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
       ofWord: 'of',
@@ -202,6 +210,17 @@ export const en: SiteData = {
       statStack: 'Core stack',
       statStackValue: 'C++20 · D3D12 · DXIL',
       scrollHint: 'Current state',
+      pipeline: {
+        label: 'Pipeline',
+        hint: 'x64 · GDK',
+        steps: [
+          { what: 'title.exe', note: 'x64, GDK' },
+          { what: 'PE loader', note: 'sections, imports' },
+          { what: 'D3D12.X → D3D12', note: 'device, queues' },
+          { what: 'RDNA2 → DXIL', note: 'shaders' },
+          { what: 'Host GPU', note: 'frame presented' },
+        ],
+      },
     },
     features: {
       eyebrow: 'Inside the runner',

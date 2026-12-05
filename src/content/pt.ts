@@ -184,7 +184,14 @@ export const pt: SiteData = {
       ranking: 'Ranking',
       faq: 'Perguntas',
       features: 'Camadas do runner',
+      contribute: 'Contribuir',
       source: 'Código',
+      menu: 'Menu',
+      close: 'Fechar',
+    },
+    a11y: {
+      primaryNav: 'Navegação principal',
+      contentTabs: 'Vistas de conteúdo',
     },
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',
@@ -192,6 +199,7 @@ export const pt: SiteData = {
       titleAccent: 'a correr nativamente no Windows x64.',
       lead:
         'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola.',
+      coverCaption: 'NETWATCH // BARREIRA ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
       ofWord: 'de',
@@ -202,6 +210,17 @@ export const pt: SiteData = {
       statStack: 'Stack do núcleo',
       statStackValue: 'C++20 · D3D12 · DXIL',
       scrollHint: 'Estado atual',
+      pipeline: {
+        label: 'Pipeline',
+        hint: 'x64 · GDK',
+        steps: [
+          { what: 'title.exe', note: 'x64, GDK' },
+          { what: 'Carregador PE', note: 'secções, importações' },
+          { what: 'D3D12.X → D3D12', note: 'dispositivo, filas' },
+          { what: 'RDNA2 → DXIL', note: 'shaders' },
+          { what: 'GPU do host', note: 'frame apresentado' },
+        ],
+      },
     },
     features: {
       eyebrow: 'Dentro do runner',

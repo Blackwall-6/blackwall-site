@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref, withDefaults } from 'vue'
 import type { Lang, TabId, UiStrings } from '../content/types'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   ui: UiStrings
   lang: Lang
-}>()
+  activeTab?: TabId
+}>(), { activeTab: 'simple' })
 
 const emit = defineEmits<{
   (event: 'toggle-lang'): void
@@ -24,6 +25,7 @@ const links: { href: string; label: string; tab: TabId | null; section: string }
 
 const progress = ref(0)
 const current = ref<string>('')
+const menuOpen = ref(false)
 let frame = 0
 
 function readProgress() {
@@ -38,12 +40,30 @@ function onScroll() {
   frame = window.requestAnimationFrame(readProgress)
 }
 
+function onResize() {
+  onScroll()
+  if (window.innerWidth > 900) menuOpen.value = false
+}
+
+function toggleMenu() {
+  menuOpen.value = !menuOpen.value
+}
+
+function closeMenu() {
+  menuOpen.value = false
+}
+
+function onKeydown(event: KeyboardEvent) {
+  if (event.key === 'Escape') closeMenu()
+}
+
 let observer: IntersectionObserver | null = null
 
 onMounted(() => {
   readProgress()
   window.addEventListener('scroll', onScroll, { passive: true })
-  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('resize', onResize, { passive: true })
+  window.addEventListener('keydown', onKeydown)
 
   observer = new IntersectionObserver(
     (entries) => {
@@ -61,7 +81,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  window.removeEventListener('resize', onScroll)
+  window.removeEventListener('resize', onResize)
+  window.removeEventListener('keydown', onKeydown)
   observer?.disconnect()
 })
 </script>
@@ -69,23 +90,18 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top" :aria-label="ui.hero.title">
-        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M3 5h18v4H3z" fill="currentColor" opacity="0.95" />
-          <path d="M3 11h8v4H3z" fill="currentColor" opacity="0.7" />
-          <path d="M13 11h8v4h-8z" fill="currentColor" opacity="0.7" />
-          <path d="M3 17h18v2H3z" fill="currentColor" opacity="0.4" />
-        </svg>
+      <a class="brand" href="#top" :aria-label="ui.hero.title" @click="closeMenu">
+        <span class="monogram" aria-hidden="true">BW</span>
         <span class="wordmark">Blackwall</span>
         <span class="badge mono">x64</span>
       </a>
 
-      <nav class="links" aria-label="Primary">
+      <nav class="links" :aria-label="ui.a11y.primaryNav">
         <a
           v-for="link in links"
           :key="link.label"
           :href="link.href"
-          :data-current="current === link.section && link.tab === null"
+          :data-current="link.tab === null ? current === link.section : activeTab === link.tab"
           @click="link.tab && emit('select-tab', link.tab)"
         >
           {{ link.label }}
@@ -111,7 +127,43 @@ onBeforeUnmount(() => {
         <span class="sep" aria-hidden="true">/</span>
         <span :class="{ on: lang === 'pt' }" @click.stop="emit('select-lang', 'pt')">PT</span>
       </button>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        :aria-expanded="menuOpen"
+        aria-controls="mobile-nav"
+        :aria-label="menuOpen ? ui.nav.close : ui.nav.menu"
+        @click="toggleMenu"
+      >
+        <span>{{ menuOpen ? ui.nav.close : ui.nav.menu }}</span>
+        <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
     </div>
+
+    <nav v-if="menuOpen" id="mobile-nav" class="mobile-nav" :aria-label="ui.a11y.primaryNav">
+      <a
+        v-for="(link, index) in links"
+        :key="link.label"
+        :href="link.href"
+        :data-current="link.tab === null ? current === link.section : activeTab === link.tab"
+        @click="closeMenu(); link.tab && emit('select-tab', link.tab)"
+      >
+        <span>{{ link.label }}</span>
+        <span class="idx mono" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
+      </a>
+      <a
+        class="mobile-source"
+        href="https://github.com/Blackwall-6"
+        target="_blank"
+        rel="noreferrer noopener"
+        @click="closeMenu"
+      >
+        <span>{{ ui.nav.source }}</span>
+        <span class="idx mono" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
     <div class="progress" aria-hidden="true">
       <span :style="{ transform: `scaleX(${progress})` }"></span>
     </div>
@@ -122,9 +174,12 @@ onBeforeUnmount(() => {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
-  background: rgba(7, 10, 15, 0.82);
-  backdrop-filter: blur(12px);
+  /* Stay above the section wraps (z-10) so scrolling content never paints over
+     the sticky header; stay below the skip-link (z-20) so a focused skip-link
+     remains visible at the top-left. */
+  z-index: 15;
+  background: rgba(8, 8, 8, 0.94);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -138,7 +193,7 @@ onBeforeUnmount(() => {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
   color: var(--text);
   text-decoration: none;
   flex: none;
@@ -148,60 +203,88 @@ onBeforeUnmount(() => {
   text-decoration: none;
 }
 
-.mark {
-  width: 1.35rem;
-  height: 1.35rem;
-  color: var(--accent);
+.monogram {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 0.82rem;
+  letter-spacing: -0.09em;
+  color: var(--warm);
+  border: 1px solid var(--accent);
+  background: #0b0b0b;
+  box-shadow:
+    0 0 10px rgba(229, 9, 20, 0.28),
+    inset 0 0 8px rgba(229, 9, 20, 0.14);
+  text-shadow: 0 0 6px rgba(255, 31, 41, 0.85);
+  overflow: hidden;
+}
+
+.monogram::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-top: 1px solid rgba(255, 31, 41, 0.28);
+  transform: skewX(-14deg);
+  pointer-events: none;
 }
 
 .wordmark {
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  font-size: 1.02rem;
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.86rem;
 }
 
 .badge {
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--faint);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 0.05rem 0.3rem;
+  border: 1px solid var(--border-strong);
+  padding: 0.06rem 0.3rem;
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.3rem;
   margin-left: auto;
-  font-size: 0.86rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .links a {
-  color: var(--muted);
-  transition: color 0.15s ease;
+  color: var(--faint);
+  transition: color 0.05s steps(1);
 }
 
 .links a:hover {
-  color: var(--text);
+  color: var(--warm);
   text-decoration: none;
 }
 
-.links a[data-current='true'] {
+.links a[data-current="true"] {
   color: var(--text);
   position: relative;
 }
 
-.links a[data-current='true']::after {
-  content: '';
+.links a[data-current="true"]::after {
+  content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.45rem;
+  bottom: -0.5rem;
   height: 2px;
-  border-radius: 2px;
   background: var(--accent);
+  box-shadow: 0 0 8px rgba(255, 31, 41, 0.75);
 }
 
 .links .source {
@@ -209,31 +292,32 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 0.4rem;
   color: var(--text);
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--accent);
+  padding: 0.3rem 0.7rem;
+  background: transparent;
 }
 
 .links .source svg {
-  width: 0.85rem;
-  height: 0.85rem;
-  opacity: 0.8;
+  width: 0.8rem;
+  height: 0.8rem;
+  opacity: 0.85;
 }
 
 .links .source:hover {
-  border-color: var(--accent);
-  color: var(--accent);
+  background: var(--accent);
+  color: #080808;
+  text-decoration: none;
 }
 
 .lang {
   display: inline-flex;
   align-items: center;
-  gap: 0.15rem;
+  gap: 0.1rem;
   background: none;
   border: none;
   color: var(--faint);
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   letter-spacing: 0.08em;
   cursor: pointer;
   padding: 0.4rem 0;
@@ -241,14 +325,13 @@ onBeforeUnmount(() => {
 }
 
 .lang span {
-  padding: 0.15rem 0.3rem;
-  border-radius: 4px;
-  transition: color 0.15s ease;
+  padding: 0.12rem 0.3rem;
+  transition: color 0.05s steps(1);
 }
 
 .lang span.on {
-  color: var(--accent);
-  background: var(--accent-dim);
+  color: #080808;
+  background: var(--accent);
   text-decoration: none;
 }
 
@@ -261,6 +344,83 @@ onBeforeUnmount(() => {
   padding: 0;
 }
 
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.55rem;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  flex: none;
+  transition:
+    border-color 0.05s steps(1),
+    color 0.05s steps(1);
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--warm);
+}
+
+.menu-bars {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 11px;
+}
+
+.menu-bars i {
+  display: block;
+  height: 1px;
+  background: currentColor;
+}
+
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: rgba(8, 8, 8, 0.98);
+  padding: 0.35rem 0 0.55rem;
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+  border-left: 2px solid transparent;
+}
+
+.mobile-nav a:hover,
+.mobile-nav a[data-current="true"] {
+  color: var(--warm);
+  background: rgba(229, 9, 20, 0.07);
+  border-left-color: var(--accent);
+  text-decoration: none;
+}
+
+.mobile-nav .idx {
+  font-size: 0.56rem;
+  color: var(--border-strong);
+}
+
+.mobile-nav .mobile-source {
+  margin-top: 0.3rem;
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+
 .progress {
   height: 2px;
   background: transparent;
@@ -271,28 +431,34 @@ onBeforeUnmount(() => {
   height: 100%;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--accent), #a7b8ff);
+  background: linear-gradient(90deg, var(--accent), var(--warm));
+  box-shadow: 0 0 10px rgba(255, 31, 41, 0.55);
   transition: transform 0.1s linear;
 }
 
 @media (max-width: 1080px) {
   .links {
-    gap: 0.95rem;
-    font-size: 0.82rem;
+    gap: 0.9rem;
+    font-size: 0.64rem;
   }
 }
 
 @media (max-width: 900px) {
-  .links a:nth-child(5),
-  .links a:nth-child(6) {
+  .links {
     display: none;
+  }
+  .lang {
+    margin-left: auto;
+  }
+  .menu-toggle {
+    display: inline-flex;
+  }
+  .mobile-nav {
+    display: block;
   }
 }
 
 @media (max-width: 720px) {
-  .links a:not(.source) {
-    display: none;
-  }
   .badge {
     display: none;
   }

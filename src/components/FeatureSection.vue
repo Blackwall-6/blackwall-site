@@ -73,14 +73,16 @@ h2 {
   padding: 1.25rem 1.3rem 1.15rem;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, rgba(18, 26, 36, 0.75), rgba(14, 20, 29, 0.9));
+  background: linear-gradient(180deg, rgba(23, 23, 23, 0.9), rgba(18, 18, 18, 0.95));
   transition:
-    border-color 0.18s ease,
-    transform 0.18s ease;
+    border-color 0.05s steps(1),
+    transform 0.05s steps(1),
+    box-shadow 0.05s steps(1);
 }
 
 .card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.12);
   transform: translateY(-2px);
 }
 
@@ -97,7 +99,7 @@ h2 {
   letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--accent);
-  border: 1px solid rgba(91, 200, 242, 0.3);
+  border: 1px solid rgba(229, 9, 20, 0.45);
   background: var(--accent-dim);
   border-radius: 5px;
   padding: 0.16rem 0.42rem;
@@ -136,8 +138,8 @@ h3 {
 .tag-dot {
   width: 5px;
   height: 5px;
-  border-radius: 50%;
   background: var(--warm);
+  box-shadow: 0 0 7px rgba(255, 31, 41, 0.8);
 }
 
 @media (max-width: 1000px) {

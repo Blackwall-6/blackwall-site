@@ -71,6 +71,7 @@ function selectTab(tab: TabId) {
     <AppHeader
       :ui="ui"
       :lang="lang"
+      :active-tab="activeTab"
       @toggle-lang="toggleLang"
       @select-lang="setLang"
       @select-tab="selectTab"
