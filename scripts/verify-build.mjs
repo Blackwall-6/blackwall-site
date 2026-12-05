@@ -160,10 +160,29 @@ try {
   const featureCards = await page.locator('#features .card').count()
   check('feature cards rendered', featureCards === 6, String(featureCards))
   const faqItems = await page.locator('#faq details').count()
-  check('faq items rendered', faqItems === 6, String(faqItems))
+  check('faq items rendered', faqItems === 7, String(faqItems))
   await page.locator('#faq summary').first().click()
   const faqOpen = await page.locator('#faq details').first().getAttribute('open')
   check('faq accordion opens', faqOpen !== null)
+
+  // The contribution section is mounted and the private-access message is explicit.
+  const contribute = page.locator('#contribute')
+  check('contribute section is mounted', (await contribute.count()) === 1)
+  check(
+    'private development is explicit',
+    ((await contribute.innerText()) ?? '').toLowerCase().includes('private repository'),
+  )
+  check(
+    'hero states the private repository',
+    ((await page.textContent('.hero .privacy')) ?? '').toLowerCase().includes('private repository'),
+  )
+  const discordHref = await page.getAttribute('.links .discord', 'href')
+  check(
+    'header Discord button points at the invite',
+    discordHref === 'https://discord.gg/eeuYhcP3av',
+    discordHref ?? '',
+  )
+  check('header Discord button is visible', await page.locator('.links .discord').isVisible())
 
   // Tabs.
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''
@@ -187,6 +206,15 @@ try {
     (await page.getAttribute('.links', 'aria-label')) === 'Navegação principal',
     (await page.getAttribute('.links', 'aria-label')) ?? '',
   )
+  check(
+    'nav labels follow the toggle',
+    ((await page.textContent('.links a')) ?? '').includes('Estado'),
+    (await page.textContent('.links a')) ?? '',
+  )
+  check(
+    'private notice follows the toggle',
+    ((await page.textContent('.hero .privacy')) ?? '').includes('repositório privado'),
+  )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()
   check('toggle returns to English', ((await page.textContent('h1')) ?? '').includes('Xbox Series X|S titles'))
@@ -201,6 +229,16 @@ try {
   await jump(await page.evaluate(() => document.getElementById('status').offsetTop))
   await page.screenshot({ path: join(OUT, 'site-en-status.png') })
   await page.screenshot({ path: join(OUT, 'site-en-desktop.png'), fullPage: true })
+
+  // The desktop nav gains a Discord button; it must still fit below 1080px.
+  const tablet = await browser.newPage({ viewport: { width: 1024, height: 800 } })
+  await tablet.goto(`${ORIGIN}${BASE}`, { waitUntil: 'networkidle' })
+  const tabletOverflow = await tablet.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )
+  check('no horizontal overflow at 1024px', tabletOverflow <= 0, `${tabletOverflow}px`)
+  check('header Discord button visible at 1024px', await tablet.locator('.links .discord').isVisible())
+  await tablet.close()
 
   // Mobile layout must not scroll sideways.
   const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } })
@@ -218,8 +256,10 @@ try {
   check('mobile menu opens', await mobileNav.isVisible())
   const mobileLinks = (await mobileNav.locator('a').allTextContents()).map((text) => text.trim())
   check(
-    'mobile menu keeps Status and FAQ',
-    mobileLinks.some((text) => text.startsWith('Status')) && mobileLinks.some((text) => text.startsWith('FAQ')),
+    'mobile menu keeps Status, FAQ and Discord',
+    mobileLinks.some((text) => text.startsWith('Status')) &&
+      mobileLinks.some((text) => text.startsWith('FAQ')) &&
+      mobileLinks.some((text) => text.startsWith('Discord')),
     mobileLinks.join(' | '),
   )
   await mobile.screenshot({ path: join(OUT, 'site-en-mobile-menu.png'), fullPage: false })

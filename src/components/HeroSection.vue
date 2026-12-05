@@ -32,6 +32,12 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
           {{ ui.hero.lead }}
         </p>
 
+        <p class="privacy fade-in" style="animation-delay: 0.15s">
+          <span class="privacy-label mono">{{ ui.hero.privacyLabel }}</span>
+          {{ ui.hero.privacy }}
+          <a href="#contribute">{{ ui.hero.privacyLink }}</a>
+        </p>
+
         <ul class="chips fade-in" role="list" style="animation-delay: 0.2s">
           <li class="chip chip-accent">
             {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }}
@@ -168,6 +174,31 @@ h1 {
   line-height: 1.75;
   max-width: 58ch;
   margin-bottom: 1.6rem;
+}
+
+.privacy {
+  max-width: 58ch;
+  margin: -0.2rem 0 0;
+  padding: 0.6rem 0.75rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(229, 9, 20, 0.06);
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.privacy-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--warm);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.privacy a {
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
 }
 
 .chips {

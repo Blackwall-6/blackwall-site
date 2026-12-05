@@ -4,8 +4,11 @@ This repository is the public site for Blackwall, the experimental Xbox Series
 X|S title runner for Windows x64. It is a small static site: Vite, Vue 3 and
 TypeScript, one page, two languages, no backend.
 
-Everything here is public. Read this before your first pull request and the
-review will be short.
+Everything in this repository is public. The runner core is different: it is
+developed in a private repository, and access is invite-only. If you want to
+contribute to the core, join the Discord (<https://discord.gg/eeuYhcP3av>) and
+talk to the maintainer before you start. This repository accepts public pull
+requests for the site.
 
 ## Before you write code
 

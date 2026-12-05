@@ -171,6 +171,11 @@ export const pt: SiteData = {
       answer:
         'Vêm de um retrato guardado no repositório: a data da última sincronização está impressa na secção de estado. Um comando, npm run status, atualiza-o a partir do quadro de tarefas e da última execução de CI, por isso a página nunca chama a API do GitHub enquanto alguém a lê.',
     },
+    {
+      question: 'O projeto é open source? Como contribuo?',
+      answer:
+        'O núcleo do runner é desenvolvido num repositório privado e publicado sob GPL-3.0-or-later; este site é público. A contribuição é por convite: entra no Discord e fala com o maintainer antes de começar. O quadro de tarefas é privado e o painel de estado desta página é o retrato público.',
+    },
   ],
   ui: {
     languageName: 'Português',
@@ -186,12 +191,14 @@ export const pt: SiteData = {
       features: 'Camadas do runner',
       contribute: 'Contribuir',
       source: 'Código',
+      discord: 'Discord',
       menu: 'Menu',
       close: 'Fechar',
     },
     a11y: {
       primaryNav: 'Navegação principal',
       contentTabs: 'Vistas de conteúdo',
+      discord: 'Entrar no Discord do Blackwall',
     },
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',
@@ -199,6 +206,10 @@ export const pt: SiteData = {
       titleAccent: 'a correr nativamente no Windows x64.',
       lead:
         'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola.',
+      privacyLabel: 'Repositório privado',
+      privacy:
+        'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado; o acesso ao código é por convite.',
+      privacyLink: 'Como contribuir',
       coverCaption: 'NETWATCH // BARREIRA ONLINE',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
@@ -235,7 +246,8 @@ export const pt: SiteData = {
     },
     status: {
       title: 'Estado do projeto',
-      intro: 'Etapas, verificações do repositório e progresso das tarefas, retirados do quadro de tarefas e da última execução de CI.',
+      intro:
+        'Etapas, verificações do repositório e progresso das tarefas, retirados de um quadro de tarefas privado e da última execução de CI.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
@@ -276,7 +288,45 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado: a página nunca chama a API do GitHub em execução, e os números são atualizados a partir do quadro de tarefas com um comando.',
+        'Um retrato versionado: o quadro de tarefas é privado, a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+    },
+    contribute: {
+      eyebrow: 'Acesso',
+      title: 'Núcleo privado, estado público.',
+      intro:
+        'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado. Se queres contribuir, entra no Discord e fala com o maintainer antes de escreveres qualquer coisa.',
+      ctaDiscord: 'Entrar no Discord',
+      ctaStatus: 'Ver o estado',
+      ctaSite: 'Código do site',
+      stepsTitle: 'Como funciona o acesso',
+      steps: [
+        {
+          title: 'Entra no Discord',
+          body: 'Usa o convite na barra de navegação ou o botão acima. Apresenta-te e diz no que gostarias de trabalhar.',
+        },
+        {
+          title: 'Fala com o maintainer',
+          body: 'A contribuição é por convite. Combina o âmbito primeiro; o quadro de tarefas é privado e cada tarefa tem um dono.',
+        },
+        {
+          title: 'Recebe o convite',
+          body: 'O maintainer envia o convite e indica a tarefa que encaixa. Não abras um PR público para trabalho do núcleo.',
+        },
+      ],
+      boardTitle: 'Quadro de tarefas',
+      boardRows: [
+        { label: 'Quadro', value: 'Privado' },
+        { label: 'Esta página', value: 'Retrato público' },
+        { label: 'Acesso', value: 'Por convite' },
+      ],
+      boardNote:
+        'O quadro é privado. O painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados sem expor o repositório.',
+      rulesTitle: 'Antes de pedires acesso',
+      rules: [
+        'Sem dados de jogo, chaves, capturas ou binários proprietários em repositório algum.',
+        'O núcleo é clean-room; não copies código de outro runner.',
+        'Cada alteração entra por pull request com âmbito de tarefa e uma segunda revisão.',
+      ],
     },
     footer: {
       license: 'Licença',

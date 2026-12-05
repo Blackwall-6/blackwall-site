@@ -5,16 +5,8 @@ defineProps<{
   ui: UiStrings
 }>()
 
+const DISCORD = 'https://discord.gg/eeuYhcP3av'
 const REPO = 'https://github.com/Blackwall-6/blackwall-site'
-const GUIDE = `${REPO}/blob/main/CONTRIBUTING.md`
-const ISSUES = `${REPO}/issues`
-
-const commands = `git clone https://github.com/Blackwall-6/blackwall-site.git
-cd blackwall-site
-npm ci
-npm run dev      # http://localhost:5173/blackwall-site/
-npm run verify   # build + headless checks
-npm run status   # refresh the status snapshot`
 </script>
 
 <template>
@@ -28,14 +20,12 @@ npm run status   # refresh the status snapshot`
         </header>
 
         <div class="cta">
-          <a class="btn solid" :href="REPO" target="_blank" rel="noreferrer noopener">
-            {{ ui.contribute.ctaRepo }}
+          <a class="btn solid" :href="DISCORD" target="_blank" rel="noreferrer noopener">
+            {{ ui.contribute.ctaDiscord }}
           </a>
-          <a class="btn" :href="GUIDE" target="_blank" rel="noreferrer noopener">
-            {{ ui.contribute.ctaGuide }}
-          </a>
-          <a class="btn" :href="ISSUES" target="_blank" rel="noreferrer noopener">
-            {{ ui.contribute.ctaIssues }}
+          <a class="btn" href="#status">{{ ui.contribute.ctaStatus }}</a>
+          <a class="btn" :href="REPO" target="_blank" rel="noreferrer noopener">
+            {{ ui.contribute.ctaSite }}
           </a>
         </div>
       </div>
@@ -58,10 +48,15 @@ npm run status   # refresh the status snapshot`
           <div class="terminal">
             <div class="terminal-head">
               <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="terminal-title mono">{{ ui.contribute.commandsTitle }}</span>
+              <span class="terminal-title mono">{{ ui.contribute.boardTitle }}</span>
             </div>
-            <pre class="commands"><code>{{ commands }}</code></pre>
-            <p class="note">{{ ui.contribute.commandNote }}</p>
+            <dl class="board">
+              <div v-for="row in ui.contribute.boardRows" :key="row.label" class="board-row">
+                <dt class="board-label mono">{{ row.label }}</dt>
+                <dd class="board-value">{{ row.value }}</dd>
+              </div>
+            </dl>
+            <p class="note">{{ ui.contribute.boardNote }}</p>
           </div>
 
           <div class="rules">
@@ -263,13 +258,41 @@ h2 {
   color: var(--faint);
 }
 
-.commands {
+.board {
   margin: 0;
   padding: 0.95rem 1rem;
-  overflow-x: auto;
-  color: #c9c9cf;
-  font-size: 0.76rem;
-  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.board-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.board-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.board-label {
+  color: var(--faint);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.board-value {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.82rem;
+  text-align: right;
 }
 
 .note {

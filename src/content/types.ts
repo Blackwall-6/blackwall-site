@@ -52,18 +52,23 @@ export interface UiStrings {
     features: string
     contribute: string
     source: string
+    discord: string
     menu: string
     close: string
   }
   a11y: {
     primaryNav: string
     contentTabs: string
+    discord: string
   }
   hero: {
     eyebrow: string
     title: string
     titleAccent: string
     lead: string
+    privacyLabel: string
+    privacy: string
+    privacyLink: string
     coverCaption: string
     license: string
     stageWord: string
@@ -118,6 +123,21 @@ export interface UiStrings {
     gateNames: Record<string, { name: string; checks: string }>
     trackNames: Record<TrackId, string>
     snapshotNote: string
+  }
+  contribute: {
+    eyebrow: string
+    title: string
+    intro: string
+    ctaDiscord: string
+    ctaStatus: string
+    ctaSite: string
+    stepsTitle: string
+    steps: { title: string; body: string }[]
+    boardTitle: string
+    boardRows: { label: string; value: string }[]
+    boardNote: string
+    rulesTitle: string
+    rules: string[]
   }
   footer: {
     license: string

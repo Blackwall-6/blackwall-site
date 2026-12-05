@@ -5,6 +5,10 @@ Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
 Live: https://blackwall-6.github.io/blackwall-site/
 
+The runner core is developed in a private repository. Its contribution flow is
+invite-only via the Blackwall Discord (<https://discord.gg/eeuYhcP3av>); this
+site repository is public and accepts public pull requests.
+
 ## Stack
 
 - Vite 5 + Vue 3 + TypeScript (`vue-tsc` is not used; `tsc --noEmit` covers the
