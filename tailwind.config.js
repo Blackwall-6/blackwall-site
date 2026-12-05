@@ -47,9 +47,9 @@ module.exports = {
         },
       },
       fontFamily: {
-        sans: ['"Share Tech Mono"', '"JetBrains Mono"', '"Cascadia Mono"', 'Consolas', 'monospace'],
-        mono: ['"JetBrains Mono"', '"Share Tech Mono"', '"Cascadia Mono"', 'Consolas', 'monospace'],
-        display: ['Orbitron', '"Arial Black"', 'Impact', 'Haettenschweiler', 'sans-serif'],
+        sans: ['"Cascadia Mono"', 'Consolas', '"Courier New"', 'monospace'],
+        mono: ['"Cascadia Mono"', 'Consolas', '"Courier New"', 'monospace'],
+        display: ['"Arial Black"', '"Arial Bold"', 'Impact', 'Haettenschweiler', '"Franklin Gothic Heavy"', 'sans-serif'],
       },
       borderRadius: {
         DEFAULT: '0px',
