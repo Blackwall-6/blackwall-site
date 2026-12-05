@@ -111,35 +111,38 @@ h2 {
   margin: 1.75rem 0 0;
   padding: 0.3rem;
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 0;
   background: var(--panel);
   width: fit-content;
   max-width: 100%;
 }
 
 .tab {
-  font: inherit;
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
   background: none;
   border: 1px solid transparent;
-  border-radius: 8px;
-  padding: 0.42rem 0.95rem;
+  border-radius: 0;
+  padding: 0.46rem 0.95rem;
   cursor: pointer;
   transition:
-    color 0.15s ease,
-    background 0.15s ease;
+    color 0.05s steps(1),
+    background 0.05s steps(1),
+    border-color 0.05s steps(1);
 }
 
 .tab:hover {
-  color: var(--text);
+  color: var(--warm);
 }
 
 .tab[data-active='true'] {
-  color: var(--text);
-  background: var(--panel-2);
-  border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  color: var(--warm);
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  box-shadow: 0 0 14px rgba(229, 9, 20, 0.14);
 }
 
 .panel {
@@ -193,11 +196,11 @@ h3 {
 .code {
   margin: 0;
   padding: 1rem 1.1rem;
-  background: #080d14;
+  background: #0b0b0b;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 0;
   overflow-x: auto;
-  color: #b9cbdd;
+  color: #c9c9cf;
   font-size: 0.78rem;
   line-height: 1.55;
 }

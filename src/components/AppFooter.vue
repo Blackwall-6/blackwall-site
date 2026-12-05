@@ -51,7 +51,7 @@ const year = new Date().getFullYear()
 <style scoped>
 .site-footer {
   padding: 3.25rem 0 2.5rem;
-  background: linear-gradient(180deg, transparent, rgba(10, 14, 21, 0.7));
+  background: linear-gradient(180deg, transparent, rgba(18, 18, 18, 0.8));
 }
 
 .row {
@@ -63,9 +63,12 @@ const year = new Date().getFullYear()
 }
 
 .wordmark {
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  font-size: 1.05rem;
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.95rem;
+  text-shadow: 0 0 16px rgba(229, 9, 20, 0.3);
 }
 
 .tagline {
@@ -92,7 +95,7 @@ const year = new Date().getFullYear()
 }
 
 .top-link:hover {
-  color: var(--accent);
+  color: var(--warm);
   text-decoration: none;
 }
 
@@ -117,7 +120,7 @@ const year = new Date().getFullYear()
 }
 
 .footer-nav a:hover {
-  color: var(--accent);
+  color: var(--warm);
 }
 
 .license {

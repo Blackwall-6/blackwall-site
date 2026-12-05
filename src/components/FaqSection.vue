@@ -60,14 +60,14 @@ h2 {
 
 .item {
   border: 1px solid var(--border);
-  border-radius: 11px;
+  border-radius: 0;
   background: var(--panel);
   overflow: hidden;
 }
 
 .item[open] {
-  border-color: var(--border-strong);
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border-color: rgba(229, 9, 20, 0.55);
+  background: linear-gradient(180deg, rgba(229, 9, 20, 0.06), var(--panel));
 }
 
 summary {
@@ -87,7 +87,7 @@ summary::-webkit-details-marker {
 }
 
 summary:hover {
-  color: var(--accent);
+  color: var(--warm);
 }
 
 .q {
@@ -107,8 +107,8 @@ summary:hover {
   content: '';
   position: absolute;
   background: var(--faint);
-  border-radius: 1px;
-  transition: transform 0.18s ease;
+  border-radius: 0;
+  transition: transform 0.05s steps(1);
 }
 
 .mark::before {

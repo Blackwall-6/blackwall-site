@@ -3,25 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --bg: #070a0f;
-  --bg-soft: #0a0e15;
-  --panel: #0e141d;
-  --panel-2: #121a24;
-  --border: #1d2733;
-  --border-strong: #2b3a4c;
-  --text: #e9eff7;
-  --muted: #96a6ba;
-  --faint: #8fa0b6;
-  --accent: #5bc8f2;
-  --accent-dim: rgba(91, 200, 242, 0.12);
-  --warm: #eeb264;
+  --bg: #080808;
+  --bg-soft: #0b0b0b;
+  --panel: #121212;
+  --panel-2: #171717;
+  --border: #1e1e1e;
+  --border-strong: #3a3a3a;
+  --text: #f2f2f7;
+  --muted: #b9b9bf;
+  --faint: #8e8e93;
+  --accent: #e50914;
+  --accent-dim: rgba(229, 9, 20, 0.12);
+  --warm: #ff1f29;
   --ok: #4ade80;
   --warn: #f0b45f;
-  --danger: #f87171;
-  --radius: 14px;
+  --danger: #ff1f29;
+  --radius: 0px;
   --maxw: 1140px;
-  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: "Share Tech Mono", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --mono: "JetBrains Mono", "Share Tech Mono", "Cascadia Mono", Consolas, monospace;
+  --display: "Orbitron", "Arial Black", Impact, Haettenschweiler, sans-serif;
   color-scheme: dark;
 }
 
@@ -41,14 +42,15 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    radial-gradient(900px 420px at 78% -8%, rgba(91, 200, 242, 0.11), transparent 70%),
-    radial-gradient(700px 380px at 8% 4%, rgba(238, 178, 100, 0.07), transparent 72%),
-    linear-gradient(180deg, #070a0f 0%, #080c12 45%, #070a0f 100%);
+    radial-gradient(900px 460px at 78% -10%, rgba(229, 9, 20, 0.13), transparent 70%),
+    radial-gradient(620px 360px at 6% 2%, rgba(255, 31, 41, 0.05), transparent 72%),
+    linear-gradient(180deg, #080808 0%, #0a0a0a 48%, #080808 100%);
   background-repeat: no-repeat;
   color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
-  line-height: 1.65;
+  font-size: 15.5px;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -59,11 +61,25 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(80% 60% at 50% 0%, #000 30%, transparent 100%);
-  -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000 30%, transparent 100%);
+    linear-gradient(to right, rgba(142, 142, 147, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(142, 142, 147, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(80% 60% at 50% 0%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(80% 60% at 50% 0%, #000 25%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Scanline overlay: the barrier reads as a live signal, not a flat page. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0 2px,
+    rgba(229, 9, 20, 0.035) 2px 3px
+  );
   pointer-events: none;
   z-index: 0;
 }
@@ -77,11 +93,22 @@ h1,
 h2,
 h3,
 h4 {
-  line-height: 1.18;
-  letter-spacing: -0.02em;
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: 1.16;
+  letter-spacing: 0.055em;
   margin: 0;
-  font-weight: 650;
+  font-weight: 800;
   text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: 0.02em;
+}
+
+h3,
+h4 {
+  letter-spacing: 0.045em;
 }
 
 p {
@@ -100,6 +127,7 @@ a {
 }
 
 a:hover {
+  color: var(--warm);
   text-decoration: underline;
 }
 
@@ -120,13 +148,14 @@ kbd {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--warm);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 ::selection {
-  background: rgba(91, 200, 242, 0.28);
+  background: rgba(229, 9, 20, 0.35);
+  color: #fff;
 }
 
 .wrap {
@@ -138,10 +167,39 @@ kbd {
 
 .eyebrow {
   font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--faint);
+}
+
+/* Corner-bracket containment used by panels and cards. */
+.hud {
+  position: relative;
+}
+
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hud::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+
+.hud::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid var(--accent);
+  border-right: 1px solid var(--accent);
 }
 
 .skip-link {
@@ -151,8 +209,8 @@ kbd {
   background: var(--panel-2);
   color: var(--text);
   padding: 0.6rem 1rem;
-  border: 1px solid var(--border-strong);
-  border-radius: 0 0 10px 0;
+  border: 1px solid var(--accent);
+  border-radius: 0;
   z-index: 20;
 }
 

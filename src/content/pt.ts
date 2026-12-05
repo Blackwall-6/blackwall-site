@@ -202,6 +202,17 @@ export const pt: SiteData = {
       statStack: 'Stack do núcleo',
       statStackValue: 'C++20 · D3D12 · DXIL',
       scrollHint: 'Estado atual',
+      pipeline: {
+        label: 'Pipeline',
+        hint: 'x64 · GDK',
+        steps: [
+          { what: 'title.exe', note: 'x64, GDK' },
+          { what: 'Carregador PE', note: 'secções, importações' },
+          { what: 'D3D12.X → D3D12', note: 'dispositivo, filas' },
+          { what: 'RDNA2 → DXIL', note: 'shaders' },
+          { what: 'GPU do host', note: 'frame apresentado' },
+        ],
+      },
     },
     features: {
       eyebrow: 'Dentro do runner',

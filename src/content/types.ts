@@ -67,6 +67,11 @@ export interface UiStrings {
     statStack: string
     statStackValue: string
     scrollHint: string
+    pipeline: {
+      label: string
+      hint: string
+      steps: { what: string; note: string }[]
+    }
   }
   features: {
     eyebrow: string

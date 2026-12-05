@@ -19,8 +19,8 @@ const pulseClasses = computed(() => {
 })
 
 const stageFillClass = (state: string) => {
-  if (state === 'done') return 'bg-[linear-gradient(90deg,#3fb4e0,var(--accent))]'
-  if (state === 'active') return 'bg-[linear-gradient(90deg,rgba(238_,_178_,_100_,_0.55)_,_var(--warm))]'
+  if (state === 'done') return 'bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]'
+  if (state === 'active') return 'bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]'
   return 'bg-border-strong'
 }
 
@@ -75,7 +75,7 @@ const activePercent = computed(() =>
 </script>
 
 <template>
-  <section id="status" class="status relative py-[3.75rem] border-b border-border bg-[linear-gradient(180deg,_rgba(14_,_20_,_29_,_0.55)_,_transparent_65%)] z-10" aria-labelledby="status-title">
+  <section id="status" class="status relative py-[3.75rem] border-b border-border bg-[linear-gradient(180deg,_rgba(18_,_18_,_18_,_0.65)_,_transparent_65%)] z-10" aria-labelledby="status-title">
     <div class="wrap relative z-10">
       <header class="head flex flex-wrap items-end justify-between gap-[1.5rem] mb-[2rem] slide-up" style="animation-delay: 0.1s">
         <div>
@@ -89,7 +89,7 @@ const activePercent = computed(() =>
         </p>
       </header>
 
-      <div class="summary grid grid-cols-[auto_minmax(0_,_1fr)_minmax(0_,_0.85fr)] gap-[1px] border border-border rounded-[var(--radius)] overflow-hidden slide-up" style="animation-delay: 0.2s">
+      <div class="summary grid grid-cols-[auto_minmax(0_,_1fr)_minmax(0_,_0.85fr)] gap-[1px] border border-border overflow-hidden slide-up" style="animation-delay: 0.2s">
         <div class="score bg-panel p-[1.15rem_1.35rem]">
           <p class="score-value text-[2rem] font-[650] tracking-[-0.03em] leading-[1.1]">
             {{ status.totals.done }}<span class="of text-faint text-[1.1rem] font-[500] ml-[0.15rem]">/{{ status.totals.total }}</span>
@@ -97,20 +97,20 @@ const activePercent = computed(() =>
           <p class="score-label mt-[0.2rem] mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.ofTasks }}</p>
         </div>
         <div class="score-bars bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.85rem]">
-          <div class="bar relative h-[8px] rounded-full bg-[#182231] overflow-hidden">
-            <span class="fill done absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#3fb4e0,var(--accent))]" :style="{ width: `${overall}%` }"></span>
-            <span class="fill active absolute inset-y-0 rounded-full bg-[linear-gradient(90deg,rgba(238_,_178_,_100_,_0.55)_,_var(--warm))]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
+          <div class="bar relative h-[8px]  bg-[#1e1e1e] overflow-hidden">
+            <span class="fill done absolute inset-y-0 left-0  bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]" :style="{ width: `${overall}%` }"></span>
+            <span class="fill active absolute inset-y-0  bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
           </div>
           <ul class="legend flex flex-wrap gap-[1rem] list-none p-0 m-0 text-[0.78rem] text-muted" role="list">
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px] rounded-[3px] inline-block bg-accent"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px] rounded-[3px] inline-block bg-warm"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px] rounded-[3px] inline-block bg-border-strong"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-accent"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px]  inline-block bg-warm"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
+            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px]  inline-block bg-border-strong"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
           </ul>
         </div>
         <div class="ci bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.3rem] border-t border-border" :data-state="ciState">
           <p class="ci-label mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.ciTitle }}</p>
           <p class="ci-value inline-flex items-center gap-[0.5rem] text-[1.05rem] font-[550]">
-            <span class="pulse w-[8px] h-[8px] rounded-full bg-faint" :class="pulseClasses" aria-hidden="true"></span>
+            <span class="pulse w-[8px] h-[8px]  bg-faint" :class="pulseClasses" aria-hidden="true"></span>
             {{ ciLabel }}
           </p>
           <p class="ci-meta text-[0.74rem] text-faint">
@@ -129,11 +129,11 @@ const activePercent = computed(() =>
           <li
             v-for="stage in status.stages"
             :key="stage.id"
-            class="stage relative flex flex-col gap-[0.3rem] p-[0.9rem_0.95rem_1rem] border border-border rounded-[11px] bg-panel"
+            class="stage relative flex flex-col gap-[0.3rem] p-[0.9rem_0.95rem_1rem] border border-border  bg-panel"
             :class="{
               'border-accent/25': stage.state === 'done',
               'border-warm/50': stage.state === 'active',
-              'bg-[linear-gradient(180deg,_rgba(238_,_178_,_100_,_0.08)_,_var(--panel))]': stage.state === 'active',
+              'bg-[linear-gradient(180deg,_rgba(229_,_9_,_20_,_0.1)_,_var(--panel))]': stage.state === 'active',
             }"
             :data-state="stage.state"
             :aria-current="stage.state === 'active' ? 'step' : undefined"
@@ -142,8 +142,8 @@ const activePercent = computed(() =>
             <span class="stage-name text-[0.88rem] leading-[1.3]">{{ ui.status.stageNames[String(stage.id)] }}</span>
             <div class="stage-pct flex items-center gap-[0.45rem] mt-[0.55rem]">
               <span class="pct-value mono text-[0.72rem] text-text tracking-[0.02em] min-w-[2.4rem]">{{ stage.percent }}%</span>
-              <span class="pct-bar flex-1 h-[4px] rounded-full bg-[#182231] overflow-hidden relative">
-                <span class="pct-fill absolute inset-y-0 left-0 rounded-full" :class="stageFillClass(stage.state)" :style="{ width: `${stage.percent}%` }"></span>
+              <span class="pct-bar flex-1 h-[4px]  bg-[#1e1e1e] overflow-hidden relative">
+                <span class="pct-fill absolute inset-y-0 left-0 " :class="stageFillClass(stage.state)" :style="{ width: `${stage.percent}%` }"></span>
               </span>
             </div>
             <span class="stage-state mt-[0.35rem] mono text-[0.64rem] tracking-[0.08em] uppercase" :class="stageStateClass(stage.state)">{{ ui.status.stateLabels[stage.state] }}</span>
@@ -158,13 +158,13 @@ const activePercent = computed(() =>
             <p class="note text-[0.8rem] text-faint max-w-[64ch]">{{ ui.status.gatesNote }}</p>
           </div>
           <ul class="gates list-none m-0 p-0 flex flex-col gap-[0.5rem]">
-            <li v-for="gate in status.gates" :key="gate.id" class="gate grid grid-cols-[2.4rem_minmax(0_,_1fr)_auto] items-center gap-[0.8rem] p-[0.7rem_0.85rem] border border-border rounded-[10px] bg-panel" :data-state="gate.state">
-              <span class="gate-id mono text-[0.7rem] tracking-[0.08em] text-muted rounded-[6px] border border-border-strong text-center px-0 py-[0.1rem] w-[2.4rem]">{{ gate.id }}</span>
+            <li v-for="gate in status.gates" :key="gate.id" class="gate grid grid-cols-[2.4rem_minmax(0_,_1fr)_auto] items-center gap-[0.8rem] p-[0.7rem_0.85rem] border border-border  bg-panel" :data-state="gate.state">
+              <span class="gate-id mono text-[0.7rem] tracking-[0.08em] text-muted  border border-border-strong text-center px-0 py-[0.1rem] w-[2.4rem]">{{ gate.id }}</span>
               <span class="gate-body flex flex-col gap-[0.1rem] min-w-0">
                 <span class="gate-name text-[0.86rem]">{{ ui.status.gateNames[gate.id]?.name }}</span>
                 <span class="gate-checks text-[0.75rem] text-faint leading-[1.4]">{{ ui.status.gateNames[gate.id]?.checks }}</span>
               </span>
-              <span class="gate-state mono text-[0.64rem] tracking-[0.08em] uppercase px-[0.5rem] py-[0.2rem] rounded-full border border-border-strong text-faint whitespace-nowrap" :class="gateStateClass(gate.state)">{{ ui.status.gateLabels[gate.state] }}</span>
+              <span class="gate-state mono text-[0.64rem] tracking-[0.08em] uppercase px-[0.5rem] py-[0.2rem]  border border-border-strong text-faint whitespace-nowrap" :class="gateStateClass(gate.state)">{{ ui.status.gateLabels[gate.state] }}</span>
             </li>
           </ul>
         </div>
@@ -175,14 +175,14 @@ const activePercent = computed(() =>
             <p class="note text-[0.8rem] text-faint max-w-[64ch]">{{ ui.status.tracksNote }}</p>
           </div>
           <ul class="tracks list-none m-0 p-0 flex flex-col gap-[0.5rem]">
-            <li v-for="track in status.tracks" :key="track.id" class="track p-[0.6rem_0.85rem] border border-border rounded-[10px] bg-panel">
+            <li v-for="track in status.tracks" :key="track.id" class="track p-[0.6rem_0.85rem] border border-border  bg-panel">
               <span class="track-top flex items-baseline justify-between gap-[0.75rem] mb-[0.5rem]">
                 <span class="track-name text-[0.86rem]">{{ ui.status.trackNames[track.id] }}</span>
                 <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}</span>
               </span>
-              <span class="bar track-bar h-[6px] relative w-full rounded-full bg-[#182231] overflow-hidden">
-                <span class="fill done absolute inset-y-0 left-0 rounded-full bg-[linear-gradient(90deg,#3fb4e0,var(--accent))]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
-                <span class="fill active absolute inset-y-0 rounded-full bg-[linear-gradient(90deg,rgba(238_,_178_,_100_,_0.55)_,_var(--warm))]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
+              <span class="bar track-bar h-[6px] relative w-full  bg-[#1e1e1e] overflow-hidden">
+                <span class="fill done absolute inset-y-0 left-0  bg-[linear-gradient(90deg,#7a0a0e,var(--accent))]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill active absolute inset-y-0  bg-[linear-gradient(90deg,rgba(229_,_9_,_20_,_0.5)_,_var(--warm))]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
               </span>
             </li>
           </ul>
@@ -204,7 +204,7 @@ const activePercent = computed(() =>
 }
 .pulse.bg-ok { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
 .pulse.bg-danger { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14); }
-.pulse.bg-warn { box-shadow: 0 0 0 4px rgba(238, 178, 100, 0.55); }
+.pulse.bg-warn { box-shadow: 0 0 0 4px rgba(255, 31, 41, 0.45); }
 
 .stage[data-state='done'] .stage-num,
 .stage[data-state='done'] .stage-state { color: var(--accent); }
@@ -213,8 +213,8 @@ const activePercent = computed(() =>
   position: absolute;
   inset: auto 0 0 0;
   height: 2px;
-  border-radius: 0 0 11px 11px;
-  background: linear-gradient(90deg, rgba(238, 178, 100, 0.9), rgba(238, 178, 100, 0.1));
+  border-radius: 0;
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.9), rgba(229, 9, 20, 0.1));
 }
 
 .stage[data-state='active'] .stage-num,

@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#0b1017" />
-  <path d="M7 8h18v3.2H7z" fill="#5bc8f2" />
-  <path d="M7 13.4h8.4v3.2H7z" fill="#5bc8f2" opacity="0.7" />
-  <path d="M16.6 13.4H25v3.2h-8.4z" fill="#5bc8f2" opacity="0.7" />
-  <path d="M7 18.8h18v3.2H7z" fill="#5bc8f2" opacity="0.45" />
+  <rect width="32" height="32" fill="#080808" />
+  <rect x="1" y="1" width="30" height="30" fill="none" stroke="#e50914" stroke-width="1" opacity="0.55" />
+  <text
+    x="16"
+    y="23"
+    text-anchor="middle"
+    font-family="Arial Black, Impact, Haettenschweiler, sans-serif"
+    font-size="17"
+    font-weight="900"
+    letter-spacing="-1.5"
+    fill="#ff1f29"
+  >BW</text>
 </svg>
