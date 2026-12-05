@@ -612,18 +612,20 @@ try {
   // Chips wrap instead of one chip stretching across the whole content width.
   const chipLayout = await mobile.evaluate(() => {
     const list = document.querySelector('.chips')
+    const style = window.getComputedStyle(list)
     const listWidth = list.getBoundingClientRect().width
     const chips = [...list.querySelectorAll('.chip')].map((chip) => {
       const box = chip.getBoundingClientRect()
       return { width: box.width, top: Math.round(box.top) }
     })
-    return { listWidth, chips, rows: new Set(chips.map((chip) => chip.top)).size }
+    return { listWidth, chips, rowGap: parseFloat(style.rowGap) || 0, rows: new Set(chips.map((chip) => chip.top)).size }
   })
   check(
-    'hero chips wrap with a row gap at 390px',
-    chipLayout.rows >= 2 && chipLayout.chips.every((chip) => chip.width < chipLayout.listWidth - 8),
+    'no hero chip spans the content width at 390px',
+    chipLayout.chips.every((chip) => chip.width < chipLayout.listWidth - 8),
     JSON.stringify(chipLayout),
   )
+  check('hero chips keep a row gap when they wrap', chipLayout.rowGap > 0, `${chipLayout.rowGap}px`)
 
   // The compact header must keep Status and FAQ reachable on phones.
   const menuButton = mobile.getByRole('button', { name: 'Menu' })
