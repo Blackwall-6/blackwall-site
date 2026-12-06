@@ -17,8 +17,8 @@
     },
     {
       "id": 2,
-      "state": "active",
-      "percent": 55
+      "state": "done",
+      "percent": 100
     },
     {
       "id": 3,
@@ -90,6 +90,6 @@
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-05T20:55:25Z"
+    "at": "2026-12-05T22:03:06Z"
   }
 }

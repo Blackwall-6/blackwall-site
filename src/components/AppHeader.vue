@@ -1,28 +1,25 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, withDefaults } from 'vue'
-import type { Lang, TabId, UiStrings } from '../content/types'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import type { Lang, UiStrings } from '../content/types'
 
-const props = withDefaults(defineProps<{
+const props = defineProps<{
   ui: UiStrings
   lang: Lang
-  activeTab?: TabId
-}>(), { activeTab: 'simple' })
+}>()
 
 const emit = defineEmits<{
-  (event: 'toggle-lang'): void
   (event: 'select-lang', lang: Lang): void
-  (event: 'select-tab', tab: TabId): void
 }>()
 
 const DISCORD = 'https://discord.gg/eeuYhcP3av'
 
-const links = computed<{ href: string; label: string; tab: TabId | null; section: string }[]>(() => [
-  { href: '#status', label: props.ui.nav.status, tab: null, section: 'status' },
-  { href: '#content', label: props.ui.nav.simple, tab: 'simple', section: 'content' },
-  { href: '#content', label: props.ui.nav.advanced, tab: 'advanced', section: 'content' },
-  { href: '#content', label: props.ui.nav.ranking, tab: 'ranking', section: 'content' },
-  { href: '#faq', label: props.ui.nav.faq, tab: null, section: 'faq' },
-  { href: '#contribute', label: props.ui.nav.contribute, tab: null, section: 'contribute' },
+// Four destinations only: the two detail tabs live inside the content section,
+// where the tab strip owns them. One link, one current marker.
+const links = computed<{ href: string; label: string; section: string }[]>(() => [
+  { href: '#status', label: props.ui.nav.status, section: 'status' },
+  { href: '#features', label: props.ui.nav.features, section: 'features' },
+  { href: '#faq', label: props.ui.nav.faq, section: 'faq' },
+  { href: '#contribute', label: props.ui.nav.contribute, section: 'contribute' },
 ])
 
 const progress = ref(0)
@@ -75,7 +72,7 @@ onMounted(() => {
     },
     { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
   )
-  for (const id of ['status', 'content', 'faq', 'contribute']) {
+  for (const id of ['status', 'features', 'faq', 'contribute']) {
     const el = document.getElementById(id)
     if (el) observer.observe(el)
   }
@@ -92,7 +89,7 @@ onBeforeUnmount(() => {
 <template>
   <header class="site-header">
     <div class="wrap bar">
-      <a class="brand" href="#top" :aria-label="ui.hero.title" @click="closeMenu">
+      <a class="brand" href="#top" :aria-label="ui.a11y.brandHome" @click="closeMenu">
         <span class="monogram" aria-hidden="true">BW</span>
         <span class="wordmark">Blackwall</span>
         <span class="badge mono">x64</span>
@@ -101,10 +98,9 @@ onBeforeUnmount(() => {
       <nav class="links" :aria-label="ui.a11y.primaryNav">
         <a
           v-for="link in links"
-          :key="link.label"
+          :key="link.href"
           :href="link.href"
-          :data-current="link.tab === null ? current === link.section : activeTab === link.tab"
-          @click="link.tab && emit('select-tab', link.tab)"
+          :data-current="current === link.section"
         >
           {{ link.label }}
         </a>
@@ -126,22 +122,36 @@ onBeforeUnmount(() => {
         <span class="discord-label">{{ ui.nav.discord }}</span>
       </a>
 
-      <button
-        class="lang"
-        type="button"
-        :aria-label="`${ui.languageToggle}`"
-        @click="emit('toggle-lang')"
-      >
-        <span :class="{ on: lang === 'en' }" @click.stop="emit('select-lang', 'en')">EN</span>
-        <span class="sep" aria-hidden="true">/</span>
-        <span :class="{ on: lang === 'pt' }" @click.stop="emit('select-lang', 'pt')">PT</span>
-      </button>
+      <div class="lang" role="group" :aria-label="ui.a11y.languageGroup">
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ on: lang === 'en' }"
+          :aria-pressed="lang === 'en'"
+          aria-label="English"
+          lang="en"
+          @click="emit('select-lang', 'en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ on: lang === 'pt' }"
+          :aria-pressed="lang === 'pt'"
+          aria-label="Português"
+          lang="pt-PT"
+          @click="emit('select-lang', 'pt')"
+        >
+          PT
+        </button>
+      </div>
 
       <button
         class="menu-toggle"
         type="button"
         :aria-expanded="menuOpen"
-        aria-controls="mobile-nav"
+        :aria-controls="menuOpen ? 'mobile-nav' : undefined"
         :aria-label="menuOpen ? ui.nav.close : ui.nav.menu"
         @click="toggleMenu"
       >
@@ -153,10 +163,10 @@ onBeforeUnmount(() => {
     <nav v-if="menuOpen" id="mobile-nav" class="mobile-nav" :aria-label="ui.a11y.primaryNav">
       <a
         v-for="(link, index) in links"
-        :key="link.label"
+        :key="link.href"
         :href="link.href"
-        :data-current="link.tab === null ? current === link.section : activeTab === link.tab"
-        @click="closeMenu(); link.tab && emit('select-tab', link.tab)"
+        :data-current="current === link.section"
+        @click="closeMenu"
       >
         <span>{{ link.label }}</span>
         <span class="idx mono" aria-hidden="true">{{ String(index + 1).padStart(2, '0') }}</span>
@@ -328,36 +338,40 @@ onBeforeUnmount(() => {
 .lang {
   display: inline-flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.2rem;
   background: none;
-  border: none;
   color: var(--faint);
   font-family: var(--mono);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
-  cursor: pointer;
-  padding: 0.4rem 0;
   flex: none;
 }
 
-.lang span {
-  padding: 0.12rem 0.3rem;
-  transition: color 0.05s steps(1);
+.lang-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.35rem;
+  background: none;
+  border: 1px solid var(--border-strong);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.05s steps(1),
+    background 0.05s steps(1),
+    border-color 0.05s steps(1);
 }
 
-.lang span.on {
+.lang-btn.on {
   color: #080808;
-  background: var(--status-active);
+  background: var(--accent);
+  border-color: var(--accent);
   text-decoration: none;
 }
 
-.lang span:not(.sep):hover {
+.lang-btn:not(.on):hover {
   color: var(--text);
-}
-
-.lang .sep {
-  color: var(--border-strong);
-  padding: 0;
+  border-color: var(--warm);
 }
 
 .menu-toggle {

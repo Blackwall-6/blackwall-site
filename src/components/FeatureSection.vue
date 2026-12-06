@@ -8,14 +8,9 @@ defineProps<{
 
 const pad = (index: number) => String(index + 1).padStart(2, '0')
 
-const accents = [
-  'var(--signal-cyan)',
-  'var(--signal-amber)',
-  'var(--signal-magenta)',
-  'var(--signal-green)',
-  'var(--signal-red)',
-  'var(--signal-violet)',
-]
+// Decoration only: cyan, violet and ash. Status hues (green, amber, magenta,
+// red) are reserved for data so no accent can read as a state.
+const accents = ['var(--signal-cyan)', 'var(--signal-violet)', 'var(--faint)']
 
 const accent = (index: number) => accents[index % accents.length]
 </script>

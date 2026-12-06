@@ -9,7 +9,7 @@ export const pt: SiteData = {
       sections: [
         {
           id: 'overview',
-          heading: 'Em uma frase',
+          heading: 'Numa frase',
           paragraphs: [
             'A consola já traz silício de classe PC: uma CPU x86-64, uma GPU RDNA2 e bibliotecas de sistema assentes em Windows. Emular esse hardware seria lento e inútil, por isso o Blackwall traduz em vez de emular.',
             'Cada chamada que o título faz a uma biblioteca da consola é encaminhada para um equivalente no computador, e cada shader que o título traz é convertido para uma forma que o driver da GPU do computador aceita.',
@@ -29,7 +29,7 @@ export const pt: SiteData = {
           bullets: [
             'Não emula a CPU nem o hardware da consola.',
             'Não ajuda a encontrar nem a obter jogos: o runner recebe títulos já descompactados que o utilizador possui.',
-            'Não inclui dados de jogo, chaves de varejo ou binários proprietários em nenhum repositório do projeto.',
+            'Não inclui dados de jogo, chaves de retalho ou binários proprietários em nenhum repositório do projeto.',
           ],
         },
         {
@@ -37,7 +37,7 @@ export const pt: SiteData = {
           heading: 'Licença',
           paragraphs: [
             'O código do núcleo está licenciado sob GPL-3.0-or-later, para que qualquer derivação futura do ecossistema de compatibilidade Xbox existente esteja conforme desde o primeiro commit.',
-            'Não são incluídas chaves de varejo, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em nenhuma parte do projeto.',
+            'Não são incluídas chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em nenhuma parte do projeto.',
           ],
         },
       ],
@@ -45,7 +45,7 @@ export const pt: SiteData = {
     advanced: {
       title: 'Como funciona por dentro',
       intro:
-        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later. Inclui um carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL, mapeamento de memória XMem e a camada de tradução de D3D12.X para D3D12 de PC.',
+        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later. Inclui um carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC. O mapeamento de memória XMem está em curso no runner, não é uma camada concluída.',
       sections: [
         {
           id: 'pipeline',
@@ -110,10 +110,10 @@ export const pt: SiteData = {
       tag: 'imagem x64',
     },
     {
-      meta: 'Etapa 2 · Memória',
+      meta: 'Etapa 3 · Memória',
       title: 'Mapeamento de endereços XMem',
-      body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, não só para o runner.',
-      tag: 'medido por título',
+      body: 'Foi desenhado para traduzir endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, não só para o runner. A integração no runner ainda está em curso.',
+      tag: 'em curso',
     },
     {
       meta: 'Etapa 2 · Gráficos',
@@ -130,7 +130,7 @@ export const pt: SiteData = {
     {
       meta: 'Etapa 3 · Frame',
       title: 'Entrega em PresentX',
-      body: 'O frame terminado é apresentado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU.',
+      body: 'Foi desenhado para apresentar o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto.',
       tag: 'tempo de frame',
     },
     {
@@ -152,9 +152,14 @@ export const pt: SiteData = {
         'Não. Hoje nada corre de ponta a ponta: o runner ainda está a ser construído (etapa 3, o núcleo) sobre as provas de conceito já fechadas, e nenhum título comercial chegou a um arranque completo com um frame jogável. O painel de estado desta página é o retrato honesto: vem do quadro de tarefas, não é escrito à mão.',
     },
     {
+      question: 'Posso descarregar hoje?',
+      answer:
+        'Não. Não há release, nem download, nem instalador, porque ainda nada corre de ponta a ponta. Quando houver uma build publicada, será primeiro uma build de teste para testadores convidados, anunciada no Discord e no painel de estado desta página.',
+    },
+    {
       question: 'Onde está o projeto no conjunto?',
       answer:
-        'A fundação e os estudos estão fechados, as provas de conceito e o núcleo correm ao mesmo tempo, e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração, e é por isso que os números acima merecem confiança.',
+        'A fundação, os estudos e as quatro provas de conceito estão fechados, o núcleo está em curso e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração, e é por isso que os números acima merecem confiança.',
     },
     {
       question: 'Qual é a licença?',
@@ -188,7 +193,7 @@ export const pt: SiteData = {
       advanced: 'Avançado',
       ranking: 'Ranking',
       faq: 'Perguntas',
-      features: 'Camadas do runner',
+      features: 'Runner',
       contribute: 'Contribuir',
       discord: 'Discord',
       menu: 'Menu',
@@ -198,6 +203,8 @@ export const pt: SiteData = {
       primaryNav: 'Navegação principal',
       contentTabs: 'Vistas de conteúdo',
       discord: 'Entrar no Discord do Blackwall',
+      brandHome: 'Blackwall, voltar ao topo',
+      languageGroup: 'Idioma',
     },
     hero: {
       eyebrow: 'Runner experimental de títulos · Windows x64',
@@ -214,7 +221,8 @@ export const pt: SiteData = {
       ofWord: 'de',
       core: 'Núcleo em C++20',
       statStages: 'Etapa',
-      statTasks: 'tarefas fechadas',
+      statTasks: 'tarefas concluídas',
+      noBuild: 'Ainda não há build para descarregar: sem release, sem instalador.',
       statGates: 'Verificações a passar',
       statStack: 'Stack do núcleo',
       statStackValue: 'C++20 · D3D12 · DXIL',
@@ -233,7 +241,7 @@ export const pt: SiteData = {
     },
     features: {
       eyebrow: 'Dentro do runner',
-      title: 'Seis partes, um trabalho cada',
+      title: 'Cinco camadas e as verificações',
       intro:
         'Cada camada do runner tem uma responsabilidade e um custo medido. É essa divisão que torna um frame lento atribuível em vez de misterioso.',
     },
@@ -245,17 +253,18 @@ export const pt: SiteData = {
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas, verificações do repositório e progresso das tarefas, retirados de um quadro de tarefas privado e da última execução de CI.',
+        'Etapas, verificações do repositório e progresso das tarefas, retirados do quadro privado do plano (Blackwall-6/blackwall-plan-tasks) e da última execução de CI.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
-        'As etapas 2 e 3 estão abertas ao mesmo tempo: o trabalho do núcleo começou sobre as provas de conceito já fechadas.',
+        'A etapa 2 fechou com as quatro provas de conceito concluídas; o trabalho está agora na etapa 3, o núcleo.',
       gatesTitle: 'Verificações',
-      gatesNote: 'Correm em cada pull request e em cada push para a main.',
+      gatesNote:
+        'Correm no repositório privado do plano em cada pull request e em cada push para a main, não neste site.',
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
       tracksNote:
-        'Tarefas fechadas estão concluídas; abertas com etiqueta in-progress estão ativas; bloqueadas estão bloqueadas; as restantes estão em fila.',
+        'Tarefas fechadas estão concluídas; abertas com a etiqueta «in-progress» estão ativas; bloqueadas estão bloqueadas; as restantes estão em fila.',
       ciTitle: 'Integração contínua',
       ciSuccess: 'A passar',
       ciFailure: 'A falhar',
@@ -288,7 +297,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado: o quadro de tarefas é privado, a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado do quadro privado do plano (Blackwall-6/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
     },
     contribute: {
       eyebrow: 'Acesso',
@@ -333,6 +342,10 @@ export const pt: SiteData = {
       linksTitle: 'Projeto',
       backToTop: 'Voltar ao topo',
       discord: 'Discord',
+      tagline: 'Janela pública de estado',
+      blurb:
+        'O Blackwall pega no código x64 do próprio título e tradu-lo para Windows x64 em vez de emular hardware de consola. O núcleo e o quadro de tarefas ficam privados; este site é o registo público de onde o trabalho está.',
+      siteRepo: 'Repositório do site',
     },
   },
 }

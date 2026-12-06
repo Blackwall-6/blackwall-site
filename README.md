@@ -19,22 +19,28 @@ Testing on other people's machines is not open at this stage.
 
 ## Stack
 
-- Vite 5 + Vue 3 + TypeScript (`vue-tsc` is not used; `tsc --noEmit` covers the
-  `.ts` files and Vite compiles the single-file components).
-- No UI framework and no webfonts: one global stylesheet with CSS custom
-  properties in `src/styles/base.css`, component styles scoped per component.
+- Vite 5 + Vue 3 + TypeScript. `npm run build` type-checks first with
+  `vue-tsc --noEmit`, so a broken component or a mistyped prop fails the build,
+  not the browser.
+- Tailwind 3 utilities plus one global stylesheet with the design tokens in
+  `src/styles/base.css`; component styles are scoped per component.
+- No webfonts. The font stacks name only families the OS ships (Arial Black,
+  Impact, Cascadia Mono, Consolas) plus a generic fallback, so a request to a
+  font CDN is never made and the stack cannot claim a face it does not load.
 - Visual language: the BLACKWALL industrial security design system in
-  `design-system/` (palette, typography, HUD framing, no rounded corners). The
-  site uses the system font stacks, so no webfont requests are made.
-- English is the default language. The PT/EN toggle lives in the header and the
-  choice is kept in `localStorage`; a first visit is always English.
+  `design-system/` (palette, typography, HUD framing, no rounded corners). Only
+  cyan, violet and ash are used as non-semantic decoration; green, amber,
+  magenta and red are reserved for status data.
+- English is the default language. The PT/EN switch in the header is two real
+  buttons with `aria-pressed`, and the choice is kept in `localStorage`; a first
+  visit is always English.
 
 ## Commands
 
 ```sh
 npm ci            # install exactly what package-lock.json pins
 npm run dev       # dev server at http://localhost:5173/blackwall-site/
-npm run build     # tsc, then vite build into dist/
+npm run build     # vue-tsc --noEmit, then vite build into dist/
 npm run preview   # serve the built dist/
 npm run status    # refresh the status snapshot from the task board
 npm run verify    # build, serve dist under /blackwall-site/, drive it in Chromium
@@ -42,8 +48,12 @@ npm run verify    # build, serve dist under /blackwall-site/, drive it in Chromi
 
 `npm run verify` is the check that matters before a pull request: it rebuilds the
 site, serves `dist/` under the same path prefix GitHub Pages uses, and asserts
-the default language, the status section data, the tabs, the language toggle, no
-console errors, no failed requests and no horizontal overflow at 390px. It writes
+the default language, the status section data (including one segment per state),
+the tabs and that the tab labels follow a language change, that the hero and
+footer tab links really switch the tab, that every `aria-controls` target
+exists, that only cyan/violet/ash are used as decoration, muted-text contrast,
+the 1200x630 unfurl image, the tap-target sizes, no console errors, no failed
+requests and no horizontal overflow between 360px and 1024px. It writes
 screenshots to `test-results/`.
 
 ## Page structure
@@ -55,15 +65,24 @@ One page, sections in this order:
 | Sticky header, scroll progress, current-section marker | `AppHeader.vue` | nav labels in `en.ts` / `pt.ts` |
 | Hero, stage chips, four figure cards, pipeline panel | `HeroSection.vue` | `status.json` for the figures |
 | Project status: stage cards with percentages, gates, task progress, CI | `StatusSection.vue` | `status.json` |
-| Six cards describing the runner layers | `FeatureSection.vue` | `features` in `en.ts` / `pt.ts` |
-| Simple / Advanced / Ranking tabs | `ContentTabs.vue` | `tabs` in `en.ts` / `pt.ts` |
+| Six cards: five runner layers and the repository gates | `FeatureSection.vue` | `features` in `en.ts` / `pt.ts` |
+| Simple / Advanced tabs (the ranking copy stays in both language files, the tab is hidden until there is data) | `ContentTabs.vue` | `tabs` in `en.ts` / `pt.ts` |
 | FAQ accordion | `FaqSection.vue` | `faq` in `en.ts` / `pt.ts` |
-| Contribution band, steps, local commands, rules | `ContributeSection.vue` | `contribute` in `en.ts` / `pt.ts` |
-| Footer with project, contribution and licence links | `AppFooter.vue` | `ui.footer` |
+| Contribution band, access steps, task-board terminal, rules | `ContributeSection.vue` | `contribute` in `en.ts` / `pt.ts` |
+| Footer with its own copy, project links, site repository and licence | `AppFooter.vue` | `ui.footer` |
 
 Every string exists twice, once per language. `src/content/types.ts` is the
 contract: adding a field there forces both files to supply it, so the build
 fails on a half-translated change.
+
+## Metadata and art
+
+`index.html` carries the canonical URL, `og:url`, `og:locale`, `og:site_name`
+and a 1200x630 card (`public/og-blackwall-1200x630.jpg`, declared with
+`og:image:width`/`height` so unfurls do not crop it). `public/favicon.svg` draws
+the BW monogram as paths, so it does not depend on the viewer's fonts. The hero
+banner is a 4:3 webp (`src/assets/`), sized in the markup so the fold does not
+shift while it loads.
 
 ## The status snapshot
 

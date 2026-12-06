@@ -6,14 +6,8 @@ defineProps<{
   items: FaqItem[]
 }>()
 
-const accents = [
-  'var(--signal-cyan)',
-  'var(--signal-amber)',
-  'var(--signal-magenta)',
-  'var(--signal-green)',
-  'var(--signal-red)',
-  'var(--signal-violet)',
-]
+// Decoration only: cyan, violet and ash. No status hue is used as an accent.
+const accents = ['var(--signal-cyan)', 'var(--signal-violet)', 'var(--faint)']
 
 const accent = (index: number) => accents[index % accents.length]
 </script>

@@ -236,15 +236,15 @@ h2 {
 }
 
 .lights i:first-child {
-  background: #f8717180;
+  background: var(--signal-cyan);
 }
 
 .lights i:nth-child(2) {
-  background: #eeb26480;
+  background: var(--signal-violet);
 }
 
 .lights i:nth-child(3) {
-  background: #4ade8080;
+  background: var(--faint);
 }
 
 .terminal-title {

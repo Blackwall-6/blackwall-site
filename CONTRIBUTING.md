@@ -65,9 +65,12 @@ Other commands:
 - **Accessibility.** Keyboard reachable controls, visible focus, a skip link,
   `aria-*` where a control needs it, and no motion that ignores
   `prefers-reduced-motion`.
-- **No new dependency without a reason.** The site has three runtime packages.
-  A framework, a CSS library or an icon set is a review conversation, not a
-  default.
+- **No new dependency without a reason.** The site has one runtime dependency
+  (Vue). A framework, a CSS library or an icon set is a review conversation, not
+  a default.
+- **Status is data, decoration is not.** Green, amber, magenta and red belong to
+  status only. Feature cards, FAQ rows, footer links and callouts use cyan,
+  violet or ash, so no decorative accent can read as a state.
 - **Never commit game data.** No retail keys, captures, proprietary Microsoft or
   Xbox binaries, executable offsets or title logs. This rule has no exception
   and a commit that breaks it is removed, not amended.
@@ -92,8 +95,9 @@ at three things: does it do what the issue asked, does it follow the rules
 above, and is the claim in the description backed by what the checks show.
 
 Expect comments about scope before comments about style. A review that finds a
-real defect is worth more than one that agrees, and a substantive review counts
-toward the contributor ranking published on the site.
+real defect is worth more than one that agrees. The ranking copy still exists in
+both language files, but the tab is hidden while there is nothing to rank, so a
+substantive review counts toward the ranking once it is published.
 
 ## Licence
 

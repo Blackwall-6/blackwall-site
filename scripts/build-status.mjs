@@ -19,14 +19,14 @@ const REPO = 'Blackwall-6/blackwall-plan-tasks'
 const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
 const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
 
-// Stages are a plan decision, not something the API can tell us. Stages 0 and 1
-// closed; 2 and 3 are open at the same time while the proofs of concept finish.
+// Stages are a plan decision, not something the API can tell us. Stages 0 to 2
+// closed (the four proofs of concept are done); stage 3 is the core, in progress.
 // `percent` is a judgement about how much of each stage is done, kept next to
 // the state so one edit moves both. The page renders it as the stage bar.
 const STAGES = [
   { id: 0, state: 'done', percent: 100 },
   { id: 1, state: 'done', percent: 100 },
-  { id: 2, state: 'active', percent: 55 },
+  { id: 2, state: 'done', percent: 100 },
   { id: 3, state: 'active', percent: 20 },
   { id: 4, state: 'pending', percent: 0 },
 ]

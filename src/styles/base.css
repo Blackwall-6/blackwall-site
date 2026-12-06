@@ -32,9 +32,12 @@
   --status-fail: var(--signal-red);
   --radius: 0px;
   --maxw: 1140px;
-  --sans: "Share Tech Mono", "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
-  --mono: "JetBrains Mono", "Share Tech Mono", "Cascadia Mono", Consolas, monospace;
-  --display: "Orbitron", "Arial Black", Impact, Haettenschweiler, sans-serif;
+  /* No webfont is loaded: every family below is either shipped with the OS or a
+     generic fallback. Naming an unloaded webfont here would make the brand look
+     depend on whether that font happens to be installed. */
+  --sans: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --mono: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --display: "Arial Black", "Arial Bold", Impact, Haettenschweiler, "Franklin Gothic Heavy", sans-serif;
   color-scheme: dark;
 }
 

@@ -1,10 +1,16 @@
 <script setup lang="ts">
-import type { UiStrings } from '../content/types'
+import type { TabId, UiStrings } from '../content/types'
 
 defineProps<{
   ui: UiStrings
   license: string
 }>()
+
+const emit = defineEmits<{
+  (event: 'select-tab', tab: TabId): void
+}>()
+
+const SITE_REPO = 'https://github.com/Blackwall-6/blackwall-site'
 
 const year = new Date().getFullYear()
 </script>
@@ -15,19 +21,19 @@ const year = new Date().getFullYear()
       <div class="row">
         <div class="brand-block">
           <p class="wordmark">Blackwall</p>
-          <p class="tagline">{{ ui.hero.eyebrow }}</p>
-          <p class="blurb">{{ ui.status.intro }}</p>
+          <p class="tagline">{{ ui.footer.tagline }}</p>
+          <p class="blurb">{{ ui.footer.blurb }}</p>
           <a class="top-link mono" href="#top">↑ {{ ui.footer.backToTop }}</a>
         </div>
 
         <nav class="footer-nav" :aria-label="ui.footer.linksTitle">
           <p class="label">{{ ui.footer.linksTitle }}</p>
-          <a href="#status" :style="{ '--footer-accent': 'var(--signal-cyan)' }">{{ ui.nav.status }}</a>
-          <a href="#features" :style="{ '--footer-accent': 'var(--signal-amber)' }">{{ ui.nav.features }}</a>
-          <a href="#content" :style="{ '--footer-accent': 'var(--signal-magenta)' }">{{ ui.nav.simple }}</a>
-          <a href="#content" :style="{ '--footer-accent': 'var(--signal-green)' }">{{ ui.nav.advanced }}</a>
-          <a href="#content" :style="{ '--footer-accent': 'var(--signal-violet)' }">{{ ui.nav.ranking }}</a>
-          <a href="#faq" :style="{ '--footer-accent': 'var(--signal-red)' }">{{ ui.nav.faq }}</a>
+          <a href="#status">{{ ui.nav.status }}</a>
+          <a href="#features">{{ ui.nav.features }}</a>
+          <a href="#content" @click="emit('select-tab', 'simple')">{{ ui.nav.simple }}</a>
+          <a href="#content" @click="emit('select-tab', 'advanced')">{{ ui.nav.advanced }}</a>
+          <a href="#faq">{{ ui.nav.faq }}</a>
+          <a href="#contribute">{{ ui.nav.contribute }}</a>
         </nav>
 
         <div class="meta">
@@ -39,9 +45,16 @@ const year = new Date().getFullYear()
 
       <div class="bottom">
         <p class="muted">© {{ year }} Blackwall · {{ license }}</p>
-        <a class="footer-discord muted" href="https://discord.gg/eeuYhcP3av" target="_blank" rel="noreferrer noopener">
-          {{ ui.footer.discord }}
-        </a>
+        <ul class="bottom-links" role="list">
+          <li>
+            <a class="muted" :href="SITE_REPO" target="_blank" rel="noreferrer noopener">{{ ui.footer.siteRepo }}</a>
+          </li>
+          <li>
+            <a class="footer-discord muted" href="https://discord.gg/eeuYhcP3av" target="_blank" rel="noreferrer noopener">
+              {{ ui.footer.discord }}
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </footer>
@@ -59,7 +72,7 @@ const year = new Date().getFullYear()
   position: absolute;
   inset: 0 0 auto;
   height: 1px;
-  background: linear-gradient(90deg, var(--signal-cyan), var(--signal-amber), var(--signal-magenta), var(--signal-violet), var(--signal-red));
+  background: linear-gradient(90deg, var(--signal-cyan), var(--signal-violet), var(--faint));
   opacity: 0.7;
 }
 
@@ -104,7 +117,7 @@ const year = new Date().getFullYear()
 }
 
 .top-link:hover {
-  color: var(--signal-cyan);
+  color: var(--text);
   text-decoration: none;
 }
 
@@ -141,12 +154,22 @@ const year = new Date().getFullYear()
   width: 5px;
   height: 5px;
   flex: none;
-  background: var(--footer-accent, var(--signal-cyan));
-  box-shadow: 0 0 7px color-mix(in srgb, var(--footer-accent, var(--signal-cyan)) 65%, transparent);
+  background: var(--signal-cyan);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--signal-cyan) 65%, transparent);
+}
+
+.footer-nav a:nth-of-type(3n + 2)::before {
+  background: var(--signal-violet);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--signal-violet) 65%, transparent);
+}
+
+.footer-nav a:nth-of-type(3n)::before {
+  background: var(--faint);
+  box-shadow: none;
 }
 
 .footer-nav a:hover {
-  color: var(--footer-accent, var(--signal-cyan));
+  color: var(--text);
 }
 
 .license {
@@ -162,7 +185,7 @@ const year = new Date().getFullYear()
 }
 
 .meta .label {
-  color: var(--signal-amber);
+  color: var(--faint);
 }
 
 .meta .muted {
@@ -170,7 +193,21 @@ const year = new Date().getFullYear()
 }
 
 .footer-discord:hover {
-  color: var(--signal-cyan);
+  color: var(--text);
+}
+
+.bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bottom-links li {
+  margin: 0;
 }
 
 .bottom {

@@ -8,10 +8,16 @@ const props = defineProps<{
   status: StatusData
 }>()
 
+const emit = defineEmits<{
+  (event: 'select-tab', tab: 'simple' | 'advanced'): void
+}>()
+
 const gatesTotal = computed(() => props.status.gates.length)
 const gatesPassing = computed(() => props.status.gates.filter((gate) => gate.state === 'pass').length)
 
 const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
+
+const currentStageName = computed(() => props.ui.status.stageNames[String(props.status.stage.current)] ?? '')
 </script>
 
 <template>
@@ -40,7 +46,7 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
 
         <ul class="chips fade-in" role="list" style="animation-delay: 0.2s">
           <li class="chip chip-accent">
-            {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }}
+            {{ ui.hero.stageWord }} {{ status.stage.current }} {{ ui.hero.ofWord }} {{ status.stage.total }} · {{ currentStageName }}
           </li>
           <li class="chip">{{ ui.hero.core }}</li>
           <li class="chip">{{ ui.hero.license }}</li>
@@ -53,13 +59,15 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
               <path d="M8 3v8M4.5 7.5 8 11l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-          <a class="btn" href="#content">{{ ui.nav.advanced }}</a>
+          <a class="btn" href="#content" @click="emit('select-tab', 'advanced')">{{ ui.nav.advanced }}</a>
         </div>
+
+        <p class="no-build mono fade-in" style="animation-delay: 0.35s">{{ ui.hero.noBuild }}</p>
       </div>
 
       <aside class="side">
         <figure class="cover slide-up">
-          <img :src="banner" alt="" width="1100" height="1100" fetchpriority="high" />
+          <img :src="banner" alt="" width="1100" height="825" fetchpriority="high" decoding="async" />
         </figure>
 
         <div class="panel hud slide-up" aria-hidden="true" style="animation-delay: 0.2s">
@@ -85,6 +93,7 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
           <dt class="mono">{{ ui.hero.statStages }}</dt>
           <dd>
             {{ status.stage.current }}<span class="of">/{{ status.stage.total }}</span>
+            <span class="stage-name mono">{{ currentStageName }}</span>
           </dd>
         </div>
         <div class="stat">
@@ -146,8 +155,8 @@ const pipelineSteps = computed(() => props.ui.hero.pipeline.steps)
 .pip {
   width: 6px;
   height: 6px;
-  background: var(--ok);
-  box-shadow: 0 0 9px rgba(74, 222, 128, 0.9);
+  background: var(--signal-cyan);
+  box-shadow: 0 0 9px rgba(34, 211, 238, 0.85);
 }
 
 h1 {
@@ -179,8 +188,8 @@ h1 {
   max-width: 58ch;
   margin: -0.2rem 0 0;
   padding: 0.6rem 0.75rem;
-  border-left: 2px solid var(--status-active);
-  background: rgba(251, 191, 36, 0.06);
+  border-left: 2px solid var(--accent);
+  background: rgba(229, 9, 20, 0.06);
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.6;
@@ -189,7 +198,7 @@ h1 {
 .privacy-label {
   display: block;
   margin-bottom: 0.2rem;
-  color: var(--status-active);
+  color: var(--warm);
   font-size: 0.6rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -203,7 +212,7 @@ h1 {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.45rem 0.5rem;
   list-style: none;
   padding: 0;
   margin: 1.6rem 0 0;
@@ -232,6 +241,19 @@ h1 {
   flex-wrap: wrap;
   gap: 0.65rem;
   margin-top: 1.8rem;
+}
+
+.no-build {
+  margin-top: 0.85rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.no-build::before {
+  content: "// ";
+  color: var(--accent);
 }
 
 .btn {
@@ -320,6 +342,8 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   filter: contrast(1.04) saturate(1.05);
 }
 
@@ -342,8 +366,8 @@ h1 {
 .dot {
   width: 7px;
   height: 7px;
-  background: var(--ok);
-  box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
+  background: var(--signal-cyan);
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
 }
 
 .panel-label {
@@ -453,6 +477,16 @@ h1 {
   margin-left: 0.1rem;
 }
 
+.stat dd .stage-name {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
 .stat dd.stack {
   font-family: var(--mono);
   font-size: 0.8rem;
@@ -485,6 +519,10 @@ h1 {
 @media (max-width: 460px) {
   .stat dd {
     font-size: 1.25rem;
+  }
+  .chip {
+    font-size: 0.6rem;
+    padding: 0.26rem 0.5rem;
   }
 }
 </style>

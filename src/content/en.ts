@@ -45,7 +45,7 @@ export const en: SiteData = {
     advanced: {
       title: 'How it works inside',
       intro:
-        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later. It carries a PE loader, descriptor translation, an RDNA2 to DXIL shader path, XMem memory mapping, and the D3D12.X to PC D3D12 translation layer.',
+        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later. It carries a PE loader, descriptor translation, an RDNA2 to DXIL shader path, and the D3D12.X to PC D3D12 translation layer. The XMem memory mapping is a work in progress in the runner, not a finished layer.',
       sections: [
         {
           id: 'pipeline',
@@ -110,10 +110,10 @@ export const en: SiteData = {
       tag: 'x64 image',
     },
     {
-      meta: 'Stage 2 · Memory',
+      meta: 'Stage 3 · Memory',
       title: 'XMem address mapping',
-      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, not just to the runner.',
-      tag: 'measured per title',
+      body: 'Designed to translate game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, not just to the runner. The integration into the runner is a work in progress.',
+      tag: 'work in progress',
     },
     {
       meta: 'Stage 2 · Graphics',
@@ -130,7 +130,7 @@ export const en: SiteData = {
     {
       meta: 'Stage 3 · Frame',
       title: 'PresentX hand-off',
-      body: 'The finished frame is presented on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path.',
+      body: 'Designed to present the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point yet.',
       tag: 'frame time',
     },
     {
@@ -152,9 +152,14 @@ export const en: SiteData = {
         'No. Nothing runs end to end today: the runner is still being built (stage 3, the core) on top of the proofs of concept that already closed, and no commercial title has been taken through a full boot to a playable frame. The status panel on this page is the honest picture: it comes from the task board, not written by hand.',
     },
     {
+      question: 'Can I download it today?',
+      answer:
+        'No. There is no release, no download and no installer, because nothing runs end to end yet. When a build is published it will be a test build for invited testers first, announced on the Discord and in the status panel here.',
+    },
+    {
       question: 'Where does the project stand overall?',
       answer:
-        'Foundation and studies are closed, proofs of concept and core run at the same time, and fidelity and reach has not started. Gates G1 to G3 pass on every change, which is why the numbers above can be trusted.',
+        'Foundation, studies and the four proofs of concept are closed, the core is in progress, and fidelity and reach has not started. Gates G1 to G3 pass on every change, which is why the numbers above can be trusted.',
     },
     {
       question: 'What is the licence?',
@@ -188,7 +193,7 @@ export const en: SiteData = {
       advanced: 'Advanced',
       ranking: 'Ranking',
       faq: 'FAQ',
-      features: 'Runner layers',
+      features: 'Runner',
       contribute: 'Contribute',
       discord: 'Discord',
       menu: 'Menu',
@@ -198,6 +203,8 @@ export const en: SiteData = {
       primaryNav: 'Primary',
       contentTabs: 'Content views',
       discord: 'Join the Blackwall Discord',
+      brandHome: 'Blackwall, back to top',
+      languageGroup: 'Language',
     },
     hero: {
       eyebrow: 'Experimental title runner · Windows x64',
@@ -214,7 +221,8 @@ export const en: SiteData = {
       ofWord: 'of',
       core: 'C++20 core',
       statStages: 'Stage',
-      statTasks: 'committed tasks',
+      statTasks: 'tasks done',
+      noBuild: 'No build to download yet: no release, no installer.',
       statGates: 'Gates passing',
       statStack: 'Core stack',
       statStackValue: 'C++20 · D3D12 · DXIL',
@@ -233,7 +241,7 @@ export const en: SiteData = {
     },
     features: {
       eyebrow: 'Inside the runner',
-      title: 'Six parts, one job each',
+      title: 'Five layers and the gates',
       intro:
         'Each layer of the runner has a single responsibility and a measured cost. That split is what makes a slow frame attributable instead of mysterious.',
     },
@@ -245,13 +253,14 @@ export const en: SiteData = {
     status: {
       title: 'Project status',
       intro:
-        'Stages, repository gates and task progress, taken from a private task board and the last CI run.',
+        'Stages, repository gates and task progress, taken from the private plan board (Blackwall-6/blackwall-plan-tasks) and the last CI run.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
-        'Stages 2 and 3 are open at the same time: core work started on the proofs of concept that are already closed.',
+        'Stage 2 closed with all four proofs of concept done; the work is now in stage 3, the core.',
       gatesTitle: 'Gates',
-      gatesNote: 'Run on every pull request and every push to main.',
+      gatesNote:
+        'Run in the private plan repository on every pull request and every push to main, not on this site.',
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote:
@@ -288,7 +297,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot: the task board is private, the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the private plan board (Blackwall-6/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
     },
     contribute: {
       eyebrow: 'Access',
@@ -333,6 +342,10 @@ export const en: SiteData = {
       linksTitle: 'Project',
       backToTop: 'Back to top',
       discord: 'Discord',
+      tagline: 'Public status window',
+      blurb:
+        'Blackwall takes a title\'s own x64 code and translates it onto Windows x64 instead of emulating console hardware. The runner core and its task board stay private; this site is the public record of where the work stands.',
+      siteRepo: 'Site repository',
     },
   },
 }
