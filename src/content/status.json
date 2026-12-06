@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "stage": {
     "current": 3,
     "total": 4
@@ -48,8 +48,8 @@
   "tracks": [
     {
       "id": "studies",
-      "done": 5,
-      "active": 2,
+      "done": 7,
+      "active": 0,
       "queued": 0,
       "blocked": 0,
       "total": 7
@@ -64,9 +64,9 @@
     },
     {
       "id": "core",
-      "done": 2,
-      "active": 2,
-      "queued": 1,
+      "done": 3,
+      "active": 0,
+      "queued": 2,
       "blocked": 2,
       "total": 7
     },
@@ -75,21 +75,21 @@
       "done": 0,
       "active": 0,
       "queued": 0,
-      "blocked": 1,
-      "total": 1
+      "blocked": 2,
+      "total": 2
     }
   ],
   "totals": {
-    "done": 11,
-    "active": 4,
-    "queued": 1,
-    "blocked": 3,
-    "total": 19
+    "done": 14,
+    "active": 0,
+    "queued": 2,
+    "blocked": 4,
+    "total": 20
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-05T22:03:06Z"
+    "at": "2026-12-06T01:12:09Z"
   }
 }
