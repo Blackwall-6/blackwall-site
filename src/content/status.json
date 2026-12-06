@@ -64,32 +64,32 @@
     },
     {
       "id": "core",
-      "done": 3,
+      "done": 7,
       "active": 0,
-      "queued": 2,
-      "blocked": 2,
+      "queued": 0,
+      "blocked": 0,
       "total": 7
     },
     {
       "id": "bench",
-      "done": 0,
+      "done": 1,
       "active": 0,
-      "queued": 0,
-      "blocked": 2,
+      "queued": 1,
+      "blocked": 0,
       "total": 2
     }
   ],
   "totals": {
-    "done": 14,
+    "done": 19,
     "active": 0,
-    "queued": 2,
-    "blocked": 4,
+    "queued": 1,
+    "blocked": 0,
     "total": 20
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-06T01:12:09Z"
+    "at": "2026-12-06T20:42:52Z"
   }
 }
