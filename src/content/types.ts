@@ -4,6 +4,7 @@ export type TrackId = 'studies' | 'pocs' | 'core' | 'bench'
 export type StageState = 'done' | 'active' | 'pending'
 export type GateState = 'pass' | 'fail' | 'unknown'
 export type RunState = 'success' | 'failure' | 'running' | 'unknown'
+export type TitleTestStageState = 'notStarted' | 'inProgress' | 'done'
 
 export interface TabContent {
   title: string
@@ -132,6 +133,11 @@ export interface UiStrings {
     gateNames: Record<string, { name: string; checks: string }>
     trackNames: Record<TrackId, string>
     snapshotNote: string
+    titleTestingTitle: string
+    titleTestingNote: string
+    titleTestingStageLabels: Record<TitleTestStageState, string>
+    titleTestingStages: string[]
+    titleTestingEstimate: string
   }
   contribute: {
     eyebrow: string
@@ -156,6 +162,20 @@ export interface UiStrings {
   }
 }
 
+export interface TitleTestStage {
+  done: boolean
+}
+
+// Stage names, the stage label and the estimate are UI strings (en.ts/pt.ts) so
+// they render in the reader's language; status.json keeps only the title name,
+// the generic stage state, the percentage and the per-stage done flags.
+export interface TitleTestData {
+  title: string
+  stage: TitleTestStageState
+  progress: number
+  stages: TitleTestStage[]
+}
+
 export interface StatusData {
   updated: string
   stage: { current: number; total: number }
@@ -164,6 +184,7 @@ export interface StatusData {
   tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
   totals: { done: number; active: number; queued: number; blocked: number; total: number }
   ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
+  titleTesting: TitleTestData
 }
 
 // Snapshot of the blackwall-core README status block, written by

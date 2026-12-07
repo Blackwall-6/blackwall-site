@@ -91,5 +91,17 @@
     "conclusion": "success",
     "branch": "main",
     "at": "2026-12-07T05:13:11Z"
+  },
+  "titleTesting": {
+    "title": "GTA VI",
+    "stage": "notStarted",
+    "progress": 0,
+    "stages": [
+      { "done": false },
+      { "done": false },
+      { "done": false },
+      { "done": false },
+      { "done": false }
+    ]
   }
 }

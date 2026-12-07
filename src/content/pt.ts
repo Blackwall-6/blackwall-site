@@ -302,6 +302,23 @@ export const pt: SiteData = {
       },
       snapshotNote:
         'Um retrato versionado do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+      titleTestingTitle: 'Testes de título',
+      titleTestingNote:
+        'Progresso pelos estágios de teste do primeiro título. Os testes ainda não começaram, então a barra está a 0%.',
+      titleTestingStageLabels: {
+        notStarted: 'Ainda não iniciado',
+        inProgress: 'Em progresso',
+        done: 'Concluído',
+      },
+      titleTestingStages: [
+        'Exe a correr',
+        'Primeiro frame',
+        'Menu principal',
+        'No mundo',
+        'Jogável (30fps estáveis)',
+      ],
+      titleTestingEstimate:
+        'Sem estimativa de início: o primeiro título ainda não entrou em teste.',
     },
     contribute: {
       eyebrow: 'Acesso',

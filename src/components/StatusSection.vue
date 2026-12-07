@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { CoreInfoData, Lang, StatusData, UiStrings } from '../content/types'
+import type { CoreInfoData, Lang, StatusData, TitleTestData, UiStrings } from '../content/types'
 
 const props = defineProps<{
   ui: UiStrings
@@ -78,6 +78,21 @@ const activePercent = computed(() =>
 )
 const blockedPercent = computed(() => percent(props.status.totals.blocked, props.status.totals.total))
 const queuedPercent = computed(() => percent(props.status.totals.queued, props.status.totals.total))
+
+const titleTesting = computed(() => props.status.titleTesting)
+const titleProgress = computed(() => titleTesting.value.progress)
+// Stage names, the stage label and the estimate live in ui.status (en.ts/pt.ts),
+// so they render in the reader's language instead of the snapshot language.
+const titleStageName = computed(
+  () => props.ui.status.titleTestingStageLabels[titleTesting.value.stage],
+)
+const titleEstimate = computed(() => props.ui.status.titleTestingEstimate)
+const titleStages = computed(() =>
+  titleTesting.value.stages.map((stage, index) => ({
+    done: stage.done,
+    name: props.ui.status.titleTestingStages[index] ?? '',
+  })),
+)
 </script>
 
 <template>
@@ -202,6 +217,40 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
             </span>
           </li>
         </ul>
+      </div>
+
+      <div class="block mt-[2.25rem] slide-up" style="animation-delay: 0.35s">
+        <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+          <h3>{{ ui.status.titleTestingTitle }}</h3>
+          <p class="note text-[0.8rem] text-faint max-w-[68ch]">{{ ui.status.titleTestingNote }}</p>
+        </div>
+        <div class="title-testing bg-panel border border-border p-[1.15rem_1.35rem]">
+          <div class="title-testing-head flex flex-col gap-[0.6rem]">
+            <div class="title-testing-title flex items-baseline justify-between gap-[0.75rem]">
+              <div>
+                <span class="title-testing-game mono text-[0.78rem] tracking-[0.08em] text-faint uppercase">{{ titleTesting.title }}</span>
+              </div>
+              <span class="title-testing-stage mono text-[0.85rem] font-[600] text-text">{{ titleStageName }}</span>
+            </div>
+            <div class="title-testing-bar h-[10px] w-full bg-[#1e1e1e] overflow-hidden relative rounded-[var(--radius-pill)]">
+              <span class="title-testing-fill absolute inset-y-0 left-0 bg-[var(--status-active)] rounded-[var(--radius-pill)]" :style="{ width: `${titleProgress}%` }"></span>
+              <span class="title-testing-pct absolute inset-0 flex items-center justify-center mono text-[0.72rem] tracking-[0.08em] text-text">{{ titleProgress }}%</span>
+            </div>
+          </div>
+          <ol class="title-testing-stages list-none m-0 p-0 grid grid-cols-[repeat(5,_minmax(0_,_1fr))] gap-[0.5rem] mt-[0.75rem]">
+            <li
+              v-for="(s, index) in titleStages"
+              :key="index"
+              class="title-testing-step-card relative flex flex-col items-center gap-[0.3rem] p-[0.5rem] border border-border  bg-panel"
+              :class="{ 'title-testing-step-card-done': s.done }"
+            >
+              <span class="title-testing-step mono text-[0.64rem] tracking-[0.1em] uppercase text-faint">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="title-testing-step-name text-[0.7rem] leading-[1.25] text-center" :class="{ 'text-text': s.done, 'text-faint': !s.done }">{{ s.name }}</span>
+              <span v-if="s.done" class="title-testing-check absolute top-[-6px] right-[-6px] w-[16px] h-[16px] rounded-full bg-[var(--status-done)] flex items-center justify-center text-[0.6rem] text-text">✓</span>
+            </li>
+          </ol>
+          <p class="title-testing-estimate mt-[0.6rem] mono text-[0.72rem] text-faint">{{ titleEstimate }}</p>
+        </div>
       </div>
 
       <div class="columns grid grid-cols-[minmax(0_,_1.05fr)_minmax(0_,_0.95fr)] gap-[2.25rem] slide-up" style="animation-delay: 0.4s">
@@ -361,6 +410,130 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
 .stage[data-state='active'] .stage-num,
 .stage[data-state='active'] .stage-state { color: var(--status-active); }
 
+.title-testing {
+  border-radius: var(--radius);
+}
+
+.title-testing-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.title-testing-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title-testing-game {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Header stage label only. The list items below use .title-testing-step-card so
+   this rule never adds card borders and padding to the header label. */
+.title-testing-stage {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-text);
+}
+
+.title-testing-bar {
+  height: 10px;
+  width: 100%;
+  background: #1e1e1e;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  position: relative;
+}
+
+.title-testing-fill {
+  position: absolute;
+  inset-y: 0;
+  left: 0;
+  background: var(--status-active);
+  border-radius: var(--radius-pill);
+}
+
+.title-testing-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  color: var(--text-text);
+}
+
+.title-testing-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.title-testing-step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  position: relative;
+}
+
+.title-testing-step-card-done {
+  border-color: color-mix(in srgb, var(--status-done) 38%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--status-done) 7%, var(--panel)), var(--panel));
+}
+
+.title-testing-step {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.title-testing-step-name {
+  font-size: 0.7rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text-faint);
+}
+
+.title-testing-step-card-done .title-testing-step-name {
+  color: var(--text-text);
+}
+
+.title-testing-check {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--status-done);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  color: var(--text-text);
+}
+
+.title-testing-estimate {
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+}
+
 @media (max-width: 1000px) {
   .summary {
     grid-template-columns: auto minmax(0, 1fr);
@@ -371,6 +544,11 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
   }
   .stages {
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+  /* Five narrow cards stop being readable well before 1000px, so the stage
+     grid wraps from here and stacks to a single column at 620px. */
+  .title-testing-stages {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   }
   .columns {
     grid-template-columns: 1fr;
@@ -394,6 +572,14 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
   .gate-state {
     grid-column: 2;
     justify-self: start;
+  }
+  .title-testing-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .title-testing-stages {
+    grid-template-columns: 1fr;
   }
 }
 </style>

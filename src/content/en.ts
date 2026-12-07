@@ -302,6 +302,23 @@ export const en: SiteData = {
       },
       snapshotNote:
         'A committed snapshot of the private plan board (Blackwall-xs/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+      titleTestingTitle: 'Title testing',
+      titleTestingNote:
+        'Progress through the test stages of the first title. Testing has not started yet, so the bar is at 0%.',
+      titleTestingStageLabels: {
+        notStarted: 'Not started yet',
+        inProgress: 'In progress',
+        done: 'Done',
+      },
+      titleTestingStages: [
+        'Executable running',
+        'First frame',
+        'Main menu',
+        'In the world',
+        'Playable (stable 30fps)',
+      ],
+      titleTestingEstimate:
+        'No start estimate yet: the first title has not entered testing.',
     },
     contribute: {
       eyebrow: 'Access',
