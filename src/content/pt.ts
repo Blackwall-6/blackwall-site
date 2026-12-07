@@ -249,7 +249,7 @@ export const pt: SiteData = {
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas, verificações do repositório e progresso das tarefas vêm do quadro privado do plano (Blackwall-6/blackwall-plan-tasks) e da última execução de CI; os números de cobertura vêm do README do runner.',
+        'Etapas, verificações do repositório e progresso das tarefas vêm do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks) e da última execução de CI; os números de cobertura vêm do README do runner.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
@@ -301,7 +301,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado do quadro privado do plano (Blackwall-6/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
     },
     contribute: {
       eyebrow: 'Acesso',

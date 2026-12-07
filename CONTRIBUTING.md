@@ -5,8 +5,8 @@ X|S title runner for Windows x64. It is a small static site: Vite, Vue 3 and
 TypeScript, one page, two languages, no backend.
 
 Everything in this repository is public. The runner core is different: it lives
-in the private repository `Blackwall-6/blackwall-core`, and the task board in the
-private repository `Blackwall-6/blackwall-plan-tasks`. Access to both is by
+in the private repository `Blackwall-xs/blackwall-core`, and the task board in the
+private repository `Blackwall-xs/blackwall-plan-tasks`. Access to both is by
 invitation only. The way in is the Blackwall Discord
 (<https://discord.gg/eeuYhcP3av>): join it, say what you want to work on, and a
 maintainer sends the invitation. This repository accepts public pull requests for
@@ -30,7 +30,7 @@ one of the two languages, an accessibility defect, a check added to
 Node 20 or newer. No secrets and no network access beyond `npm ci`.
 
 ```sh
-git clone https://github.com/Blackwall-6/blackwall-site.git
+git clone https://github.com/Blackwall-xs/blackwall-site.git
 cd blackwall-site
 npm ci
 npm run dev       # http://localhost:5173/blackwall-site/

@@ -5,8 +5,8 @@ Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
 Live: https://blackwall-6.github.io/blackwall-site/
 
-The runner core is a private repository, `Blackwall-6/blackwall-core`, and the
-task board is a second private repository, `Blackwall-6/blackwall-plan-tasks`.
+The runner core is a private repository, `Blackwall-xs/blackwall-core`, and the
+task board is a second private repository, `Blackwall-xs/blackwall-plan-tasks`.
 Neither can be read without an invitation. The way in is the Blackwall Discord
 (<https://discord.gg/eeuYhcP3av>): join it, say what you want to work on, and a
 maintainer sends the invitation to both. This site repository is public and
@@ -111,7 +111,7 @@ the top of `scripts/build-status.mjs` (`STAGES`, `CURRENT_STAGE`).
 ## The coverage snapshot
 
 The coverage block in the same section renders `src/content/core-info.json`,
-which is read from the status block of the `Blackwall-6/blackwall-core` README
+which is read from the status block of the `Blackwall-xs/blackwall-core` README
 (between its `BLACKWALL_STATUS_START` and `BLACKWALL_STATUS_END` markers): total
 coverage, the export and test counts, the GFX10 opcode figure and the subsystems
 that are not at 100% yet.
@@ -143,7 +143,7 @@ site is served from `https://blackwall-6.github.io/blackwall-site/`, so
 changing the repository name breaks every asset URL.
 
 Pages must stay on **GitHub Actions** as its source (`gh api
-repos/Blackwall-6/blackwall-site/pages` reports `"build_type": "workflow"`). If it
+repos/Blackwall-xs/blackwall-site/pages` reports `"build_type": "workflow"`). If it
 is switched to "deploy from a branch", Pages publishes the repository root,
 which has no built assets, and the site renders as an empty page with the title
 only. The workflow publishes a build artifact, so the source setting is part of

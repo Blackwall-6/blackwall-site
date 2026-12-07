@@ -249,7 +249,7 @@ export const en: SiteData = {
     status: {
       title: 'Project status',
       intro:
-        'Stages, repository gates and task progress come from the private plan board (Blackwall-6/blackwall-plan-tasks) and the last CI run; the coverage figures come from the runner README.',
+        'Stages, repository gates and task progress come from the private plan board (Blackwall-xs/blackwall-plan-tasks) and the last CI run; the coverage figures come from the runner README.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
@@ -301,7 +301,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot of the private plan board (Blackwall-6/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the private plan board (Blackwall-xs/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
     },
     contribute: {
       eyebrow: 'Access',

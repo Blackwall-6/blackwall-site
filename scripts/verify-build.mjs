@@ -353,7 +353,7 @@ try {
       (link) =>
         link.icons === 1 &&
         /Site repository/.test(link.label ?? '') &&
-        link.href === 'https://github.com/Blackwall-6/blackwall-site',
+        link.href === 'https://github.com/Blackwall-xs/blackwall-site',
     ),
     JSON.stringify(footerIconLinks),
   )
@@ -554,7 +554,7 @@ try {
   )
   check(
     'the public site repository is linked once',
-    repoLinks.filter((href) => href === 'https://github.com/Blackwall-6/blackwall-site').length === 1,
+    repoLinks.filter((href) => href === 'https://github.com/Blackwall-xs/blackwall-site').length === 1,
     repoLinks.join(' | '),
   )
 
