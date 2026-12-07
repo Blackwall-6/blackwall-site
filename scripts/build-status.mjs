@@ -23,11 +23,15 @@ const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
 // closed (the four proofs of concept are done); stage 3 is the core, in progress.
 // `percent` is a judgement about how much of each stage is done, kept next to
 // the state so one edit moves both. The page renders it as the stage bar.
+// Stage 3 reflects the completed core phases A-E synthetic readiness and the
+// 20/20 plan tasks closed behind them, so it sits at 80. The last 20 is held
+// back on purpose: stage 3 only closes when its exit gate is reached, a title
+// booting to a frame, so the stage stays active until then.
 const STAGES = [
   { id: 0, state: 'done', percent: 100 },
   { id: 1, state: 'done', percent: 100 },
   { id: 2, state: 'done', percent: 100 },
-  { id: 3, state: 'active', percent: 20 },
+  { id: 3, state: 'active', percent: 80 },
   { id: 4, state: 'pending', percent: 0 },
 ]
 const CURRENT_STAGE = 3
