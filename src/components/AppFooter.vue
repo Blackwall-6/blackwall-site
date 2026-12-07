@@ -111,12 +111,16 @@ const year = new Date().getFullYear()
 .top-link {
   display: inline-block;
   margin-top: 1rem;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
   font-size: 0.7rem;
   letter-spacing: 0.06em;
   color: var(--faint);
 }
 
 .top-link:hover {
+  border-color: var(--border-strong);
   color: var(--text);
   text-decoration: none;
 }
@@ -154,6 +158,7 @@ const year = new Date().getFullYear()
   width: 5px;
   height: 5px;
   flex: none;
+  border-radius: var(--radius-pill);
   background: var(--signal-cyan);
   box-shadow: 0 0 7px color-mix(in srgb, var(--signal-cyan) 65%, transparent);
 }

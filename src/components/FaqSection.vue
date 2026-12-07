@@ -71,7 +71,7 @@ h2 {
 .item {
   border: 1px solid var(--border);
   border-left: 2px solid var(--faq-accent, var(--signal-cyan));
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--panel);
   overflow: hidden;
 }
@@ -119,7 +119,7 @@ summary:hover {
   content: '';
   position: absolute;
   background: var(--faq-accent, var(--signal-cyan));
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   transition: transform 0.05s steps(1);
 }
 

@@ -236,6 +236,7 @@ onBeforeUnmount(() => {
   letter-spacing: -0.09em;
   color: var(--warm);
   border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
   background: #0b0b0b;
   box-shadow:
     0 0 10px rgba(229, 9, 20, 0.28),
@@ -267,6 +268,7 @@ onBeforeUnmount(() => {
   text-transform: uppercase;
   color: var(--faint);
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
   padding: 0.06rem 0.3rem;
 }
 
@@ -320,6 +322,7 @@ onBeforeUnmount(() => {
   color: #080808;
   background: var(--signal-cyan);
   border: 1px solid var(--signal-cyan);
+  border-radius: var(--radius-sm);
   padding: 0.3rem 0.7rem;
 }
 
@@ -353,6 +356,7 @@ onBeforeUnmount(() => {
   padding: 0.2rem 0.35rem;
   background: none;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -381,6 +385,7 @@ onBeforeUnmount(() => {
   padding: 0.42rem 0.55rem;
   background: transparent;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   color: var(--text);
   font-family: var(--mono);
   font-size: 0.62rem;
@@ -424,12 +429,19 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: space-between;
   padding: 0.62rem 1.5rem;
+  margin: 0 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(18, 18, 18, 0.55);
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--faint);
   border-left: 2px solid transparent;
+}
+
+.mobile-nav a + a {
+  margin-top: 0.25rem;
 }
 
 .mobile-nav a:hover,
@@ -446,8 +458,9 @@ onBeforeUnmount(() => {
 }
 
 .mobile-nav .mobile-discord {
-  margin-top: 0.3rem;
-  border-top: 1px solid var(--border);
+  margin-top: 0.6rem;
+  border-radius: var(--radius-sm);
+  background: rgba(23, 23, 23, 0.7);
   color: var(--signal-cyan);
 }
 

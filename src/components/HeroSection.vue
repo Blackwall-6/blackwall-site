@@ -156,6 +156,7 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
   width: 6px;
   height: 6px;
   background: var(--signal-cyan);
+  border-radius: var(--radius-pill);
   box-shadow: 0 0 9px rgba(34, 211, 238, 0.85);
 }
 
@@ -189,6 +190,7 @@ h1 {
   margin: -0.2rem 0 0;
   padding: 0.6rem 0.75rem;
   border-left: 2px solid var(--accent);
+  border-radius: var(--radius-sm);
   background: rgba(229, 9, 20, 0.06);
   color: var(--muted);
   font-size: 0.82rem;
@@ -224,8 +226,9 @@ h1 {
   font-size: 0.66rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 0.28rem 0.55rem;
+  padding: 0.28rem 0.62rem;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
   background: rgba(18, 18, 18, 0.7);
   color: var(--muted);
 }
@@ -266,6 +269,7 @@ h1 {
   text-transform: uppercase;
   padding: 0.7rem 1.05rem;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
   background: var(--panel);
   color: var(--text);
   transition:
@@ -312,6 +316,7 @@ h1 {
   margin: 0;
   padding: 6px;
   border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
   background: #0b0b0b;
 }
 
@@ -319,23 +324,25 @@ h1 {
 .cover::after {
   content: "";
   position: absolute;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   pointer-events: none;
 }
 
 .cover::before {
-  top: -1px;
-  left: -1px;
+  top: 7px;
+  left: 7px;
   border-top: 2px solid var(--signal-cyan);
   border-left: 2px solid var(--signal-cyan);
+  border-top-left-radius: var(--radius-sm);
 }
 
 .cover::after {
-  bottom: -1px;
-  right: -1px;
+  bottom: 7px;
+  right: 7px;
   border-bottom: 2px solid var(--signal-magenta);
   border-right: 2px solid var(--signal-magenta);
+  border-bottom-right-radius: var(--radius-sm);
 }
 
 .cover img {
@@ -344,6 +351,7 @@ h1 {
   height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  border-radius: var(--radius-sm);
   filter: contrast(1.04) saturate(1.05);
 }
 
@@ -351,6 +359,7 @@ h1 {
   position: relative;
   padding: 1rem 1.1rem 1.15rem;
   border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
 }
 
@@ -367,6 +376,7 @@ h1 {
   width: 7px;
   height: 7px;
   background: var(--signal-cyan);
+  border-radius: var(--radius-pill);
   box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
 }
 
@@ -441,6 +451,8 @@ h1 {
   padding: 0;
   border: 1px solid var(--border);
   border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
   background: var(--border);
 }
 

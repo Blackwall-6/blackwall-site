@@ -201,8 +201,48 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
   padding: 3.75rem 0;
 }
 
+/* Contained HUD blocks: rounded frames, pill-shaped meters, square signals only
+   where a value has to read as a hard marker (legend swatches, gate ids). */
+.summary {
+  border-radius: var(--radius-lg);
+}
+
+.bar,
+.pct-bar {
+  border-radius: var(--radius-pill);
+}
+
+.swatch {
+  border-radius: var(--radius-xs);
+}
+
 .pulse {
+  border-radius: var(--radius-pill);
   box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+}
+
+.stage {
+  border-radius: var(--radius);
+}
+
+.gate {
+  border-radius: var(--radius-sm);
+}
+
+.gate-id {
+  border-radius: var(--radius-xs);
+}
+
+.gate-state {
+  border-radius: var(--radius-pill);
+}
+
+.track {
+  border-radius: var(--radius-sm);
+}
+
+.track-bar {
+  border-radius: var(--radius-pill);
 }
 .pulse.bg-ok { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
 .pulse.bg-danger { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14); }
@@ -222,9 +262,9 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
 .stage[data-state='active']::after {
   content: '';
   position: absolute;
-  inset: auto 0 0 0;
+  inset: auto 0.9rem 0.4rem 0.9rem;
   height: 2px;
-  border-radius: 0;
+  border-radius: var(--radius-pill);
   background: linear-gradient(90deg, var(--status-active), transparent);
 }
 .stage[data-state='active'] .stage-num,

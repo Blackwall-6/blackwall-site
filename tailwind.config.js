@@ -52,7 +52,12 @@ module.exports = {
         display: ['"Arial Black"', '"Arial Bold"', 'Impact', 'Haettenschweiler', '"Franklin Gothic Heavy"', 'sans-serif'],
       },
       borderRadius: {
-        DEFAULT: '0px',
+        DEFAULT: 'var(--radius)',
+        xs: 'var(--radius-xs)',
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius)',
+        lg: 'var(--radius-lg)',
+        pill: 'var(--radius-pill)',
       },
       boxShadow: {
         'glow-red': '0 0 10px #e50914, 0 0 25px rgba(229, 9, 20, 0.4)',

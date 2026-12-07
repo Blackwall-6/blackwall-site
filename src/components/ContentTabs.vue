@@ -116,7 +116,7 @@ h2 {
   margin: 1.75rem 0 0;
   padding: 0.3rem;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: var(--panel);
   width: fit-content;
   max-width: 100%;
@@ -130,7 +130,7 @@ h2 {
   color: var(--faint);
   background: none;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   padding: 0.46rem 0.95rem;
   min-height: 2.75rem;
   display: inline-flex;
@@ -206,7 +206,7 @@ h3 {
   padding: 1rem 1.1rem;
   background: #0b0b0b;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   overflow-x: auto;
   color: #c9c9cf;
   font-size: 0.78rem;

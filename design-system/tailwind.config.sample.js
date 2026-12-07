@@ -33,6 +33,14 @@ module.exports = {
         display: ['Orbitron', 'Share Tech Mono', 'monospace'],
         mono: ['JetBrains Mono', 'Fira Code', 'Courier New', 'monospace'],
       },
+      borderRadius: {
+        DEFAULT: 'var(--radius)',
+        xs: 'var(--radius-xs)',
+        sm: 'var(--radius-sm)',
+        md: 'var(--radius)',
+        lg: 'var(--radius-lg)',
+        pill: 'var(--radius-pill)',
+      },
       boxShadow: {
         'glow-red': '0 0 10px #E50914, 0 0 25px rgba(229, 9, 20, 0.4)',
         'flicker-neon': '0 0 15px #FF1F29, 0 0 35px rgba(255, 31, 41, 0.6)',
