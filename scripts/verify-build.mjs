@@ -312,6 +312,62 @@ try {
     stagePercents.join(','),
   )
 
+  // Decoration is cyan, violet or ash. A status hue (green, amber, magenta, red)
+  // used as a card, FAQ or footer accent would read as a state.
+  const DECORATION = ['rgb(34, 211, 238)', 'rgb(139, 92, 246)', 'rgb(142, 142, 147)']
+
+  // Coverage block: figures come from the runner snapshot (core-info.json), so
+  // they are checked against that file rather than against hand-written copy.
+  const coreInfo = JSON.parse(readFileSync(join(ROOT, 'src', 'content', 'core-info.json'), 'utf8'))
+  const coverageValue = (await page.textContent('.coverage-value'))?.replace(/\s+/g, '') ?? ''
+  check(
+    'coverage figure matches the runner snapshot',
+    coverageValue === `${coreInfo.coverage.percent.toFixed(1)}%`,
+    `${coverageValue} vs ${coreInfo.coverage.percent.toFixed(1)}%`,
+  )
+  const subsystemRows = await page.locator('.subsystem').count()
+  check(
+    'coverage lists the subsystems the snapshot carries',
+    subsystemRows === coreInfo.subsystems.length && subsystemRows > 0,
+    `${subsystemRows} rendered, ${coreInfo.subsystems.length} in the snapshot`,
+  )
+
+  const footerIconLinks = await page.evaluate(() =>
+    [...document.querySelectorAll('.site-footer .icon-link')].map((link) => ({
+      label: link.getAttribute('aria-label'),
+      href: link.getAttribute('href'),
+      icons: link.querySelectorAll('svg').length,
+      colour: window.getComputedStyle(link.querySelector('.icon')).color,
+    })),
+  )
+  check(
+    'footer carries a Discord icon link',
+    footerIconLinks.some(
+      (link) => link.icons === 1 && /Discord/.test(link.label ?? '') && link.href === 'https://discord.gg/eeuYhcP3av',
+    ),
+    JSON.stringify(footerIconLinks),
+  )
+  check(
+    'footer carries a website icon link',
+    footerIconLinks.some(
+      (link) =>
+        link.icons === 1 &&
+        /Site repository/.test(link.label ?? '') &&
+        link.href === 'https://github.com/Blackwall-6/blackwall-site',
+    ),
+    JSON.stringify(footerIconLinks),
+  )
+  const footerIconColours = [...new Set(footerIconLinks.map((link) => link.colour))]
+  check(
+    'footer icons use decoration colours only',
+    footerIconColours.length >= 2 && footerIconColours.every((colour) => DECORATION.includes(colour)),
+    footerIconColours.join(' | '),
+  )
+  check(
+    'footer drops the licence block and the section index',
+    (await page.locator('.site-footer .meta, .site-footer .footer-nav').count()) === 0,
+  )
+
   // Sections added beside the status panel.
   const featureCards = await page.locator('#features .card').count()
   check('feature cards rendered', featureCards === 6, String(featureCards))
@@ -322,8 +378,7 @@ try {
   check('faq accordion opens', faqOpen !== null)
 
   // Decoration is cyan, violet or ash. A status hue (green, amber, magenta, red)
-  // used as a card, FAQ or footer accent would read as a state.
-  const DECORATION = ['rgb(34, 211, 238)', 'rgb(139, 92, 246)', 'rgb(142, 142, 147)']
+  // used as a card or FAQ accent would read as a state.
   const decorativeAccents = (colours) => {
     const unique = [...new Set(colours)]
     return {
@@ -337,14 +392,6 @@ try {
     ),
   )
   check('FAQ rows use decoration colours only', faqAccents.ok, faqAccents.detail)
-  const footerAccents = decorativeAccents(
-    await page.evaluate(() =>
-      [...document.querySelectorAll('.footer-nav a')].map((link) =>
-        window.getComputedStyle(link, '::before').backgroundColor,
-      ),
-    ),
-  )
-  check('footer links use decoration colours only', footerAccents.ok, footerAccents.detail)
   const cardAccents = decorativeAccents(
     await page.evaluate(() =>
       [...document.querySelectorAll('#features .card')].map((card) =>
@@ -359,16 +406,12 @@ try {
   )
   check('private-access callout is not the in-progress hue', !statusHues.includes(privacyBorder), privacyBorder)
 
-  // The hero and the footer must actually move the content tab, not just scroll.
+  // The hero must actually move the content tab, not just scroll.
   const activeTabTitle = async () => (await page.textContent('#content-title'))?.trim() ?? ''
   await page.getByRole('link', { name: 'Advanced', exact: true }).first().click()
   await page.waitForTimeout(150)
   const tabAfterHero = await activeTabTitle()
   check('hero Advanced button selects the advanced tab', tabAfterHero === 'How it works inside', tabAfterHero)
-  await page.locator('.footer-nav a', { hasText: 'Simple' }).click()
-  await page.waitForTimeout(150)
-  const tabAfterFooter = await activeTabTitle()
-  check('footer Simple link selects the simple tab', tabAfterFooter === 'What Blackwall is', tabAfterFooter)
   const tabHeights = await page.evaluate(() =>
     [...document.querySelectorAll('.tablist .tab')].map((tab) => tab.getBoundingClientRect().height),
   )
@@ -515,7 +558,8 @@ try {
     repoLinks.join(' | '),
   )
 
-  // Tabs.
+  // Tabs. The hero button above already moved them, so start from Simple.
+  await page.getByRole('tab', { name: 'Simple' }).click()
   const firstTitle = (await page.textContent('#content-title'))?.trim() ?? ''
   await page.getByRole('tab', { name: 'Advanced' }).click()
   const secondTitle = (await page.textContent('#content-title'))?.trim() ?? ''

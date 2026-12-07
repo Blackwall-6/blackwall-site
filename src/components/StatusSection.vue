@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { Lang, StatusData, UiStrings } from '../content/types'
+import type { CoreInfoData, Lang, StatusData, UiStrings } from '../content/types'
 
 const props = defineProps<{
   ui: UiStrings
   status: StatusData
+  coreInfo: CoreInfoData
   lang: Lang
 }>()
 
@@ -65,6 +66,9 @@ const ciState = computed(() => props.status.ci.conclusion)
 const ciLabel = computed(() => props.ui.status.runLabels[ciState.value] ?? props.ui.status.ciUnknown)
 
 const percent = (done: number, total: number) => (total === 0 ? 0 : Math.round((done / total) * 100))
+
+const coveragePercent = computed(() => props.coreInfo.coverage.percent.toFixed(1))
+const coverageWidth = computed(() => Math.min(100, Math.max(0, props.coreInfo.coverage.percent)))
 
 const overall = computed(() => percent(props.status.totals.done, props.status.totals.total))
 const activePercent = computed(() =>
@@ -149,6 +153,55 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
             <span class="stage-state mt-[0.35rem] mono text-[0.64rem] tracking-[0.08em] uppercase" :class="stageStateClass(stage.state)">{{ ui.status.stateLabels[stage.state] }}</span>
           </li>
         </ol>
+      </div>
+
+      <!-- Coverage is not a plan number: it comes from the runner's own status
+           block, written by scripts/fetch-core-readme.mjs into core-info.json. -->
+      <div class="block mt-[2.25rem] slide-up" style="animation-delay: 0.35s">
+        <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+          <h3>{{ ui.status.coverageTitle }}</h3>
+          <p class="note text-[0.8rem] text-faint max-w-[68ch]">{{ ui.status.coverageNote }}</p>
+        </div>
+        <div class="coverage grid grid-cols-[minmax(0_,_1.1fr)_minmax(0_,_0.9fr)] gap-[1.5rem] items-stretch">
+          <div class="coverage-main bg-panel border border-border p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.6rem]">
+            <p class="coverage-label mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.coverageLabel }}</p>
+            <p class="coverage-value text-[2rem] font-[650] tracking-[-0.03em] leading-[1.1]">
+              {{ coveragePercent }}<span class="pct-sign text-faint text-[1.1rem] font-[500]">%</span>
+            </p>
+            <span class="coverage-bar h-[8px] w-full bg-[#1e1e1e] overflow-hidden relative">
+              <span class="coverage-fill absolute inset-y-0 left-0 bg-[var(--signal-cyan)]" :style="{ width: `${coverageWidth}%` }"></span>
+            </span>
+            <p class="coverage-count mono text-[0.74rem] text-faint">
+              {{ coreInfo.coverage.covered }} / {{ coreInfo.coverage.total }} {{ ui.status.coverageItems }}
+            </p>
+          </div>
+          <dl class="coverage-figures m-0 grid grid-cols-1 gap-[0.5rem]">
+            <div class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
+              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageExports }}</dt>
+              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.exports }}</dd>
+            </div>
+            <div class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
+              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageTests }}</dt>
+              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.tests.passed }}/{{ coreInfo.tests.total }}</dd>
+            </div>
+            <div v-if="coreInfo.opcodes" class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
+              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageOpcodes }}</dt>
+              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.opcodes.covered }}/{{ coreInfo.opcodes.total }}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <ul class="subsystems list-none m-0 p-0 mt-[1rem] grid grid-cols-[repeat(auto-fit,_minmax(15rem,_1fr))] gap-[0.5rem]">
+          <li v-for="row in coreInfo.subsystems" :key="row.name" class="subsystem bg-panel border border-border p-[0.6rem_0.85rem]">
+            <span class="subsystem-top flex items-baseline justify-between gap-[0.75rem] mb-[0.45rem]">
+              <span class="subsystem-name text-[0.82rem] leading-[1.3]">{{ row.name }}</span>
+              <span class="subsystem-count mono text-[0.72rem] text-faint whitespace-nowrap">{{ row.covered }}/{{ row.total }}</span>
+            </span>
+            <span class="subsystem-bar h-[4px] w-full block bg-[#1e1e1e] overflow-hidden relative">
+              <span class="subsystem-fill absolute inset-y-0 left-0 bg-[var(--signal-violet)]" :style="{ width: `${row.percent}%` }"></span>
+            </span>
+          </li>
+        </ul>
       </div>
 
       <div class="columns grid grid-cols-[minmax(0_,_1.05fr)_minmax(0_,_0.95fr)] gap-[2.25rem] slide-up" style="animation-delay: 0.4s">
@@ -244,6 +297,44 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
 .track-bar {
   border-radius: var(--radius-pill);
 }
+
+/* Coverage figures come from the runner snapshot, not from the plan board, so
+   they use decoration colour (cyan/violet) and never a status hue. */
+.coverage-main {
+  border-radius: var(--radius);
+}
+
+.coverage-bar {
+  border-radius: var(--radius-pill);
+}
+
+.coverage-fill {
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--signal-cyan) 45%, transparent);
+}
+
+.figure {
+  border-radius: var(--radius-sm);
+}
+
+/* The figure rows share the height of the coverage card instead of leaving a
+   short stack beside a tall one. */
+.coverage-figures {
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+.subsystem {
+  border-radius: var(--radius-sm);
+}
+
+.subsystem-bar {
+  border-radius: var(--radius-pill);
+}
+
+.subsystem-fill {
+  border-radius: var(--radius-pill);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--signal-violet) 40%, transparent);
+}
 .pulse.bg-ok { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
 .pulse.bg-danger { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14); }
 .pulse.bg-warn { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2); }
@@ -284,6 +375,9 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
   .columns {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+  .coverage {
+    grid-template-columns: 1fr;
   }
 }
 

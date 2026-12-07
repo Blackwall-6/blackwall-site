@@ -8,7 +8,7 @@ import ContentTabs from './components/ContentTabs.vue'
 import FaqSection from './components/FaqSection.vue'
 import ContributeSection from './components/ContributeSection.vue'
 import AppFooter from './components/AppFooter.vue'
-import { en, pt, status } from './content'
+import { coreInfo, en, pt, status } from './content'
 import type { Lang, TabId } from './content/types'
 
 interface Props {
@@ -73,13 +73,13 @@ function selectTab(tab: TabId) {
 
     <main>
       <HeroSection :ui="ui" :status="status" @select-tab="selectTab" />
-      <StatusSection :ui="ui" :status="status" :lang="lang" />
+      <StatusSection :ui="ui" :status="status" :core-info="coreInfo" :lang="lang" />
       <FeatureSection :ui="ui" :features="data.features" />
       <ContentTabs v-model:active-tab="activeTab" :ui="ui" :data="data" />
       <FaqSection :ui="ui" :items="data.faq" />
       <ContributeSection :ui="ui" />
     </main>
 
-    <AppFooter :ui="ui" :license="LICENSE" @select-tab="selectTab" />
+    <AppFooter :ui="ui" :license="LICENSE" />
   </div>
 </template>

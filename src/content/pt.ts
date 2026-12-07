@@ -5,14 +5,13 @@ export const pt: SiteData = {
     simple: {
       title: 'O que é o Blackwall',
       intro:
-        'O Blackwall é um runner nativo x64 de títulos do Xbox Series X|S no Windows x64, e não é um emulador: não emula hardware da consola. Foi feito para pegar no código x64 do próprio título, mapeá-lo para a CPU do computador, substituir as bibliotecas da consola que o Windows não tem e traduzir as chamadas gráficas para os equivalentes de PC. Hoje não corre nenhum título de ponta a ponta.',
+        'O Blackwall é um runner nativo x64 de títulos do Xbox Series X|S no Windows x64, e não é um emulador: nada da consola é emulado. Pega no código x64 do próprio título, mapeia-o para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz as chamadas gráficas para os equivalentes de PC. Hoje não corre nenhum título de ponta a ponta.',
       sections: [
         {
           id: 'overview',
-          heading: 'Numa frase',
+          heading: 'Como traduz',
           paragraphs: [
-            'A consola já traz silício de classe PC: uma CPU x86-64, uma GPU RDNA2 e bibliotecas de sistema assentes em Windows. Emular esse hardware seria lento e inútil, por isso o Blackwall traduz em vez de emular.',
-            'Cada chamada que o título faz a uma biblioteca da consola é encaminhada para um equivalente no computador, e cada shader que o título traz é convertido para uma forma que o driver da GPU do computador aceita.',
+            'A consola já traz silício de classe PC: uma CPU x86-64, uma GPU RDNA2 e bibliotecas de sistema assentes em Windows. Emular esse hardware seria lento e inútil, por isso o Blackwall traduz.',
           ],
           bullets: [
             'CPU: o código x86-64 do título corre nativamente, mapeado para as threads do computador.',
@@ -23,9 +22,7 @@ export const pt: SiteData = {
         {
           id: 'non-goals',
           heading: 'O que não faz',
-          paragraphs: [
-            'O âmbito é estreito de propósito, e estes limites fazem parte do desenho, não são uma funcionalidade em falta.',
-          ],
+          paragraphs: ['O âmbito é estreito de propósito.'],
           bullets: [
             'Não emula a CPU nem o hardware da consola.',
             'Não ajuda a encontrar nem a obter jogos: o runner recebe títulos já descompactados que o utilizador possui.',
@@ -36,8 +33,7 @@ export const pt: SiteData = {
           id: 'license',
           heading: 'Licença',
           paragraphs: [
-            'O código do núcleo está licenciado sob GPL-3.0-or-later, para que qualquer derivação futura do ecossistema de compatibilidade Xbox existente esteja conforme desde o primeiro commit.',
-            'Não são incluídas chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em nenhuma parte do projeto.',
+            'O código do núcleo está sob GPL-3.0-or-later, para que qualquer derivação futura do ecossistema de compatibilidade Xbox existente esteja conforme desde o primeiro commit.',
           ],
         },
       ],
@@ -45,13 +41,13 @@ export const pt: SiteData = {
     advanced: {
       title: 'Como funciona por dentro',
       intro:
-        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later. Inclui um carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC. O mapeamento de memória XMem está em curso no runner, não é uma camada concluída.',
+        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later: carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC. O mapeamento de endereços XMem ainda está a ser integrado no runner.',
       sections: [
         {
           id: 'pipeline',
           heading: 'O percurso de um frame',
           paragraphs: [
-            'O trabalho divide-se entre o carregador, a camada de memória e a camada gráfica. Cada peça tem uma função e um custo medido, para que um frame lento possa ser atribuído a uma delas.',
+            'Cada peça tem uma função e um custo medido, para que um frame lento possa ser atribuído a uma delas.',
           ],
           code: `title.exe (x64, GDK)\n  |\n  +-- Carregador PE ... mapeia secções, encaminha imports\n  +-- XMem ............ endereço do jogo -> endereço do host\n  +-- Camada D3D12.X .. device, filas, descritores\n  |     |\n  |     +-- Shaders RDNA2 --> DXIL\n  |     +-- D3D12 de PC ---> driver da GPU\n  |\n  +-- PresentX ........ entrega do frame`,
         },
@@ -70,7 +66,7 @@ export const pt: SiteData = {
           id: 'method',
           heading: 'Como entram as alterações',
           paragraphs: [
-            'Tudo entra por pull request com âmbito fechado, e as verificações do repositório correm em cada pull request e em cada push para a main: a G1 procura caminhos pessoais e extensões de binários ou dados de jogo proibidas, a G2 valida o cabeçalho das tarefas e as ligações relativas, a G3 verifica a sintaxe dos scripts de automação.',
+            'Cada alteração entra por pull request com âmbito fechado, e as verificações do repositório correm em cada pull request e em cada push para a main: a G1 procura caminhos pessoais e extensões de binários ou dados de jogo proibidas, a G2 valida o cabeçalho das tarefas e as ligações relativas, a G3 verifica a sintaxe dos scripts de automação.',
             'Outra linguagem além de C++ é permitida por componente, mas só com uma medição anexada à decisão.',
           ],
         },
@@ -112,7 +108,7 @@ export const pt: SiteData = {
     {
       meta: 'Etapa 3 · Memória',
       title: 'Mapeamento de endereços XMem',
-      body: 'Foi desenhado para traduzir endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, não só para o runner. A integração no runner ainda está em curso.',
+      body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título. Ainda a ser integrado no runner.',
       tag: 'em curso',
     },
     {
@@ -130,7 +126,7 @@ export const pt: SiteData = {
     {
       meta: 'Etapa 3 · Frame',
       title: 'Entrega em PresentX',
-      body: 'Foi desenhado para apresentar o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto.',
+      body: 'Apresenta o frame terminado na swap chain do computador, com tempos registados por camada, para que um frame lento seja atribuído ao carregador, à memória ou à GPU. Nenhum título chega ainda a este ponto.',
       tag: 'tempo de frame',
     },
     {
@@ -144,42 +140,42 @@ export const pt: SiteData = {
     {
       question: 'O Blackwall é um emulador?',
       answer:
-        'Não. O código do título é x86-64, o mesmo conjunto de instruções da CPU do computador, por isso corre nativamente. Emular uma CPU de consola custaria desempenho sem ganho. O Blackwall traduz: bibliotecas da consola tornam-se bibliotecas locais e chamadas gráficas da consola tornam-se chamadas gráficas de PC.',
+        'Não. O código do título é x86-64, o mesmo conjunto de instruções da CPU do computador, por isso corre nativamente. O Blackwall traduz: bibliotecas da consola tornam-se bibliotecas locais e chamadas gráficas da consola tornam-se chamadas gráficas de PC.',
     },
     {
       question: 'Já corre jogos?',
       answer:
-        'Não. Hoje nada corre de ponta a ponta: o runner ainda está a ser construído (etapa 3, o núcleo) sobre as provas de conceito já fechadas, e nenhum título comercial chegou a um arranque completo com um frame jogável. O painel de estado desta página é o retrato honesto: vem do quadro de tarefas, não é escrito à mão.',
+        'Não. Nada corre de ponta a ponta: o runner está na etapa 3, o núcleo, e nenhum título comercial chegou a um arranque com um frame jogável. O painel de estado acima é o retrato honesto, porque vem do quadro de tarefas e do README do runner, não de texto escrito à mão.',
     },
     {
       question: 'Posso descarregar hoje?',
       answer:
-        'Não. Não há release, nem download, nem instalador, porque ainda nada corre de ponta a ponta. Quando houver uma build publicada, será primeiro uma build de teste para testadores convidados, anunciada no Discord e no painel de estado desta página.',
+        'Não. Não há release, nem download, nem instalador. Quando houver uma build publicada, será primeiro uma build de teste para testadores convidados, anunciada no Discord e no painel de estado desta página.',
     },
     {
       question: 'Onde está o projeto no conjunto?',
       answer:
-        'A fundação, os estudos e as quatro provas de conceito estão fechados, o núcleo está em curso e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração, e é por isso que os números acima merecem confiança.',
+        'A fundação, os estudos e as quatro provas de conceito estão fechados, o núcleo está em curso e a fidelidade e alcance ainda não começou. As verificações G1 a G3 passam em cada alteração.',
     },
     {
       question: 'Qual é a licença?',
       answer:
-        'O código do núcleo e as ferramentas são GPL-3.0-or-later. O projeto deriva de um ecossistema de compatibilidade Xbox já existente, por isso a posição de copyleft fica resolvida no primeiro commit em vez de ser negociada mais tarde.',
+        'O código do núcleo e as ferramentas são GPL-3.0-or-later. O projeto deriva de um ecossistema de compatibilidade Xbox já existente, por isso a posição de copyleft fica resolvida no primeiro commit.',
     },
     {
       question: 'Ficheiros de jogos ou chaves fazem parte do projeto?',
       answer:
-        'Nunca. Não há chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em repositório algum. O runner trabalha sobre títulos já descompactados que o utilizador possui, e essa é uma fronteira, não uma promessa.',
+        'Nunca. Não há chaves de retalho, binários proprietários da Microsoft ou da Xbox, nem dados de jogos comerciais em repositório algum. O runner trabalha sobre títulos já descompactados que o utilizador possui.',
     },
     {
       question: 'Qual é a idade destes números?',
       answer:
-        'Vêm de um retrato guardado no repositório: a data da última sincronização está impressa na secção de estado. Um comando, npm run status, atualiza-o a partir do quadro de tarefas e da última execução de CI, por isso a página nunca chama a API do GitHub enquanto alguém a lê.',
+        'Vêm de retratos guardados no repositório, e as datas de sincronização estão impressas na secção de estado. Dois comandos atualizam-nos: npm run status para o quadro de tarefas e o CI, npm run core-info para a cobertura do runner. A página nunca chama a API do GitHub enquanto alguém a lê.',
     },
     {
       question: 'O projeto é open source? Como contribuo?',
       answer:
-        'O núcleo do runner é desenvolvido num repositório privado e publicado sob GPL-3.0-or-later; este site é público. A contribuição é por convite: entra no Discord e fala com o maintainer antes de começar. O quadro de tarefas é privado e o painel de estado desta página é o retrato público.',
+        'O núcleo do runner é desenvolvido num repositório privado e publicado sob GPL-3.0-or-later; este site é público. A contribuição é por convite: entra no Discord e fala com o maintainer antes de começar.',
     },
   ],
   ui: {
@@ -211,10 +207,10 @@ export const pt: SiteData = {
       title: 'Títulos do Xbox Series X|S,',
       titleAccent: 'feitos para correr nativamente no Windows x64.',
       lead:
-        'O Blackwall foi feito para mapear o código x64 do próprio título para a CPU do computador, substituir as bibliotecas da consola que o Windows não tem e traduzir D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola, e hoje nenhum título corre de ponta a ponta.',
+        'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola, e hoje nenhum título corre de ponta a ponta.',
       privacyLabel: 'Repositório privado',
       privacy:
-        'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado; o acesso ao código é por convite.',
+        'Desenvolvido num repositório privado: este site é a janela pública de estado, e o acesso ao código é por convite.',
       privacyLink: 'Como contribuir',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
@@ -243,17 +239,17 @@ export const pt: SiteData = {
       eyebrow: 'Dentro do runner',
       title: 'Cinco camadas e as verificações',
       intro:
-        'Cada camada do runner tem uma responsabilidade e um custo medido. É essa divisão que torna um frame lento atribuível em vez de misterioso.',
+        'Cada camada tem uma responsabilidade e um custo medido, e é isso que torna um frame lento atribuível em vez de misterioso.',
     },
     faq: {
       eyebrow: 'Respostas diretas',
       title: 'Perguntas que aparecem primeiro',
-      intro: 'As respostas curtas, com a parte que costuma ficar de fora incluída.',
+      intro: 'As respostas curtas, sem panos quentes.',
     },
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas, verificações do repositório e progresso das tarefas, retirados do quadro privado do plano (Blackwall-6/blackwall-plan-tasks) e da última execução de CI.',
+        'Etapas, verificações do repositório e progresso das tarefas vêm do quadro privado do plano (Blackwall-6/blackwall-plan-tasks) e da última execução de CI; os números de cobertura vêm do README do runner.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
@@ -264,7 +260,7 @@ export const pt: SiteData = {
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
       tracksNote:
-        'Tarefas fechadas estão concluídas; abertas com a etiqueta «in-progress» estão ativas; bloqueadas estão bloqueadas; as restantes estão em fila.',
+        'Fechada é concluída, a etiqueta «in-progress» é ativa, a etiqueta «blocked» é bloqueada, e as restantes estão em fila.',
       ciTitle: 'Integração contínua',
       ciSuccess: 'A passar',
       ciFailure: 'A falhar',
@@ -275,6 +271,14 @@ export const pt: SiteData = {
       blocked: 'bloqueadas',
       queued: 'em fila',
       ofTasks: 'tarefas',
+      coverageTitle: 'Cobertura do núcleo',
+      coverageNote:
+        'Itens de shim e de API implementados no núcleo do runner, lidos do bloco de estado do próprio README. Conta superfície de API, não títulos que correm.',
+      coverageLabel: 'Cobertura',
+      coverageItems: 'itens cobertos',
+      coverageExports: 'Exportações',
+      coverageTests: 'Testes',
+      coverageOpcodes: 'Opcode GFX10',
       stateLabels: { done: 'Concluída', active: 'Em curso', pending: 'Não iniciada' },
       gateLabels: { pass: 'A passar', fail: 'A falhar', unknown: 'Desconhecido' },
       runLabels: { success: 'A passar', failure: 'A falhar', running: 'A correr', unknown: 'Desconhecido' },
@@ -303,7 +307,7 @@ export const pt: SiteData = {
       eyebrow: 'Acesso',
       title: 'Núcleo privado, estado público.',
       intro:
-        'O Blackwall é desenvolvido num repositório privado. Este site é a janela pública de estado. Se queres contribuir, entra no Discord e fala com o maintainer antes de escreveres qualquer coisa.',
+        'O Blackwall é desenvolvido num repositório privado; este site é a janela pública de estado. Para contribuir, entra no Discord e fala com o maintainer antes de escreveres qualquer coisa.',
       ctaDiscord: 'Entrar no Discord',
       ctaStatus: 'Ver o estado',
       stepsTitle: 'Como funciona o acesso',
@@ -328,7 +332,7 @@ export const pt: SiteData = {
         { label: 'Acesso', value: 'Por convite' },
       ],
       boardNote:
-        'O quadro é privado. O painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados sem expor o repositório.',
+        'O quadro é privado; o painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados sem expor o repositório.',
       rulesTitle: 'Antes de pedires acesso',
       rules: [
         'Sem dados de jogo, chaves, capturas ou binários proprietários em repositório algum.',
@@ -337,14 +341,10 @@ export const pt: SiteData = {
       ],
     },
     footer: {
-      license: 'Licença',
-      licenseNote: 'Código do núcleo e ferramentas, para toda a organização.',
-      linksTitle: 'Projeto',
       backToTop: 'Voltar ao topo',
       discord: 'Discord',
       tagline: 'Janela pública de estado',
-      blurb:
-        'O Blackwall pega no código x64 do próprio título e tradu-lo para Windows x64 em vez de emular hardware de consola. O núcleo e o quadro de tarefas ficam privados; este site é o registo público de onde o trabalho está.',
+      blurb: 'O Blackwall traduz o código x64 do próprio título para Windows x64 em vez de emular hardware de consola.',
       siteRepo: 'Repositório do site',
     },
   },
