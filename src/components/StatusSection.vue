@@ -545,8 +545,10 @@ const titleStages = computed(() =>
   .stages {
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   }
+  /* Five narrow cards stop being readable well before 1000px, so the stage
+     grid wraps from here and stacks to a single column at 620px. */
   .title-testing-stages {
-    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   }
   .columns {
     grid-template-columns: 1fr;
