@@ -118,6 +118,13 @@ export interface UiStrings {
     blocked: string
     queued: string
     ofTasks: string
+    coverageTitle: string
+    coverageNote: string
+    coverageLabel: string
+    coverageItems: string
+    coverageExports: string
+    coverageTests: string
+    coverageOpcodes: string
     stateLabels: Record<StageState, string>
     gateLabels: Record<GateState, string>
     runLabels: Record<RunState, string>
@@ -141,9 +148,6 @@ export interface UiStrings {
     rules: string[]
   }
   footer: {
-    license: string
-    licenseNote: string
-    linksTitle: string
     backToTop: string
     discord: string
     tagline: string
@@ -160,4 +164,18 @@ export interface StatusData {
   tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
   totals: { done: number; active: number; queued: number; blocked: number; total: number }
   ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
+}
+
+// Snapshot of the blackwall-core README status block, written by
+// scripts/fetch-core-readme.mjs. Coverage counts shim and API items, not titles.
+export interface CoreInfoData {
+  updated: string
+  source: string
+  coverage: { percent: number; covered: number; total: number }
+  exports: number
+  tests: { passed: number; total: number }
+  target: string
+  opcodes: { covered: number; total: number } | null
+  subsystems: { name: string; category: string; covered: number; total: number; percent: number }[]
+  subsystemCount: number
 }

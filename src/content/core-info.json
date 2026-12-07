@@ -1,0 +1,64 @@
+{
+  "updated": "2026-12-07",
+  "source": "Blackwall-6/blackwall-core",
+  "coverage": {
+    "percent": 84,
+    "covered": 436,
+    "total": 519
+  },
+  "exports": 420,
+  "tests": {
+    "passed": 55,
+    "total": 55
+  },
+  "target": "Xbox Series X|S (Gen9)",
+  "opcodes": {
+    "covered": 243,
+    "total": 468
+  },
+  "subsystems": [
+    {
+      "name": "Live Xbox Services (XSAPI / WinRT)",
+      "category": "Platform",
+      "covered": 6,
+      "total": 20,
+      "percent": 30
+    },
+    {
+      "name": "Vulkan / Cross-Platform Backend",
+      "category": "Graphics",
+      "covered": 6,
+      "total": 20,
+      "percent": 30
+    },
+    {
+      "name": "Retail XVC/XVD Crypto",
+      "category": "Storage",
+      "covered": 4,
+      "total": 12,
+      "percent": 33
+    },
+    {
+      "name": "RDNA2 XS2 → DXIL Shader Lifter",
+      "category": "Graphics",
+      "covered": 12,
+      "total": 24,
+      "percent": 50
+    },
+    {
+      "name": "Middleware (Bink2 / FSR)",
+      "category": "Middleware",
+      "covered": 24,
+      "total": 36,
+      "percent": 67
+    },
+    {
+      "name": "DXR / XboxBvhBuilder",
+      "category": "Graphics",
+      "covered": 20,
+      "total": 24,
+      "percent": 83
+    }
+  ],
+  "subsystemCount": 17
+}

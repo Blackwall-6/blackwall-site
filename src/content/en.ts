@@ -5,14 +5,13 @@ export const en: SiteData = {
     simple: {
       title: 'What Blackwall is',
       intro:
-        'Blackwall is a native x64 title runner for Xbox Series X|S software on Windows x64, and it is not an emulator: no console hardware is emulated. It is built to take a title\'s own x64 code, map it onto the host CPU, replace the console libraries Windows does not have and translate the graphics calls to their PC equivalents. No title runs end to end on it today.',
+        'Blackwall is a native x64 title runner for Xbox Series X|S software on Windows x64, and it is not an emulator: nothing of the console is emulated. It takes a title\'s own x64 code, maps it onto the host CPU, replaces the console libraries Windows does not have and translates the graphics calls to their PC equivalents. No title runs end to end on it today.',
       sections: [
         {
           id: 'overview',
-          heading: 'One sentence',
+          heading: 'How it translates',
           paragraphs: [
-            'The console already ships PC-class silicon: an x86-64 CPU, an RDNA2 GPU, and Windows-based system libraries. Emulating that hardware would be slow and pointless, so Blackwall translates instead of emulating.',
-            'Every call the title makes to a console library is routed to an equivalent on the host, and every shader the title ships is converted to a form the host GPU driver accepts.',
+            'The console already ships PC-class silicon: an x86-64 CPU, an RDNA2 GPU and Windows-based system libraries. Emulating that hardware would be slow and pointless, so Blackwall translates instead.',
           ],
           bullets: [
             'CPU: the title\'s x86-64 code runs natively, mapped onto the host threads.',
@@ -23,9 +22,7 @@ export const en: SiteData = {
         {
           id: 'non-goals',
           heading: 'What it will not do',
-          paragraphs: [
-            'The scope is deliberately narrow, and these limits are part of the design rather than a missing feature.',
-          ],
+          paragraphs: ['The scope is narrow by design.'],
           bullets: [
             'No emulation of console CPU or console hardware.',
             'No help finding or obtaining games: the runner takes unpacked titles the user already owns.',
@@ -36,8 +33,7 @@ export const en: SiteData = {
           id: 'license',
           heading: 'License',
           paragraphs: [
-            'Core code is licensed under GPL-3.0-or-later, so any future derivation from the existing Xbox compatibility ecosystem is compliant from the first commit.',
-            'No retail keys, proprietary Microsoft or Xbox binaries, or commercial game data are included anywhere in the project.',
+            'Core code is GPL-3.0-or-later, so any future derivation from the existing Xbox compatibility ecosystem is compliant from the first commit.',
           ],
         },
       ],
@@ -45,13 +41,13 @@ export const en: SiteData = {
     advanced: {
       title: 'How it works inside',
       intro:
-        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later. It carries a PE loader, descriptor translation, an RDNA2 to DXIL shader path, and the D3D12.X to PC D3D12 translation layer. The XMem memory mapping is a work in progress in the runner, not a finished layer.',
+        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later: a PE loader, descriptor translation, an RDNA2 to DXIL shader path and the D3D12.X to PC D3D12 layer. XMem address mapping is still being integrated into the runner.',
       sections: [
         {
           id: 'pipeline',
           heading: 'The path of one frame',
           paragraphs: [
-            'Work is split between the loader, the memory layer and the graphics layer. Each piece has one job and a measured cost, so a slow frame can be attributed to one of them.',
+            'Each piece has one job and a measured cost, so a slow frame can be attributed to one of them.',
           ],
           code: `title.exe (x64, GDK)\n  |\n  +-- PE loader ....... map sections, route imports\n  +-- XMem ............ game address -> host address\n  +-- D3D12.X layer ... device, queues, descriptors\n  |     |\n  |     +-- RDNA2 shaders --> DXIL\n  |     +-- PC D3D12 ------> host GPU driver\n  |\n  +-- PresentX ........ frame hand-off`,
         },
@@ -70,7 +66,7 @@ export const en: SiteData = {
           id: 'method',
           heading: 'How changes land',
           paragraphs: [
-            'Everything goes through a pull request with closed scope, and repository gates run on every pull request and every push to main: G1 checks for personal paths and forbidden binary or game-asset extensions, G2 validates task front matter and relative links, G3 syntax-checks the automation scripts.',
+            'Every change goes through a pull request with closed scope, and repository gates run on every pull request and every push to main: G1 checks for personal paths and forbidden binary or game-asset extensions, G2 validates task front matter and relative links, G3 syntax-checks the automation scripts.',
             'A language other than C++ is allowed per component, but only with a measurement attached to the decision.',
           ],
         },
@@ -112,7 +108,7 @@ export const en: SiteData = {
     {
       meta: 'Stage 3 · Memory',
       title: 'XMem address mapping',
-      body: 'Designed to translate game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, not just to the runner. The integration into the runner is a work in progress.',
+      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title. Still being integrated into the runner.',
       tag: 'work in progress',
     },
     {
@@ -130,7 +126,7 @@ export const en: SiteData = {
     {
       meta: 'Stage 3 · Frame',
       title: 'PresentX hand-off',
-      body: 'Designed to present the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point yet.',
+      body: 'Presents the finished frame on the host swap chain with timing recorded per layer, so a slow frame is attributed to the loader, the memory layer or the GPU path. No title reaches this point yet.',
       tag: 'frame time',
     },
     {
@@ -144,42 +140,42 @@ export const en: SiteData = {
     {
       question: 'Is Blackwall an emulator?',
       answer:
-        'No. The title code is x86-64, the same instruction set the host CPU runs, so it executes natively. Emulating a console CPU would cost performance for no gain. What Blackwall does is translate: console libraries become host libraries, and console graphics calls become PC graphics calls.',
+        'No. The title code is x86-64, the same instruction set the host CPU runs, so it executes natively. Blackwall translates instead: console libraries become host libraries, and console graphics calls become PC graphics calls.',
     },
     {
       question: 'Does it run games today?',
       answer:
-        'No. Nothing runs end to end today: the runner is still being built (stage 3, the core) on top of the proofs of concept that already closed, and no commercial title has been taken through a full boot to a playable frame. The status panel on this page is the honest picture: it comes from the task board, not written by hand.',
+        'No. Nothing runs end to end: the runner is in stage 3, the core, and no commercial title has been taken through a boot to a playable frame. The status panel above is the honest picture, because it comes from the task board and the runner README rather than from hand-written copy.',
     },
     {
       question: 'Can I download it today?',
       answer:
-        'No. There is no release, no download and no installer, because nothing runs end to end yet. When a build is published it will be a test build for invited testers first, announced on the Discord and in the status panel here.',
+        'No. There is no release, no download and no installer. When a build is published it will be a test build for invited testers first, announced on the Discord and in the status panel here.',
     },
     {
       question: 'Where does the project stand overall?',
       answer:
-        'Foundation, studies and the four proofs of concept are closed, the core is in progress, and fidelity and reach has not started. Gates G1 to G3 pass on every change, which is why the numbers above can be trusted.',
+        'Foundation, studies and the four proofs of concept are closed, the core is in progress, and fidelity and reach has not started. Gates G1 to G3 pass on every change.',
     },
     {
       question: 'What is the licence?',
       answer:
-        'Core code and tooling are GPL-3.0-or-later. The project derives from an existing Xbox compatibility ecosystem, so the copyleft position is settled from the first commit rather than negotiated later.',
+        'Core code and tooling are GPL-3.0-or-later. The project derives from an existing Xbox compatibility ecosystem, so the copyleft position is settled from the first commit.',
     },
     {
       question: 'Are game files or keys part of the project?',
       answer:
-        'Never. No retail keys, no proprietary Microsoft or Xbox binaries, and no commercial game data live in any repository. The runner works on unpacked titles that the user already owns, and that is a boundary, not a promise.',
+        'Never. No retail keys, no proprietary Microsoft or Xbox binaries and no commercial game data live in any repository. The runner works on unpacked titles the user already owns.',
     },
     {
       question: 'How current are the numbers on this page?',
       answer:
-        'They come from a committed snapshot: the last sync date is printed in the status section. One command, npm run status, refreshes it from the task board and the last CI run, so the page never calls the GitHub API while a visitor is reading it.',
+        'They come from committed snapshots, and the sync dates are printed in the status section. Two commands refresh them: npm run status for the task board and CI, npm run core-info for the runner coverage. The page never calls the GitHub API while a visitor is reading it.',
     },
     {
       question: 'Is the project open source? How do I contribute?',
       answer:
-        'The runner core is developed in a private repository and released under GPL-3.0-or-later; this site is public. Contribution is invite-only: join the Discord and talk to the maintainer before you start. The task board is private, and the status panel on this page is the public snapshot.',
+        'The runner core is developed in a private repository and released under GPL-3.0-or-later; this site is public. Contribution is invite-only: join the Discord and talk to the maintainer before you start.',
     },
   ],
   ui: {
@@ -211,10 +207,10 @@ export const en: SiteData = {
       title: 'Xbox Series X|S titles,',
       titleAccent: 'built to run natively on Windows x64.',
       lead:
-        'Blackwall is built to map a title\'s own x64 code onto the host CPU, replace the console libraries Windows does not have, and translate D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation, and no title runs end to end today.',
+        'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation, and no title runs end to end today.',
       privacyLabel: 'Private repository',
       privacy:
-        'Blackwall is built in a private repository. This site is the public status window; access to the code is by invitation.',
+        'Built in a private repository: this site is the public status window, and access to the code is by invitation.',
       privacyLink: 'How to contribute',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
@@ -243,17 +239,17 @@ export const en: SiteData = {
       eyebrow: 'Inside the runner',
       title: 'Five layers and the gates',
       intro:
-        'Each layer of the runner has a single responsibility and a measured cost. That split is what makes a slow frame attributable instead of mysterious.',
+        'Each layer has a single responsibility and a measured cost, which is what makes a slow frame attributable instead of mysterious.',
     },
     faq: {
       eyebrow: 'Straight answers',
       title: 'Questions people ask first',
-      intro: 'The short answers, with the parts that usually get glossed over left in.',
+      intro: 'The short answers, without the hedging.',
     },
     status: {
       title: 'Project status',
       intro:
-        'Stages, repository gates and task progress, taken from the private plan board (Blackwall-6/blackwall-plan-tasks) and the last CI run.',
+        'Stages, repository gates and task progress come from the private plan board (Blackwall-6/blackwall-plan-tasks) and the last CI run; the coverage figures come from the runner README.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
@@ -264,7 +260,7 @@ export const en: SiteData = {
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote:
-        'Closed tasks are done; open tasks with an in-progress label are active; blocked tasks are blocked; the rest are queued.',
+        'Closed is done, an in-progress label is active, a blocked label is blocked, and the rest is queued.',
       ciTitle: 'Continuous integration',
       ciSuccess: 'Passing',
       ciFailure: 'Failing',
@@ -275,6 +271,14 @@ export const en: SiteData = {
       blocked: 'blocked',
       queued: 'queued',
       ofTasks: 'tasks',
+      coverageTitle: 'Core coverage',
+      coverageNote:
+        'Shim and API items implemented in the runner core, read from its own README status block. This counts API surface, not titles that run.',
+      coverageLabel: 'Coverage',
+      coverageItems: 'items covered',
+      coverageExports: 'Exports',
+      coverageTests: 'Tests',
+      coverageOpcodes: 'GFX10 opcodes',
       stateLabels: { done: 'Done', active: 'In progress', pending: 'Not started' },
       gateLabels: { pass: 'Passing', fail: 'Failing', unknown: 'Unknown' },
       runLabels: { success: 'Passing', failure: 'Failing', running: 'Running', unknown: 'Unknown' },
@@ -303,7 +307,7 @@ export const en: SiteData = {
       eyebrow: 'Access',
       title: 'Private core, public status.',
       intro:
-        'Blackwall is developed in a private repository. This site is the public status window. If you want to contribute, join the Discord and talk to the maintainer before you write anything.',
+        'Blackwall is developed in a private repository; this site is the public status window. To contribute, join the Discord and talk to the maintainer before you write anything.',
       ctaDiscord: 'Join the Discord',
       ctaStatus: 'See the status',
       stepsTitle: 'How access works',
@@ -328,7 +332,7 @@ export const en: SiteData = {
         { label: 'Access', value: 'Invite only' },
       ],
       boardNote:
-        'The board is private. The status panel above is generated from the same snapshot, so the numbers stay aligned without exposing the repository.',
+        'The board is private; the status panel above is generated from the same snapshot, so the numbers stay aligned without exposing the repository.',
       rulesTitle: 'Before you ask',
       rules: [
         'No game data, keys, captures or proprietary binaries in any repository.',
@@ -337,14 +341,10 @@ export const en: SiteData = {
       ],
     },
     footer: {
-      license: 'License',
-      licenseNote: 'Core code and tooling, org-wide.',
-      linksTitle: 'Project',
       backToTop: 'Back to top',
       discord: 'Discord',
       tagline: 'Public status window',
-      blurb:
-        'Blackwall takes a title\'s own x64 code and translates it onto Windows x64 instead of emulating console hardware. The runner core and its task board stay private; this site is the public record of where the work stands.',
+      blurb: 'Blackwall translates a title\'s own x64 code onto Windows x64 instead of emulating console hardware.',
       siteRepo: 'Site repository',
     },
   },

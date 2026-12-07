@@ -259,7 +259,7 @@ onBeforeUnmount(() => {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  font-size: 0.86rem;
+  font-size: 1rem;
 }
 
 .badge {
@@ -275,16 +275,19 @@ onBeforeUnmount(() => {
 .links {
   display: flex;
   align-items: center;
-  gap: 1.3rem;
+  gap: 1.2rem;
   margin-left: auto;
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  /* Section titles, not fine print: the nav is the primary map of the page, so
+     it carries body-copy size, muted (not faint) colour and only the tracking
+     keeps it a label. */
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .links a {
-  color: var(--faint);
+  color: var(--muted);
   transition: color 0.05s steps(1);
 }
 
@@ -316,8 +319,8 @@ onBeforeUnmount(() => {
   flex: none;
   min-height: 2rem;
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #080808;
   background: var(--signal-cyan);
@@ -433,8 +436,8 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   background: rgba(18, 18, 18, 0.55);
   font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
+  font-size: 0.84rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--faint);
   border-left: 2px solid transparent;
@@ -487,8 +490,8 @@ onBeforeUnmount(() => {
 
 @media (max-width: 1080px) {
   .links {
-    gap: 0.9rem;
-    font-size: 0.64rem;
+    gap: 0.8rem;
+    font-size: 0.86rem;
   }
 }
 

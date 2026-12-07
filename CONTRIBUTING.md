@@ -50,6 +50,7 @@ Other commands:
 | `npm run build` | `tsc`, then `vite build` into `dist/` |
 | `npm run preview` | serves the built `dist/` |
 | `npm run status` | refreshes `src/content/status.json` from the task board and the last CI run |
+| `npm run core-info` | refreshes `src/content/core-info.json` from the runner README status block |
 
 ## What a change has to respect
 
