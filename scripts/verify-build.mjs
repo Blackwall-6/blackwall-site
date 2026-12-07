@@ -17,6 +17,7 @@ import { chromium } from 'playwright'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = join(ROOT, 'dist')
 const OUT = join(ROOT, 'test-results')
+const STATUS = join(ROOT, 'src', 'content', 'status.json')
 const BASE = '/blackwall-site/'
 const PORT = 4173
 const ORIGIN = `http://127.0.0.1:${PORT}`
@@ -201,11 +202,19 @@ try {
   const blockedText = (await blockedLegend.innerText()) ?? ''
   check('blocked task count rendered', (await blockedLegend.count()) === 1 && /\d+ blocked/.test(blockedText), blockedText)
   check('blocked bar segment rendered', (await page.locator('.score-bars .bar .fill.blocked').count()) === 1)
+  // The queued segment has to match the snapshot it is drawn from: a visible
+  // bar while tasks are waiting, a collapsed one once nothing is queued. A
+  // fixed "width > 0" assumption goes stale the moment the board reaches 0.
+  const queuedTotal = JSON.parse(readFileSync(STATUS, 'utf8')).totals.queued
   const queuedBar = await page.evaluate(() => {
     const queued = document.querySelector('.score-bars .bar .fill.queued')
-    return queued ? queued.getBoundingClientRect().width : 0
+    return queued ? queued.getBoundingClientRect().width : null
   })
-  check('queued bar segment rendered', queuedBar > 0, `${queuedBar.toFixed(1)}px`)
+  check(
+    'queued bar segment matches totals.queued',
+    queuedBar !== null && (queuedTotal > 0 ? queuedBar > 0 : queuedBar === 0),
+    `${queuedTotal} queued, ${queuedBar === null ? 'segment missing' : `${queuedBar.toFixed(1)}px`}`,
+  )
   const stageStates = await page.evaluate(() =>
     [...document.querySelectorAll('.stage')].map((stage) => ({
       state: stage.getAttribute('data-state'),
