@@ -200,7 +200,7 @@ onBeforeUnmount(() => {
   z-index: 15;
   background: rgba(8, 8, 8, 0.94);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--panel-border);
 }
 
 .bar {
@@ -263,13 +263,13 @@ onBeforeUnmount(() => {
 }
 
 .badge {
-  font-size: 0.58rem;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--faint);
-  border: 1px solid var(--border-strong);
+  color: var(--muted);
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-xs);
-  padding: 0.06rem 0.3rem;
+  padding: 0.08rem 0.34rem;
 }
 
 .links {
@@ -422,24 +422,24 @@ onBeforeUnmount(() => {
 
 .mobile-nav {
   display: none;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--panel-border);
   background: rgba(8, 8, 8, 0.98);
-  padding: 0.35rem 0 0.55rem;
+  padding: 0.4rem 0 0.6rem;
 }
 
 .mobile-nav a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.62rem 1.5rem;
+  padding: 0.66rem 1.5rem;
   margin: 0 0.6rem;
   border-radius: var(--radius-sm);
-  background: rgba(18, 18, 18, 0.55);
+  background: var(--panel-card);
   font-family: var(--mono);
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
   border-left: 2px solid transparent;
 }
 

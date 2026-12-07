@@ -69,7 +69,7 @@ const DISCORD = 'https://discord.gg/eeuYhcP3av'
 
 <style scoped>
 .contribute {
-  padding: 3.75rem 0;
+  padding: var(--section-space) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -79,12 +79,13 @@ const DISCORD = 'https://discord.gg/eeuYhcP3av'
   justify-content: space-between;
   gap: 2rem;
   flex-wrap: wrap;
-  padding: 1.75rem 1.85rem;
-  border: 1px solid var(--border-strong);
+  padding: 1.85rem 1.95rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(229, 9, 20, 0.14), transparent 62%),
-    linear-gradient(180deg, var(--panel-2), var(--panel));
+    linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
 
 .head {
@@ -92,14 +93,15 @@ const DISCORD = 'https://discord.gg/eeuYhcP3av'
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
   margin-top: 0.6rem;
 }
 
 .intro {
   color: var(--muted);
   margin-top: 0.7rem;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
 }
 
 .cta {
@@ -111,9 +113,9 @@ h2 {
 .btn {
   border: 1px solid var(--accent);
   border-radius: var(--radius-sm);
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1.05rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text);
@@ -156,11 +158,11 @@ h2 {
 
 .label {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: var(--fs-label);
   letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--faint);
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
 }
 
 .step-list {
@@ -177,6 +179,7 @@ h2 {
   grid-template-columns: 2rem minmax(0, 1fr);
   gap: 0.75rem;
   position: relative;
+  margin: 0;
 }
 
 .num {
@@ -198,19 +201,19 @@ h2 {
 }
 
 .step-title {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 550;
 }
 
 .step-text {
-  font-size: 0.86rem;
+  font-size: 0.88rem;
   color: var(--muted);
-  line-height: 1.65;
+  line-height: 1.68;
 }
 
 .terminal {
   min-width: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius);
   background: #0b0b0b;
   overflow: hidden;
@@ -250,7 +253,7 @@ h2 {
 }
 
 .terminal-title {
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--faint);
@@ -281,7 +284,7 @@ h2 {
 
 .board-label {
   color: var(--faint);
-  font-size: 0.62rem;
+  font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -289,13 +292,13 @@ h2 {
 .board-value {
   margin: 0;
   color: var(--text);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   text-align: right;
 }
 
 .note {
   padding: 0 1rem 0.9rem;
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   color: var(--faint);
 }
 
@@ -314,10 +317,11 @@ h2 {
 
 .rule-list li {
   position: relative;
+  margin: 0;
   padding-left: 1.1rem;
-  font-size: 0.85rem;
+  font-size: 0.87rem;
   color: var(--muted);
-  line-height: 1.6;
+  line-height: 1.64;
 }
 
 .rule-list li::before {
@@ -334,14 +338,14 @@ h2 {
 
 @media (max-width: 900px) {
   .contribute {
-    padding: 2.75rem 0;
+    padding: var(--section-space) 0;
   }
   .columns {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 1.9rem;
   }
   .band {
-    padding: 1.4rem 1.25rem;
+    padding: 1.5rem 1.3rem;
   }
 }
 </style>
