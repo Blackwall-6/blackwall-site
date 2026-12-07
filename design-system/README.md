@@ -58,6 +58,15 @@ Status is data, not decoration. Every state gets its own hue and a text label in
 
 **Hard rule:** never reuse a hue for two states in the same view. In particular, `done` and `active` must differ in hue, not just in brightness or gradient. Brand red (`--accent`, `--warm`) is for identity and primary calls to action, not a generic status fill; red is reserved for failure and alert.
 
+Implementation rules:
+
+- Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
+- Components use `var(--status-*)` for state and `var(--signal-*)` for non-semantic accents. Do not hardcode state hex values in components.
+- Non-semantic decoration (feature cards, FAQ rows, footer links) cycles the signal palette; it must not imply a state.
+- Every filled bar or swatch has a legend label. Never rely on colour alone.
+- Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track. `npm run verify` calculates both ratios.
+- Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in `npm run verify`.
+
 ### 2.2 Surfaces & Outlines
 
 Cards sit one step above the page and carry an outline that is visible at a glance,
@@ -76,15 +85,6 @@ without turning the HUD into a stack of bright boxes.
 A panel uses `--panel-border` plus `--inset-highlight`; a divider inside a panel
 stays `--border`. Never use a status hue as a panel outline: status colour belongs
 to the data the panel shows.
-
-Implementation rules:
-
-- Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
-- Components use `var(--status-*)` for state and `var(--signal-*)` for non-semantic accents. Do not hardcode state hex values in components.
-- Non-semantic decoration (feature cards, FAQ rows, footer links) cycles the signal palette; it must not imply a state.
-- Every filled bar or swatch has a legend label. Never rely on colour alone.
-- Contrast: status colours must reach **4.5:1** against `--panel` and **3:1** against the bar track. `npm run verify` calculates both ratios.
-- Adding a state means adding a token, a legend entry, a contrast check and a distinct-colour check in `npm run verify`.
 
 ---
 
