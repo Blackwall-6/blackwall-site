@@ -132,6 +132,8 @@ export interface UiStrings {
     gateNames: Record<string, { name: string; checks: string }>
     trackNames: Record<TrackId, string>
     snapshotNote: string
+    titleTestingTitle: string
+    titleTestingNote: string
   }
   contribute: {
     eyebrow: string
@@ -156,6 +158,20 @@ export interface UiStrings {
   }
 }
 
+export interface TitleTestStage {
+  name: string
+  done: boolean
+}
+
+export interface TitleTestData {
+  title: string
+  path: string
+  stage: string
+  progress: number
+  stages: TitleTestStage[]
+  estimate: string
+}
+
 export interface StatusData {
   updated: string
   stage: { current: number; total: number }
@@ -164,6 +180,7 @@ export interface StatusData {
   tracks: { id: TrackId; done: number; active: number; queued: number; blocked: number; total: number }[]
   totals: { done: number; active: number; queued: number; blocked: number; total: number }
   ci: { workflow: string; conclusion: RunState; branch: string; at: string | null }
+  titleTesting: TitleTestData
 }
 
 // Snapshot of the blackwall-core README status block, written by

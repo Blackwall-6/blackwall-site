@@ -302,6 +302,9 @@ export const en: SiteData = {
       },
       snapshotNote:
         'A committed snapshot of the private plan board (Blackwall-xs/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+      titleTestingTitle: 'Title testing',
+      titleTestingNote:
+        'Progress through the first title test stages. GTA VI (E:\\Jogos\\GTA6.Xbox.v1.0.2.1-CYBERLEEK) is the first title lined up; testing has not started yet, so the bar is at 0%.',
     },
     contribute: {
       eyebrow: 'Access',

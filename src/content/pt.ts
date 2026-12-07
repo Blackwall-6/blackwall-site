@@ -302,6 +302,9 @@ export const pt: SiteData = {
       },
       snapshotNote:
         'Um retrato versionado do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+      titleTestingTitle: 'Testes de título',
+      titleTestingNote:
+        'Progresso através dos primeiros estágios de teste de título. O GTA VI (E:\\Jogos\\GTA6.Xbox.v1.0.2.1-CYBERLEEK) é o primeiro título na fila; os testes ainda não começaram, então a barra está a 0%.',
     },
     contribute: {
       eyebrow: 'Acesso',
