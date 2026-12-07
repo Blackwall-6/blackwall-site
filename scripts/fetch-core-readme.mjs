@@ -8,7 +8,7 @@
 // The site never calls GitHub at runtime: it renders the committed snapshot, so
 // the build stays offline and reproducible. Run this to refresh the numbers.
 //
-// What it reads: the README of Blackwall-6/blackwall-core keeps its generated
+// What it reads: the README of Blackwall-xs/blackwall-core keeps its generated
 // status block between <!-- BLACKWALL_STATUS_START --> and
 // <!-- BLACKWALL_STATUS_END -->. That block carries the headline coverage, the
 // export and test counts and one table row per subsystem, which is exactly the
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/core-info.json')
 
-const REPO = 'Blackwall-6/blackwall-core'
+const REPO = 'Blackwall-xs/blackwall-core'
 const START = '<!-- BLACKWALL_STATUS_START -->'
 const END = '<!-- BLACKWALL_STATUS_END -->'
 

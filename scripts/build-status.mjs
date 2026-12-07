@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/status.json')
 
-const REPO = 'Blackwall-6/blackwall-plan-tasks'
+const REPO = 'Blackwall-xs/blackwall-plan-tasks'
 const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
 const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
 
