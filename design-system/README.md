@@ -58,6 +58,25 @@ Status is data, not decoration. Every state gets its own hue and a text label in
 
 **Hard rule:** never reuse a hue for two states in the same view. In particular, `done` and `active` must differ in hue, not just in brightness or gradient. Brand red (`--accent`, `--warm`) is for identity and primary calls to action, not a generic status fill; red is reserved for failure and alert.
 
+### 2.2 Surfaces & Outlines
+
+Cards sit one step above the page and carry an outline that is visible at a glance,
+without turning the HUD into a stack of bright boxes.
+
+| Token | Value | Use |
+| :--- | :--- | :--- |
+| `--panel-card` | `#161618` | Top of the card gradient (cards, stage tiles, metric rows) |
+| `--panel-card-2` | `#121213` | Bottom of the card gradient |
+| `--panel-border` | `#2B2B2F` | Frame of a panel or card, and the sticky header rule |
+| `--border` | `#1E1E1E` | Hairlines inside a surface, grid overlay, gap between adjacent cells |
+| `--border-strong` | `#47474D` | Control outlines, inactive status edges, emphasis |
+| `--track` | `#26262A` | Meter track behind a progress fill |
+| `--inset-highlight` | `rgba(255,255,255,0.05)` | 1px inset top edge on a card, so dark surfaces keep an edge |
+
+A panel uses `--panel-border` plus `--inset-highlight`; a divider inside a panel
+stays `--border`. Never use a status hue as a panel outline: status colour belongs
+to the data the panel shows.
+
 Implementation rules:
 
 - Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes them as `status.*` and `signal.*`.
@@ -78,6 +97,21 @@ Fonts must feel militarized, machine-generated, or industrial. Use only sharp, h
     *   *Rules:* Always UPPERCASE. Extra letter spacing (`letter-spacing: 0.1em`). Add glitch text shadow or high-intensity borders if using large fonts.
 *   **Subheads & Interface Elements (H4/H5/Utility):** All-caps Monospace (e.g., *JetBrains Mono*, *Fira Code*, *Share Tech Mono*).
 *   **Body & Standard Code:** Monospace (`Courier New`, `JetBrains Mono`, `Consolas`). Always flat and compact.
+
+### Type scale tokens
+
+Micro-labels were previously set per component (0.62–0.68rem) and read as
+inconsistent. Two tokens now cover every uppercase label:
+
+| Token | Value | Use |
+| :--- | :--- | :--- |
+| `--fs-label` | `0.7rem` | Eyebrows, metric names, state tags |
+| `--tracking-label` | `0.14em` | Tracking for the label size above |
+
+Body copy is `16px / 1.72` and monospace, with no extra tracking. Numeric
+values (`dd`, `time`, `.mono`) use tabular figures so meters do not shift as a
+value changes. Section titles (`h2`) carry a 3px `--accent` wall edge on the
+left, so every section opens with the same mark.
 
 ---
 

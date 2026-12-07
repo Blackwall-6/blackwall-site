@@ -7,12 +7,17 @@ module.exports = {
       colors: {
         bg: '#080808',
         'bg-soft': '#0b0b0b',
-        panel: '#121212',
-        'panel-2': '#171717',
-        border: '#1e1e1e',
-        'border-strong': '#3a3a3a',
+        panel: 'var(--panel)',
+        'panel-2': 'var(--panel-2)',
+        'panel-card': 'var(--panel-card)',
+        // Card frames use --panel-border (one step lighter than a hairline), so
+        // a panel edge stays visible on a dark page without becoming a box.
+        border: 'var(--panel-border)',
+        hairline: 'var(--border)',
+        track: 'var(--track)',
+        'border-strong': 'var(--border-strong)',
         text: '#f2f2f7',
-        muted: '#b9b9bf',
+        muted: 'var(--muted)',
         faint: '#8e8e93',
         accent: '#e50914',
         'accent-dim': 'rgba(229, 9, 20, 0.12)',
