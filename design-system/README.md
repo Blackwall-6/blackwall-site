@@ -2,18 +2,22 @@
 > Assets live in `assets/`; the Tailwind token sample is `tailwind.config.sample.js`.
 
 # BLACKWALL Design System & Style Guide
-**Version:** 1.1.2
+**Version:** 1.2.0
 **Aesthetic:** Industrial security interface: aggressive firewall framing, high contrast, controlled signal effects.
+
+> **Direction change (1.2.0):** the interface is no longer an all-square frame.
+> Panels, cards and controls use the rounded corner scale in §4.1. Hard angles
+> remain the rule for brackets, chamfer accents and signal markers.
 
 ---
 
 ## 1. Vision & Core Philosophy
 
-The **BLACKWALL** visual identity is built around a digital security barrier: a high-contrast interface that separates a protected network from untrusted traffic, with no soft edges and no decorative noise.
+The **BLACKWALL** visual identity is built around a digital security barrier: a high-contrast interface that separates a protected network from untrusted traffic, with tight machined containment and no decorative noise.
 
 ### Core Principles:
 *   **High Contrast & Threat:** The digital environment is dangerous. Use absolute blacks, dark carbon grays, and razor-sharp, glowing crimson-to-neon red accents.
-*   **No Curves, No Softness:** Use 100% hard angles, chamfers (45-degree cuts), square corners, and geometric borders. There is no place for organic curves.
+*   **Hard Angles, Controlled Radius:** Containment is rounded, accents are not. Panels, cards, buttons and meters take the radius tokens from §4.1; brackets, chamfers (45-degree cuts) and signal bars stay hard-edged. Radius is structure, never softness for its own sake.
 *   **Segmented & Structural:** Leverage brackets, HUD grids, code-scraps, and UI frame indicators to partition information (Segmented Architecture).
 *   **Volatile & Digital:** Integrate subtle glitch patterns, scanlines and signal-noise effects to suggest a barrier under constant load.
 
@@ -81,13 +85,51 @@ Fonts must feel militarized, machine-generated, or industrial. Use only sharp, h
 
 The interfaces must look like security operations consoles or command terminals. Use grid frameworks and structural frames.
 
-### Border & Corner Treatment (Bracket Framing):
-Never use standard border-radius. To create containment:
-*   Use corner brackets rather than full boundaries: `[ BACKWALL ]`.
-*   Implement custom 45-degree corner clips on hover or interaction:
+### Border & Corner Treatment (Rounded HUD Framing):
+
+Contained surfaces are rounded. The 1.2.0 direction replaced the square frame with a
+small, fixed radius scale, so a panel reads as machined hardware instead of a raw
+rectangle. The HUD atmosphere comes from the brackets and signal accents, not from
+square corners.
+
+Rules:
+*   Take every radius from the tokens below. Do not invent one-off pixel values.
+*   Radius is proportional to the surface: badges and chips get the small tokens,
+    cards and buttons the default, page-scale panels the large one.
+*   Keep the framing readable: a rounded panel still uses corner brackets and a
+    1px `--border` / `--border-strong` outline.
+*   Corner brackets sit *inside* the rounded frame (offset a few pixels) and take a
+    small radius of their own, so they read as reticles rather than cutting the curve.
+*   Meters, progress fills and dots are fully pill-shaped; legend swatches and gate
+    ids stay near-square so a value still reads as a hard marker.
+*   Never round a full-bleed section edge, a hairline divider or a status bar edge
+    that has to line up with the grid.
+*   Still available for accent work on hover or interaction, where a chamfer reads
+    better than a radius:
     ```css
     clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
     ```
+
+### 4.1 Radius Tokens
+
+| Token | Value | Use |
+| :--- | :--- | :--- |
+| `--radius-xs` | `3px` | Gate ids, legend swatches, number badges |
+| `--radius-sm` | `6px` | Buttons, chips of chrome, tabs, gate/track rows, code blocks |
+| `--radius` | `10px` | Cards, panels, terminal frames, tab strip |
+| `--radius-lg` | `14px` | Page-scale panels: status summary, content panel, contribute band |
+| `--radius-pill` | `999px` | Pills, meta chips, status labels, progress meters, dots |
+
+Tokens live in `src/styles/base.css`; `tailwind.config.js` exposes the same scale as
+`rounded-xs` / `rounded-sm` / `rounded` / `rounded-md` / `rounded-lg` / `rounded-pill`.
+Prefer the token over a literal in component CSS:
+
+```css
+.card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+```
 
 ### Modular UI Grids:
 Build with heavy modular layouts using UI scanning crosshairs (`+`), structural boundaries, and HUD grid data streams (`010011` overlays).
@@ -101,7 +143,7 @@ Build with heavy modular layouts using UI scanning crosshairs (`+`), structural 
 *   The "B" and "W" must share a diagonal intersection. Use ultra-heavy, blocky lettering in bright glowing red.
 
 ### 5.2 Buttons & Navigation LinkStates:
-*   **Idle:** Solid `#121212` with a sharp red border (`#E50914`) and all-caps Monospace text.
+*   **Idle:** Solid `#121212` with a sharp red border (`#E50914`), the `--radius-sm` corner token and all-caps Monospace text.
 *   **Hover / Focused:** Immediate change to `#FF1F29` background or aggressive text color transition, with a flickering glitch effect. No smooth/slow 300ms animations; make it instant, robotic, or with a rapid `.05s` stepping transition.
 *   **Selected/informational:** Cyan. **In progress:** Amber. **Blocked:** Magenta. Red remains the primary CTA and failure colour.
 *   **Active (Click):** Scale 98%, intense glitch animation, and data distortion overlays.

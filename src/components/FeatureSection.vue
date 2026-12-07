@@ -108,8 +108,8 @@ h2 {
   color: var(--card-accent, var(--signal-cyan));
   border: 1px solid color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 45%, transparent);
   background: color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 12%, transparent);
-  border-radius: 5px;
-  padding: 0.16rem 0.42rem;
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.5rem;
 }
 
 .index {
@@ -146,6 +146,7 @@ h3 {
   width: 5px;
   height: 5px;
   background: var(--card-accent, var(--signal-cyan));
+  border-radius: var(--radius-pill);
   box-shadow: 0 0 7px color-mix(in srgb, var(--card-accent, var(--signal-cyan)) 80%, transparent);
 }
 

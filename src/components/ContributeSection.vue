@@ -81,7 +81,7 @@ const DISCORD = 'https://discord.gg/eeuYhcP3av'
   flex-wrap: wrap;
   padding: 1.75rem 1.85rem;
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   background:
     radial-gradient(120% 140% at 0% 0%, rgba(229, 9, 20, 0.14), transparent 62%),
     linear-gradient(180deg, var(--panel-2), var(--panel));
@@ -110,6 +110,7 @@ h2 {
 
 .btn {
   border: 1px solid var(--accent);
+  border-radius: var(--radius-sm);
   padding: 0.6rem 1rem;
   font-family: var(--mono);
   font-size: 0.72rem;
@@ -183,7 +184,7 @@ h2 {
   letter-spacing: 0.08em;
   color: var(--accent);
   border: 1px solid var(--border-strong);
-  border-radius: 0;
+  border-radius: var(--radius-xs);
   height: 1.55rem;
   display: inline-flex;
   align-items: center;
@@ -210,7 +211,7 @@ h2 {
 .terminal {
   min-width: 0;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius);
   background: #0b0b0b;
   overflow: hidden;
 }
@@ -232,6 +233,7 @@ h2 {
 .lights i {
   width: 7px;
   height: 7px;
+  border-radius: var(--radius-pill);
   background: var(--border-strong);
 }
 
@@ -325,6 +327,7 @@ h2 {
   top: 0.5rem;
   width: 5px;
   height: 5px;
+  border-radius: var(--radius-pill);
   background: var(--warm);
   box-shadow: 0 0 7px rgba(255, 31, 41, 0.8);
 }

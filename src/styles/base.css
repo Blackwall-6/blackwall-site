@@ -30,7 +30,14 @@
   --status-queued: #a1a1aa;
   --status-pass: var(--signal-green);
   --status-fail: var(--signal-red);
-  --radius: 0px;
+  /* Corner treatment. The site moved off the all-square frame: panels, cards and
+     buttons now carry a controlled radius scale. Values stay small on purpose so
+     containment still reads as machined HUD hardware rather than soft app chrome. */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
   --maxw: 1140px;
   /* No webfont is loaded: every family below is either shipped with the OS or a
      generic fallback. Naming an unloaded webfont here would make the brand look
@@ -167,7 +174,6 @@ kbd {
 :focus-visible {
   outline: 2px solid var(--warm);
   outline-offset: 3px;
-  border-radius: 0;
 }
 
 ::selection {
@@ -190,7 +196,9 @@ kbd {
   color: var(--faint);
 }
 
-/* Corner-bracket containment used by panels and cards. */
+/* Corner-bracket containment used by panels and cards. The brackets sit just
+   inside the rounded frame so they still read as targeting reticles instead of
+   cutting across the curve. */
 .hud {
   position: relative;
 }
@@ -199,24 +207,26 @@ kbd {
 .hud::after {
   content: "";
   position: absolute;
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   pointer-events: none;
   z-index: 2;
 }
 
 .hud::before {
-  top: -1px;
-  left: -1px;
+  top: 6px;
+  left: 6px;
   border-top: 1px solid var(--signal-cyan);
   border-left: 1px solid var(--signal-cyan);
+  border-top-left-radius: var(--radius-sm);
 }
 
 .hud::after {
-  bottom: -1px;
-  right: -1px;
+  bottom: 6px;
+  right: 6px;
   border-bottom: 1px solid var(--signal-magenta);
   border-right: 1px solid var(--signal-magenta);
+  border-bottom-right-radius: var(--radius-sm);
 }
 
 .skip-link {
@@ -227,7 +237,7 @@ kbd {
   color: var(--text);
   padding: 0.6rem 1rem;
   border: 1px solid var(--accent);
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   z-index: 20;
 }
 
