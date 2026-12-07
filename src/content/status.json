@@ -94,16 +94,14 @@
   },
   "titleTesting": {
     "title": "GTA VI",
-    "path": "E:\\Jogos\\GTA6.Xbox.v1.0.2.1-CYBERLEEK",
-    "stage": "Não iniciado",
+    "stage": "notStarted",
     "progress": 0,
     "stages": [
-      { "name": "Exe rodando", "done": false },
-      { "name": "Primeiro frame", "done": false },
-      { "name": "Menu principal", "done": false },
-      { "name": "No mundo", "done": false },
-      { "name": "Jogável (30fps estáveis)", "done": false }
-    ],
-    "estimate": "Primeiro título ainda não em teste; sem estimativa de início definida."
+      { "done": false },
+      { "done": false },
+      { "done": false },
+      { "done": false },
+      { "done": false }
+    ]
   }
 }

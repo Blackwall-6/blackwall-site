@@ -4,6 +4,7 @@ export type TrackId = 'studies' | 'pocs' | 'core' | 'bench'
 export type StageState = 'done' | 'active' | 'pending'
 export type GateState = 'pass' | 'fail' | 'unknown'
 export type RunState = 'success' | 'failure' | 'running' | 'unknown'
+export type TitleTestStageState = 'notStarted' | 'inProgress' | 'done'
 
 export interface TabContent {
   title: string
@@ -134,6 +135,9 @@ export interface UiStrings {
     snapshotNote: string
     titleTestingTitle: string
     titleTestingNote: string
+    titleTestingStageLabels: Record<TitleTestStageState, string>
+    titleTestingStages: string[]
+    titleTestingEstimate: string
   }
   contribute: {
     eyebrow: string
@@ -159,17 +163,17 @@ export interface UiStrings {
 }
 
 export interface TitleTestStage {
-  name: string
   done: boolean
 }
 
+// Stage names, the stage label and the estimate are UI strings (en.ts/pt.ts) so
+// they render in the reader's language; status.json keeps only the title name,
+// the generic stage state, the percentage and the per-stage done flags.
 export interface TitleTestData {
   title: string
-  path: string
-  stage: string
+  stage: TitleTestStageState
   progress: number
   stages: TitleTestStage[]
-  estimate: string
 }
 
 export interface StatusData {

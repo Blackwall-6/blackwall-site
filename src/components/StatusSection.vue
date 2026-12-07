@@ -81,9 +81,18 @@ const queuedPercent = computed(() => percent(props.status.totals.queued, props.s
 
 const titleTesting = computed(() => props.status.titleTesting)
 const titleProgress = computed(() => titleTesting.value.progress)
-const titleStageName = computed(() => titleTesting.value.stage)
-const titleEstimate = computed(() => titleTesting.value.estimate)
-const titleStages = computed(() => titleTesting.value.stages)
+// Stage names, the stage label and the estimate live in ui.status (en.ts/pt.ts),
+// so they render in the reader's language instead of the snapshot language.
+const titleStageName = computed(
+  () => props.ui.status.titleTestingStageLabels[titleTesting.value.stage],
+)
+const titleEstimate = computed(() => props.ui.status.titleTestingEstimate)
+const titleStages = computed(() =>
+  titleTesting.value.stages.map((stage, index) => ({
+    done: stage.done,
+    name: props.ui.status.titleTestingStages[index] ?? '',
+  })),
+)
 </script>
 
 <template>
@@ -220,7 +229,6 @@ const titleStages = computed(() => titleTesting.value.stages)
             <div class="title-testing-title flex items-baseline justify-between gap-[0.75rem]">
               <div>
                 <span class="title-testing-game mono text-[0.78rem] tracking-[0.08em] text-faint uppercase">{{ titleTesting.title }}</span>
-                <span class="title-testing-path mono text-[0.7rem] text-faint">{{ titleTesting.path }}</span>
               </div>
               <span class="title-testing-stage mono text-[0.85rem] font-[600] text-text">{{ titleStageName }}</span>
             </div>
@@ -233,11 +241,11 @@ const titleStages = computed(() => titleTesting.value.stages)
             <li
               v-for="(s, index) in titleStages"
               :key="index"
-              class="title-testing-stage relative flex flex-col items-center gap-[0.3rem] p-[0.5rem] border border-border  bg-panel"
-              :class="{ 'title-testing-stage-done': s.done }"
+              class="title-testing-step-card relative flex flex-col items-center gap-[0.3rem] p-[0.5rem] border border-border  bg-panel"
+              :class="{ 'title-testing-step-card-done': s.done }"
             >
               <span class="title-testing-step mono text-[0.64rem] tracking-[0.1em] uppercase text-faint">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="title-testing-stage-name text-[0.7rem] leading-[1.25] text-center" :class="{ 'text-text': s.done, 'text-faint': !s.done }">{{ s.name }}</span>
+              <span class="title-testing-step-name text-[0.7rem] leading-[1.25] text-center" :class="{ 'text-text': s.done, 'text-faint': !s.done }">{{ s.name }}</span>
               <span v-if="s.done" class="title-testing-check absolute top-[-6px] right-[-6px] w-[16px] h-[16px] rounded-full bg-[var(--status-done)] flex items-center justify-center text-[0.6rem] text-text">✓</span>
             </li>
           </ol>
@@ -426,11 +434,8 @@ const titleStages = computed(() => titleTesting.value.stages)
   color: var(--text-faint);
 }
 
-.title-testing-path {
-  font-size: 0.7rem;
-  color: var(--text-faint);
-}
-
+/* Header stage label only. The list items below use .title-testing-step-card so
+   this rule never adds card borders and padding to the header label. */
 .title-testing-stage {
   font-size: 0.85rem;
   font-weight: 600;
@@ -473,7 +478,7 @@ const titleStages = computed(() => titleTesting.value.stages)
   margin-top: 0.75rem;
 }
 
-.title-testing-stage {
+.title-testing-step-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -484,7 +489,7 @@ const titleStages = computed(() => titleTesting.value.stages)
   position: relative;
 }
 
-.title-testing-stage-done {
+.title-testing-step-card-done {
   border-color: color-mix(in srgb, var(--status-done) 38%, var(--border));
   background: linear-gradient(180deg, color-mix(in srgb, var(--status-done) 7%, var(--panel)), var(--panel));
 }
@@ -496,14 +501,14 @@ const titleStages = computed(() => titleTesting.value.stages)
   color: var(--text-faint);
 }
 
-.title-testing-stage-name {
+.title-testing-step-name {
   font-size: 0.7rem;
   line-height: 1.25;
   text-align: center;
   color: var(--text-faint);
 }
 
-.title-testing-stage-done .title-testing-stage-name {
+.title-testing-step-card-done .title-testing-step-name {
   color: var(--text-text);
 }
 
@@ -540,6 +545,9 @@ const titleStages = computed(() => titleTesting.value.stages)
   .stages {
     grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
   }
+  .title-testing-stages {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
   .columns {
     grid-template-columns: 1fr;
     gap: 0;
@@ -562,6 +570,14 @@ const titleStages = computed(() => titleTesting.value.stages)
   .gate-state {
     grid-column: 2;
     justify-self: start;
+  }
+  .title-testing-title {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .title-testing-stages {
+    grid-template-columns: 1fr;
   }
 }
 </style>
