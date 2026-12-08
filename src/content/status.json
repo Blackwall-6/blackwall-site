@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "stage": {
     "current": 3,
     "total": 4
@@ -65,10 +65,10 @@
     {
       "id": "core",
       "done": 7,
-      "active": 0,
+      "active": 1,
       "queued": 0,
       "blocked": 0,
-      "total": 7
+      "total": 8
     },
     {
       "id": "bench",
@@ -81,27 +81,15 @@
   ],
   "totals": {
     "done": 20,
-    "active": 0,
+    "active": 1,
     "queued": 0,
     "blocked": 0,
-    "total": 20
+    "total": 21
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-07T05:13:11Z"
-  },
-  "titleTesting": {
-    "title": "GTA VI",
-    "stage": "notStarted",
-    "progress": 0,
-    "stages": [
-      { "done": false },
-      { "done": false },
-      { "done": false },
-      { "done": false },
-      { "done": false }
-    ]
+    "at": "2026-12-07T12:09:24Z"
   }
 }
