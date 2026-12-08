@@ -36,6 +36,20 @@ const STAGES = [
 ]
 const CURRENT_STAGE = 3
 
+// The title test panel is a plan decision too: which title is being prepared,
+// how far that run has got, and which of the five stages are closed. It is kept
+// here and not only in status.json because this script rewrites that file: a
+// field maintained by hand alone is deleted by the next `npm run status`, and
+// StatusSection.vue then throws on titleTesting.progress and drops the whole
+// status panel from the page. Stage names and the estimate are UI strings in
+// src/content/en.ts and pt.ts, so the snapshot carries only the done flags.
+const TITLE_TESTING = {
+  title: 'GTA VI',
+  stage: 'notStarted',
+  progress: 0,
+  stages: Array.from({ length: 5 }, () => ({ done: false })),
+}
+
 function hasGh() {
   try {
     execFileSync('gh', ['--version'], { stdio: 'ignore' })
@@ -149,6 +163,7 @@ const status = {
     branch: latest?.head_branch ?? 'main',
     at: latest?.created_at ?? null,
   },
+  titleTesting: TITLE_TESTING,
 }
 
 writeFileSync(OUT, `${JSON.stringify(status, null, 2)}\n`, 'utf8')
