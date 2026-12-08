@@ -305,6 +305,23 @@ try {
     formatRatios(trackContrast),
   )
   check('CI state rendered', (await page.locator('.ci-value').innerText()).length > 0)
+
+  // Title testing panel: StatusSection.vue reads status.titleTesting.progress,
+  // .stage and .stages. A snapshot refresh that drops the field makes the panel
+  // throw and vanish, so the rendered values are checked against the file.
+  const titleTesting = JSON.parse(readFileSync(STATUS, 'utf8')).titleTesting
+  check('status snapshot carries titleTesting', Boolean(titleTesting), 'titleTesting is missing')
+  const ttTitle = (await page.textContent('.tt-game'))?.trim() ?? ''
+  const ttPercent = (await page.textContent('.tt-pct'))?.trim() ?? ''
+  const ttSteps = await page.locator('.tt-step').count()
+  check(
+    'title testing panel matches the snapshot',
+    Boolean(titleTesting) &&
+      ttTitle === titleTesting.title &&
+      ttPercent === `${titleTesting.progress}%` &&
+      ttSteps === titleTesting.stages.length,
+    `${ttTitle || 'no title'} / ${ttPercent || 'no progress'} / ${ttSteps} steps`,
+  )
   const stagePercents = await page.locator('.stage .pct-value').allTextContents()
   check(
     'stage percentages rendered',

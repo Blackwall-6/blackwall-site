@@ -97,11 +97,21 @@
     "stage": "notStarted",
     "progress": 0,
     "stages": [
-      { "done": false },
-      { "done": false },
-      { "done": false },
-      { "done": false },
-      { "done": false }
+      {
+        "done": false
+      },
+      {
+        "done": false
+      },
+      {
+        "done": false
+      },
+      {
+        "done": false
+      },
+      {
+        "done": false
+      }
     ]
   }
 }
