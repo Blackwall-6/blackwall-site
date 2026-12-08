@@ -41,7 +41,7 @@ const accent = (index: number) => accents[index % accents.length]
 
 <style scoped>
 .faq {
-  padding: 3.75rem 0;
+  padding: var(--section-space) 0;
   border-bottom: 1px solid var(--border);
 }
 
@@ -50,18 +50,19 @@ const accent = (index: number) => accents[index % accents.length]
 }
 
 h2 {
-  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
   margin-top: 0.6rem;
 }
 
 .intro {
   color: var(--muted);
   margin-top: 0.7rem;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
 }
 
 .list {
-  margin-top: 1.9rem;
+  margin-top: 2rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
@@ -69,28 +70,29 @@ h2 {
 }
 
 .item {
-  border: 1px solid var(--border);
+  border: 1px solid var(--panel-border);
   border-left: 2px solid var(--faq-accent, var(--signal-cyan));
   border-radius: var(--radius);
-  background: var(--panel);
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
   overflow: hidden;
 }
 
 .item[open] {
-  border-color: color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 55%, var(--border));
+  border-color: color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 55%, var(--panel-border));
   border-left-color: var(--faq-accent, var(--signal-cyan));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 6%, var(--panel)), var(--panel));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--faq-accent, var(--signal-cyan)) 6%, var(--panel-card)), var(--panel-card-2));
 }
 
 summary {
   display: flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.95rem 1.1rem;
+  padding: 1rem 1.15rem;
   cursor: pointer;
   list-style: none;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 550;
+  line-height: 1.45;
   color: var(--text);
 }
 
@@ -144,16 +146,16 @@ summary:hover {
 }
 
 .a {
-  padding: 0 1.1rem 1.05rem;
+  padding: 0 1.15rem 1.1rem;
   color: var(--muted);
-  font-size: 0.87rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  line-height: 1.72;
   max-width: 72ch;
 }
 
 @media (max-width: 820px) {
   .faq {
-    padding: 2.75rem 0;
+    padding: var(--section-space) 0;
   }
   .list {
     grid-template-columns: 1fr;

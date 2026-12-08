@@ -120,7 +120,7 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
 <style scoped>
 .hero {
   position: relative;
-  padding: 3.25rem 0 0;
+  padding: 3rem 0 0;
   border-bottom: 1px solid var(--border);
   overflow: hidden;
 }
@@ -161,10 +161,10 @@ const currentStageName = computed(() => props.ui.status.stageNames[String(props.
 }
 
 h1 {
-  font-size: clamp(2.15rem, 4.8vw, 3.75rem);
-  line-height: 1.02;
+  font-size: clamp(2.05rem, 4.4vw, 3.4rem);
+  line-height: 1.04;
   max-width: 22ch;
-  margin-bottom: 1.3rem;
+  margin-bottom: 1.2rem;
   font-weight: 900;
 }
 
@@ -179,7 +179,7 @@ h1 {
 
 .lead {
   color: var(--muted);
-  font-size: 0.98rem;
+  font-size: 1rem;
   line-height: 1.75;
   max-width: 58ch;
   margin-bottom: 1.6rem;
@@ -188,20 +188,20 @@ h1 {
 .privacy {
   max-width: 58ch;
   margin: -0.2rem 0 0;
-  padding: 0.6rem 0.75rem;
+  padding: 0.7rem 0.85rem;
   border-left: 2px solid var(--accent);
   border-radius: var(--radius-sm);
-  background: rgba(229, 9, 20, 0.06);
+  background: rgba(229, 9, 20, 0.055);
   color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  font-size: 0.85rem;
+  line-height: 1.65;
 }
 
 .privacy-label {
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
   color: var(--warm);
-  font-size: 0.6rem;
+  font-size: 0.64rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -223,20 +223,20 @@ h1 {
 .chip {
   margin: 0;
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  padding: 0.28rem 0.62rem;
-  border: 1px solid var(--border-strong);
+  padding: 0.32rem 0.68rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-pill);
-  background: rgba(18, 18, 18, 0.7);
+  background: rgba(22, 22, 24, 0.85);
   color: var(--muted);
 }
 
 .chip-accent {
   color: var(--status-active);
-  border-color: rgba(251, 191, 36, 0.55);
-  background: rgba(251, 191, 36, 0.1);
+  border-color: color-mix(in srgb, var(--status-active) 50%, transparent);
+  background: color-mix(in srgb, var(--status-active) 10%, transparent);
 }
 
 .actions {
@@ -247,11 +247,11 @@ h1 {
 }
 
 .no-build {
-  margin-top: 0.85rem;
-  font-size: 0.7rem;
-  letter-spacing: 0.06em;
+  margin-top: 0.9rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
 }
 
 .no-build::before {
@@ -264,10 +264,10 @@ h1 {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  padding: 0.7rem 1.05rem;
+  padding: 0.72rem 1.1rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   background: var(--panel);
@@ -315,7 +315,7 @@ h1 {
   position: relative;
   margin: 0;
   padding: 6px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius);
   background: #0b0b0b;
 }
@@ -357,10 +357,11 @@ h1 {
 
 .panel {
   position: relative;
-  padding: 1rem 1.1rem 1.15rem;
-  border: 1px solid var(--border);
+  padding: 1.05rem 1.15rem 1.15rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius);
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
 
 .panel-head {
@@ -381,7 +382,7 @@ h1 {
 }
 
 .panel-label {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
@@ -389,7 +390,7 @@ h1 {
 
 .panel-hint {
   margin-left: auto;
-  font-size: 0.64rem;
+  font-size: 0.66rem;
   letter-spacing: 0.08em;
   color: var(--faint);
 }
@@ -438,18 +439,18 @@ h1 {
 
 .note {
   grid-column: 2;
-  font-size: 0.66rem;
-  color: var(--faint);
-  letter-spacing: 0.03em;
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 0.02em;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(0, 1.3fr);
   gap: 1px;
-  margin: 3rem 0 0;
+  margin: 2.6rem 0 0;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--panel-border);
   border-bottom: 0;
   border-radius: var(--radius) var(--radius) 0 0;
   overflow: hidden;
@@ -458,24 +459,25 @@ h1 {
 
 .stat {
   margin: 0;
-  padding: 0.95rem 1.25rem 1.05rem;
-  background: rgba(11, 11, 11, 0.94);
+  padding: 1rem 1.3rem 1.1rem;
+  background: var(--panel);
 }
 
 .stat dt {
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--faint);
 }
 
 .stat dd {
-  margin: 0.3rem 0 0;
+  margin: 0.35rem 0 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   letter-spacing: 0.02em;
-  line-height: 1.15;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat dd.ok {
@@ -491,12 +493,12 @@ h1 {
 
 .stat dd .stage-name {
   display: block;
-  margin-top: 0.15rem;
-  font-size: 0.62rem;
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--faint);
+  color: var(--muted);
 }
 
 .stat dd.stack {

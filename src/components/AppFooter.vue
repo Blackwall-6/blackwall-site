@@ -72,7 +72,7 @@ const year = new Date().getFullYear()
 <style scoped>
 .site-footer {
   position: relative;
-  padding: 3.25rem 0 2.5rem;
+  padding: 3.4rem 0 2.6rem;
   background: linear-gradient(180deg, transparent, rgba(18, 18, 18, 0.8));
 }
 
@@ -102,26 +102,26 @@ const year = new Date().getFullYear()
 
 .tagline {
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   color: var(--faint);
-  margin-top: 0.35rem;
+  margin-top: 0.4rem;
 }
 
 .blurb {
   color: var(--muted);
-  font-size: 0.82rem;
-  line-height: 1.6;
-  margin-top: 0.85rem;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin-top: 0.9rem;
   max-width: 46ch;
 }
 
 .top-link {
   display: inline-block;
-  margin-top: 1rem;
-  padding: 0.28rem 0.7rem;
-  border: 1px solid var(--border);
+  margin-top: 1.1rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-pill);
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   color: var(--faint);
 }
@@ -134,7 +134,7 @@ const year = new Date().getFullYear()
 
 .muted {
   color: var(--faint);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   line-height: 1.6;
   margin: 0;
 }
@@ -168,13 +168,13 @@ const year = new Date().getFullYear()
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  min-height: 2.35rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.55rem;
-  border: 1px solid var(--border-strong);
+  min-height: 2.4rem;
+  padding: 0.32rem 0.8rem 0.32rem 0.6rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-pill);
-  background: rgba(18, 18, 18, 0.7);
+  background: rgba(18, 18, 18, 0.8);
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);

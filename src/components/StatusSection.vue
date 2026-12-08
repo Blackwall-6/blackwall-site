@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { CoreInfoData, Lang, StatusData, TitleTestData, UiStrings } from '../content/types'
+import type { CoreInfoData, Lang, StatusData, UiStrings } from '../content/types'
 
 const props = defineProps<{
   ui: UiStrings
@@ -23,18 +23,6 @@ const stageFillClass = (state: string) => {
   if (state === 'done') return 'bg-[var(--status-done)]'
   if (state === 'active') return 'bg-[var(--status-active)]'
   return 'bg-[var(--status-queued)]'
-}
-
-const stageStateClass = (state: string) => {
-  if (state === 'done') return 'text-[var(--status-done)]'
-  if (state === 'active') return 'text-[var(--status-active)]'
-  return 'text-faint'
-}
-
-const gateStateClass = (state: string) => {
-  if (state === 'pass') return 'text-ok border-ok/40 bg-ok/10'
-  if (state === 'fail') return 'text-danger border-danger/40 bg-danger/10'
-  return 'text-faint border-border-strong bg-transparent'
 }
 
 const updatedLabel = computed(() => {
@@ -87,6 +75,7 @@ const titleStageName = computed(
   () => props.ui.status.titleTestingStageLabels[titleTesting.value.stage],
 )
 const titleEstimate = computed(() => props.ui.status.titleTestingEstimate)
+const titleState = computed(() => titleTesting.value.stage)
 const titleStages = computed(() =>
   titleTesting.value.stages.map((stage, index) => ({
     done: stage.done,
@@ -96,442 +85,1100 @@ const titleStages = computed(() =>
 </script>
 
 <template>
-  <section id="status" class="status relative py-[3.75rem] border-b border-border bg-[linear-gradient(180deg,_rgba(18_,_18_,_18_,_0.65)_,_transparent_65%)] z-10" aria-labelledby="status-title">
-    <div class="wrap relative z-10">
-      <header class="head flex flex-wrap items-end justify-between gap-[1.5rem] mb-[2rem] slide-up" style="animation-delay: 0.1s">
-        <div>
+  <section id="status" class="status" aria-labelledby="status-title">
+    <div class="wrap">
+      <header class="head slide-up" style="animation-delay: 0.1s">
+        <div class="head-copy">
           <p class="eyebrow">{{ ui.nav.status }}</p>
-          <h2 id="status-title" class="mt-[0.6rem] text-[clamp(1.5rem_,_2.6vw_,_2rem)]">{{ ui.status.title }}</h2>
-          <p class="intro mt-[0.6rem] text-muted text-[0.95rem] leading-[1.65] max-w-[60ch]">{{ ui.status.intro }}</p>
+          <h2 id="status-title" class="head-title">{{ ui.status.title }}</h2>
+          <p class="intro">{{ ui.status.intro }}</p>
         </div>
-        <p class="updated mono text-[0.72rem] text-faint text-right flex flex-col gap-[0.15rem] flex-none">
-          <span class="updated-label tracking-[0.1em] uppercase">{{ ui.status.updated }}</span>
-          <time :datetime="status.updated" class="text-text text-[0.85rem]">{{ updatedLabel }}</time>
+        <p class="stamp">
+          <span class="stamp-label">{{ ui.status.updated }}</span>
+          <time :datetime="status.updated" class="stamp-value">{{ updatedLabel }}</time>
         </p>
       </header>
 
-      <div class="summary grid grid-cols-[auto_minmax(0_,_1fr)_minmax(0_,_0.85fr)] gap-[1px] border border-border overflow-hidden slide-up" style="animation-delay: 0.2s">
-        <div class="score bg-panel p-[1.15rem_1.35rem]">
-          <p class="score-value text-[2rem] font-[650] tracking-[-0.03em] leading-[1.1]">
-            {{ status.totals.done }}<span class="of text-faint text-[1.1rem] font-[500] ml-[0.15rem]">/{{ status.totals.total }}</span>
+      <div class="summary slide-up" style="animation-delay: 0.2s">
+        <div class="score">
+          <p class="score-value">
+            {{ status.totals.done }}<span class="of">/{{ status.totals.total }}</span>
           </p>
-          <p class="score-label mt-[0.2rem] mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.ofTasks }}</p>
+          <p class="score-label">{{ ui.status.ofTasks }}</p>
         </div>
-        <div class="score-bars bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.85rem]">
-          <div class="bar relative h-[8px]  bg-[#1e1e1e] overflow-hidden">
-            <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${overall}%` }"></span>
-            <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
-            <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${blockedPercent}%`, left: `${overall + activePercent}%` }"></span>
-            <span class="fill queued absolute inset-y-0  bg-[var(--status-queued)]" :style="{ width: `${queuedPercent}%`, left: `${overall + activePercent + blockedPercent}%` }"></span>
+
+        <div class="score-bars">
+          <div class="bars-top">
+            <span class="metric-label">{{ ui.status.stageProgress }}</span>
+            <span class="bars-pct">{{ overall }}%</span>
           </div>
-          <ul class="legend flex flex-wrap gap-[1rem] list-none p-0 m-0 text-[0.78rem] text-muted" role="list">
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-done w-[9px] h-[9px]  inline-block bg-[var(--status-done)]"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-active w-[9px] h-[9px]  inline-block bg-[var(--status-active)]"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
-            <li class="legend-blocked inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-blocked w-[9px] h-[9px]  inline-block bg-[var(--status-blocked)]"></span>{{ status.totals.blocked }} {{ ui.status.blocked }}</li>
-            <li class="inline-flex items-center gap-[0.4rem] m-0"><span class="swatch swatch-queued w-[9px] h-[9px]  inline-block bg-[var(--status-queued)]"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
+          <div class="bar" aria-hidden="true">
+            <span class="fill done" :style="{ width: `${overall}%` }"></span>
+            <span class="fill active" :style="{ width: `${activePercent}%`, left: `${overall}%` }"></span>
+            <span class="fill blocked" :style="{ width: `${blockedPercent}%`, left: `${overall + activePercent}%` }"></span>
+            <span class="fill queued" :style="{ width: `${queuedPercent}%`, left: `${overall + activePercent + blockedPercent}%` }"></span>
+          </div>
+          <ul class="legend" role="list">
+            <li><span class="swatch swatch-done"></span>{{ status.totals.done }} {{ ui.status.done }}</li>
+            <li><span class="swatch swatch-active"></span>{{ status.totals.active }} {{ ui.status.active }}</li>
+            <li class="legend-blocked"><span class="swatch swatch-blocked"></span>{{ status.totals.blocked }} {{ ui.status.blocked }}</li>
+            <li><span class="swatch swatch-queued"></span>{{ status.totals.queued }} {{ ui.status.queued }}</li>
           </ul>
         </div>
-        <div class="ci bg-panel p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.3rem] border-t border-border" :data-state="ciState">
-          <p class="ci-label mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.ciTitle }}</p>
-          <p class="ci-value inline-flex items-center gap-[0.5rem] text-[1.05rem] font-[550]">
-            <span class="pulse w-[8px] h-[8px]  bg-faint" :class="pulseClasses" aria-hidden="true"></span>
+
+        <div class="ci" :data-state="ciState">
+          <p class="metric-label">{{ ui.status.ciTitle }}</p>
+          <p class="ci-value">
+            <span class="pulse" :class="pulseClasses" aria-hidden="true"></span>
             {{ ciLabel }}
           </p>
-          <p class="ci-meta text-[0.74rem] text-faint">
+          <p class="ci-meta">
             <span class="mono">{{ status.ci.branch }}</span>
             <template v-if="ciTime"> · {{ ui.status.ciLastRun }} {{ ciTime }} UTC</template>
           </p>
         </div>
       </div>
 
-      <div class="block mt-[2.25rem] slide-up" style="animation-delay: 0.3s">
-        <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+      <div class="block slide-up" style="animation-delay: 0.25s">
+        <div class="block-head">
           <h3>{{ ui.status.stageTitle }}</h3>
-          <p class="note text-[0.8rem] text-faint max-w-[64ch]">{{ ui.status.stageNote }}</p>
+          <p class="note">{{ ui.status.stageNote }}</p>
         </div>
-        <ol class="stages list-none m-0 p-0 grid grid-cols-[repeat(5,_minmax(0_,_1fr))] gap-[0.75rem]">
+        <ol class="stages">
           <li
             v-for="(stage, index) in status.stages"
             :key="stage.id"
-            class="stage relative flex flex-col gap-[0.3rem] p-[0.9rem_0.95rem_1rem] border border-border  bg-panel"
+            class="stage"
             :data-state="stage.state"
             :aria-current="stage.state === 'active' ? 'step' : undefined"
           >
-            <span class="stage-num mono text-[0.68rem] text-faint tracking-[0.1em]">{{ String(index + 1).padStart(2, '0') }}</span>
-            <span class="stage-name text-[0.88rem] leading-[1.3]">{{ ui.status.stageNames[String(stage.id)] }}</span>
-            <div class="stage-pct flex items-center gap-[0.45rem] mt-[0.55rem]">
-              <span class="pct-value mono text-[0.72rem] text-text tracking-[0.02em] min-w-[2.4rem]">{{ stage.percent }}%</span>
-              <span class="pct-bar flex-1 h-[4px]  bg-[#1e1e1e] overflow-hidden relative">
-                <span class="pct-fill absolute inset-y-0 left-0 " :class="stageFillClass(stage.state)" :style="{ width: `${stage.percent}%` }"></span>
+            <span class="stage-top">
+              <span class="stage-num">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="stage-state">{{ ui.status.stateLabels[stage.state] }}</span>
+            </span>
+            <span class="stage-name">{{ ui.status.stageNames[String(stage.id)] }}</span>
+            <span class="stage-meter">
+              <span class="stage-pct">
+                <span class="pct-value">{{ stage.percent }}%</span>
+                <span class="pct-bar">
+                  <span class="pct-fill" :class="stageFillClass(stage.state)" :style="{ width: `${stage.percent}%` }"></span>
+                </span>
               </span>
-            </div>
-            <span class="stage-state mt-[0.35rem] mono text-[0.64rem] tracking-[0.08em] uppercase" :class="stageStateClass(stage.state)">{{ ui.status.stateLabels[stage.state] }}</span>
+            </span>
           </li>
         </ol>
       </div>
 
       <!-- Coverage is not a plan number: it comes from the runner's own status
            block, written by scripts/fetch-core-readme.mjs into core-info.json. -->
-      <div class="block mt-[2.25rem] slide-up" style="animation-delay: 0.35s">
-        <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+      <div class="block slide-up" style="animation-delay: 0.3s">
+        <div class="block-head">
           <h3>{{ ui.status.coverageTitle }}</h3>
-          <p class="note text-[0.8rem] text-faint max-w-[68ch]">{{ ui.status.coverageNote }}</p>
+          <p class="note">{{ ui.status.coverageNote }}</p>
         </div>
-        <div class="coverage grid grid-cols-[minmax(0_,_1.1fr)_minmax(0_,_0.9fr)] gap-[1.5rem] items-stretch">
-          <div class="coverage-main bg-panel border border-border p-[1.15rem_1.35rem] flex flex-col justify-center gap-[0.6rem]">
-            <p class="coverage-label mono text-[0.68rem] tracking-[0.12em] uppercase text-faint">{{ ui.status.coverageLabel }}</p>
-            <p class="coverage-value text-[2rem] font-[650] tracking-[-0.03em] leading-[1.1]">
-              {{ coveragePercent }}<span class="pct-sign text-faint text-[1.1rem] font-[500]">%</span>
-            </p>
-            <span class="coverage-bar h-[8px] w-full bg-[#1e1e1e] overflow-hidden relative">
-              <span class="coverage-fill absolute inset-y-0 left-0 bg-[var(--signal-cyan)]" :style="{ width: `${coverageWidth}%` }"></span>
+        <div class="coverage">
+          <div class="coverage-main">
+            <p class="metric-label">{{ ui.status.coverageLabel }}</p>
+            <p class="coverage-value">{{ coveragePercent }}<span class="pct-sign">%</span></p>
+            <span class="coverage-bar">
+              <span class="coverage-fill" :style="{ width: `${coverageWidth}%` }"></span>
             </span>
-            <p class="coverage-count mono text-[0.74rem] text-faint">
+            <p class="coverage-count mono">
               {{ coreInfo.coverage.covered }} / {{ coreInfo.coverage.total }} {{ ui.status.coverageItems }}
             </p>
           </div>
-          <dl class="coverage-figures m-0 grid grid-cols-1 gap-[0.5rem]">
-            <div class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
-              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageExports }}</dt>
-              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.exports }}</dd>
+          <dl class="coverage-figures">
+            <div class="figure">
+              <dt>{{ ui.status.coverageExports }}</dt>
+              <dd class="mono">{{ coreInfo.exports }}</dd>
             </div>
-            <div class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
-              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageTests }}</dt>
-              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.tests.passed }}/{{ coreInfo.tests.total }}</dd>
+            <div class="figure">
+              <dt>{{ ui.status.coverageTests }}</dt>
+              <dd class="mono">{{ coreInfo.tests.passed }}/{{ coreInfo.tests.total }}</dd>
             </div>
-            <div v-if="coreInfo.opcodes" class="figure bg-panel border border-border p-[0.62rem_0.85rem] flex items-baseline justify-between gap-[0.75rem]">
-              <dt class="mono text-[0.68rem] tracking-[0.1em] uppercase text-faint">{{ ui.status.coverageOpcodes }}</dt>
-              <dd class="m-0 mono text-[0.95rem] text-text">{{ coreInfo.opcodes.covered }}/{{ coreInfo.opcodes.total }}</dd>
+            <div v-if="coreInfo.opcodes" class="figure">
+              <dt>{{ ui.status.coverageOpcodes }}</dt>
+              <dd class="mono">{{ coreInfo.opcodes.covered }}/{{ coreInfo.opcodes.total }}</dd>
             </div>
           </dl>
         </div>
 
-        <ul class="subsystems list-none m-0 p-0 mt-[1rem] grid grid-cols-[repeat(auto-fit,_minmax(15rem,_1fr))] gap-[0.5rem]">
-          <li v-for="row in coreInfo.subsystems" :key="row.name" class="subsystem bg-panel border border-border p-[0.6rem_0.85rem]">
-            <span class="subsystem-top flex items-baseline justify-between gap-[0.75rem] mb-[0.45rem]">
-              <span class="subsystem-name text-[0.82rem] leading-[1.3]">{{ row.name }}</span>
-              <span class="subsystem-count mono text-[0.72rem] text-faint whitespace-nowrap">{{ row.covered }}/{{ row.total }}</span>
+        <ul class="subsystems" role="list">
+          <li v-for="row in coreInfo.subsystems" :key="row.name" class="subsystem">
+            <span class="subsystem-top">
+              <span class="subsystem-name">{{ row.name }}</span>
+              <span class="subsystem-count mono">{{ row.covered }}/{{ row.total }}</span>
             </span>
-            <span class="subsystem-bar h-[4px] w-full block bg-[#1e1e1e] overflow-hidden relative">
-              <span class="subsystem-fill absolute inset-y-0 left-0 bg-[var(--signal-violet)]" :style="{ width: `${row.percent}%` }"></span>
+            <span class="subsystem-bar">
+              <span class="subsystem-fill" :style="{ width: `${row.percent}%` }"></span>
             </span>
           </li>
         </ul>
       </div>
 
-      <div class="block mt-[2.25rem] slide-up" style="animation-delay: 0.35s">
-        <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+      <div class="block slide-up" style="animation-delay: 0.32s">
+        <div class="block-head">
           <h3>{{ ui.status.titleTestingTitle }}</h3>
-          <p class="note text-[0.8rem] text-faint max-w-[68ch]">{{ ui.status.titleTestingNote }}</p>
+          <p class="note">{{ ui.status.titleTestingNote }}</p>
         </div>
-        <div class="title-testing bg-panel border border-border p-[1.15rem_1.35rem]">
-          <div class="title-testing-head flex flex-col gap-[0.6rem]">
-            <div class="title-testing-title flex items-baseline justify-between gap-[0.75rem]">
-              <div>
-                <span class="title-testing-game mono text-[0.78rem] tracking-[0.08em] text-faint uppercase">{{ titleTesting.title }}</span>
-              </div>
-              <span class="title-testing-stage mono text-[0.85rem] font-[600] text-text">{{ titleStageName }}</span>
-            </div>
-            <div class="title-testing-bar h-[10px] w-full bg-[#1e1e1e] overflow-hidden relative rounded-[var(--radius-pill)]">
-              <span class="title-testing-fill absolute inset-y-0 left-0 bg-[var(--status-active)] rounded-[var(--radius-pill)]" :style="{ width: `${titleProgress}%` }"></span>
-              <span class="title-testing-pct absolute inset-0 flex items-center justify-center mono text-[0.72rem] tracking-[0.08em] text-text">{{ titleProgress }}%</span>
-            </div>
+        <div class="title-testing">
+          <div class="tt-head">
+            <span class="tt-game">{{ titleTesting.title }}</span>
+            <span class="tt-stage" :data-state="titleState">{{ titleStageName }}</span>
           </div>
-          <ol class="title-testing-stages list-none m-0 p-0 grid grid-cols-[repeat(5,_minmax(0_,_1fr))] gap-[0.5rem] mt-[0.75rem]">
+          <div class="tt-bar-row">
+            <span class="tt-bar">
+              <span class="tt-fill" :style="{ width: `${titleProgress}%` }"></span>
+            </span>
+            <span class="tt-pct mono">{{ titleProgress }}%</span>
+          </div>
+          <ol class="tt-steps">
             <li
               v-for="(s, index) in titleStages"
               :key="index"
-              class="title-testing-step-card relative flex flex-col items-center gap-[0.3rem] p-[0.5rem] border border-border  bg-panel"
-              :class="{ 'title-testing-step-card-done': s.done }"
+              class="tt-step"
+              :class="{ 'is-done': s.done }"
             >
-              <span class="title-testing-step mono text-[0.64rem] tracking-[0.1em] uppercase text-faint">{{ String(index + 1).padStart(2, '0') }}</span>
-              <span class="title-testing-step-name text-[0.7rem] leading-[1.25] text-center" :class="{ 'text-text': s.done, 'text-faint': !s.done }">{{ s.name }}</span>
-              <span v-if="s.done" class="title-testing-check absolute top-[-6px] right-[-6px] w-[16px] h-[16px] rounded-full bg-[var(--status-done)] flex items-center justify-center text-[0.6rem] text-text">✓</span>
+              <span class="tt-step-num mono">{{ String(index + 1).padStart(2, '0') }}</span>
+              <span class="tt-step-name">{{ s.name }}</span>
+              <span class="tt-step-mark" aria-hidden="true"></span>
             </li>
           </ol>
-          <p class="title-testing-estimate mt-[0.6rem] mono text-[0.72rem] text-faint">{{ titleEstimate }}</p>
+          <p class="tt-estimate">{{ titleEstimate }}</p>
         </div>
       </div>
 
-      <div class="columns grid grid-cols-[minmax(0_,_1.05fr)_minmax(0_,_0.95fr)] gap-[2.25rem] slide-up" style="animation-delay: 0.4s">
-        <div class="block mt-[2.25rem]">
-          <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+      <div class="columns slide-up" style="animation-delay: 0.36s">
+        <div class="block">
+          <div class="block-head">
             <h3>{{ ui.status.gatesTitle }}</h3>
-            <p class="note text-[0.8rem] text-faint max-w-[64ch]">{{ ui.status.gatesNote }}</p>
+            <p class="note">{{ ui.status.gatesNote }}</p>
           </div>
-          <ul class="gates list-none m-0 p-0 flex flex-col gap-[0.5rem]">
-            <li v-for="gate in status.gates" :key="gate.id" class="gate grid grid-cols-[2.4rem_minmax(0_,_1fr)_auto] items-center gap-[0.8rem] p-[0.7rem_0.85rem] border border-border  bg-panel" :data-state="gate.state">
-              <span class="gate-id mono text-[0.7rem] tracking-[0.08em] text-muted  border border-border-strong text-center px-0 py-[0.1rem] w-[2.4rem]">{{ gate.id }}</span>
-              <span class="gate-body flex flex-col gap-[0.1rem] min-w-0">
-                <span class="gate-name text-[0.86rem]">{{ ui.status.gateNames[gate.id]?.name }}</span>
-                <span class="gate-checks text-[0.75rem] text-faint leading-[1.4]">{{ ui.status.gateNames[gate.id]?.checks }}</span>
+          <ul class="gates" role="list">
+            <li v-for="gate in status.gates" :key="gate.id" class="gate" :data-state="gate.state">
+              <span class="gate-id mono">{{ gate.id }}</span>
+              <span class="gate-body">
+                <span class="gate-name">{{ ui.status.gateNames[gate.id]?.name }}</span>
+                <span class="gate-checks">{{ ui.status.gateNames[gate.id]?.checks }}</span>
               </span>
-              <span class="gate-state mono text-[0.64rem] tracking-[0.08em] uppercase px-[0.5rem] py-[0.2rem]  border border-border-strong text-faint whitespace-nowrap" :class="gateStateClass(gate.state)">{{ ui.status.gateLabels[gate.state] }}</span>
+              <span class="gate-state mono">{{ ui.status.gateLabels[gate.state] }}</span>
             </li>
           </ul>
         </div>
 
-        <div class="block mt-[2.25rem]">
-          <div class="block-head flex items-baseline gap-[1rem] flex-wrap mb-[1rem]">
+        <div class="block">
+          <div class="block-head">
             <h3>{{ ui.status.tracksTitle }}</h3>
-            <p class="note text-[0.8rem] text-faint max-w-[64ch]">{{ ui.status.tracksNote }}</p>
+            <p class="note">{{ ui.status.tracksNote }}</p>
           </div>
-          <ul class="tracks list-none m-0 p-0 flex flex-col gap-[0.5rem]">
-            <li v-for="track in status.tracks" :key="track.id" class="track p-[0.6rem_0.85rem] border border-border  bg-panel">
-              <span class="track-top flex items-baseline justify-between gap-[0.75rem] mb-[0.5rem]">
-                <span class="track-name text-[0.86rem]">{{ ui.status.trackNames[track.id] }}</span>
-                <span class="track-count mono text-[0.72rem] text-faint">{{ track.done }}/{{ track.total }}<span v-if="track.blocked > 0" class="track-blocked text-[var(--status-blocked)]"> · {{ track.blocked }} {{ ui.status.blocked }}</span></span>
+          <ul class="tracks" role="list">
+            <li v-for="track in status.tracks" :key="track.id" class="track">
+              <span class="track-top">
+                <span class="track-name">{{ ui.status.trackNames[track.id] }}</span>
+                <span class="track-count mono">
+                  {{ track.done }}/{{ track.total }}<span v-if="track.blocked > 0" class="track-blocked"> · {{ track.blocked }} {{ ui.status.blocked }}</span>
+                </span>
               </span>
-              <span class="bar track-bar h-[6px] relative w-full  bg-[#1e1e1e] overflow-hidden">
-                <span class="fill done absolute inset-y-0 left-0  bg-[var(--status-done)]" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
-                <span class="fill active absolute inset-y-0  bg-[var(--status-active)]" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
-                <span class="fill blocked absolute inset-y-0  bg-[var(--status-blocked)]" :style="{ width: `${percent(track.blocked, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total)}%` }"></span>
-                <span class="fill queued absolute inset-y-0  bg-[var(--status-queued)]" :style="{ width: `${percent(track.queued, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total) + percent(track.blocked, track.total)}%` }"></span>
+              <span class="bar track-bar">
+                <span class="fill done" :style="{ width: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill active" :style="{ width: `${percent(track.active, track.total)}%`, left: `${percent(track.done, track.total)}%` }"></span>
+                <span class="fill blocked" :style="{ width: `${percent(track.blocked, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total)}%` }"></span>
+                <span class="fill queued" :style="{ width: `${percent(track.queued, track.total)}%`, left: `${percent(track.done, track.total) + percent(track.active, track.total) + percent(track.blocked, track.total)}%` }"></span>
               </span>
             </li>
           </ul>
         </div>
       </div>
 
-      <p class="snapshot mt-[1.75rem] text-[0.76rem] text-faint max-w-[78ch]">{{ ui.status.snapshotNote }}</p>
+      <p class="snapshot">{{ ui.status.snapshotNote }}</p>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* Section frame: the status panel is the page's data surface, so it sits on a
+   slightly lifted band and every block inside shares one card treatment. */
 .status {
-  padding: 3.75rem 0;
+  padding: var(--section-space) 0;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(18, 18, 18, 0.55), transparent 60%);
 }
 
-/* Contained HUD blocks: rounded frames, pill-shaped meters, square signals only
-   where a value has to read as a hard marker (legend swatches, gate ids). */
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.head-copy {
+  max-width: 62ch;
+}
+
+.head-title {
+  margin-top: 0.6rem;
+  font-size: clamp(1.55rem, 2.6vw, 2.05rem);
+}
+
+.intro {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* The snapshot date is provenance, not a metric: a quiet stamp that still
+   reads as a deliberate element instead of a floating caption. */
+.stamp {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: rgba(18, 18, 18, 0.7);
+}
+
+.stamp-label {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.stamp-value {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.metric-label {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Summary: one framed surface split by hairlines, not three separate boxes. */
 .summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-lg);
+  background: var(--border);
+  box-shadow: 0 20px 40px -30px rgba(0, 0, 0, 0.9);
 }
 
-.bar,
-.pct-bar {
+.summary > * {
+  background: var(--panel);
+}
+
+.score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.2rem 1.4rem;
+}
+
+.score-value {
+  font-family: var(--mono);
+  font-size: 2.35rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.score-value .of {
+  margin-left: 0.15rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--faint);
+}
+
+.score-label {
+  margin-top: 0.45rem;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.score-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1.2rem 1.4rem;
+  min-width: 0;
+}
+
+.bars-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bars-pct {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Meters: pill track, pill fill, 8px tall so the segments stay countable. */
+.bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
   border-radius: var(--radius-pill);
+  background: var(--track);
+}
+
+.fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.fill.done {
+  background: var(--status-done);
+}
+.fill.active {
+  background: var(--status-active);
+}
+.fill.blocked {
+  background: var(--status-blocked);
+}
+.fill.queued {
+  background: var(--status-queued);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.35rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0;
 }
 
 .swatch {
+  width: 9px;
+  height: 9px;
   border-radius: var(--radius-xs);
+  flex: none;
+}
+
+.swatch-done {
+  background: var(--status-done);
+}
+.swatch-active {
+  background: var(--status-active);
+}
+.swatch-blocked {
+  background: var(--status-blocked);
+}
+.swatch-queued {
+  background: var(--status-queued);
+}
+
+.ci {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.2rem 1.4rem;
+}
+
+.ci-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ci-meta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .pulse {
+  width: 8px;
+  height: 8px;
+  flex: none;
   border-radius: var(--radius-pill);
+  background: var(--faint);
+}
+
+.pulse.bg-ok {
+  background: var(--ok);
   box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14);
+}
+.pulse.bg-danger {
+  background: var(--danger);
+  box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14);
+}
+.pulse.bg-warn {
+  background: var(--warn);
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+}
+.pulse.bg-faint {
+  background: var(--faint);
+}
+
+/* Blocks: one head pattern for stages, coverage, title testing, gates, tracks.
+   The note sits under its title so every block starts on the same left edge as
+   the cards it describes. */
+.block {
+  margin-top: 2.5rem;
+}
+
+.block-head {
+  margin-bottom: 1.05rem;
+}
+
+.block-head h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.98rem;
+  letter-spacing: 0.07em;
+  color: var(--text);
+}
+
+.block-head h3::before {
+  content: '';
+  width: 15px;
+  height: 2px;
+  flex: none;
+  background: var(--accent);
+}
+
+.note {
+  max-width: 78ch;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Stage cards: state lives in the top edge and the label, so the card body
+   stays a readable neutral surface. */
+.stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* List rows carry their own gap from the grid; the prose `li + li` margin in
+   base.css must not offset every sibling by 6px inside a card grid. */
+.stage,
+.gate,
+.track,
+.subsystem {
+  margin: 0;
 }
 
 .stage {
+  --stage-color: var(--border-strong);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--panel-border);
+  border-top: 2px solid var(--stage-color);
   border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
 
-.gate {
-  border-radius: var(--radius-sm);
+.stage[data-state='done'] {
+  --stage-color: var(--status-done);
 }
 
-.gate-id {
-  border-radius: var(--radius-xs);
+.stage[data-state='active'] {
+  --stage-color: var(--status-active);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--status-active) 8%, var(--panel-card)),
+    var(--panel-card-2)
+  );
 }
 
-.gate-state {
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.stage-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+
+.stage[data-state='done'] .stage-num {
+  color: var(--status-done);
+}
+
+.stage[data-state='active'] .stage-num {
+  color: var(--status-active);
+}
+
+.stage-name {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.stage-meter {
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.stage-pct {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pct-value {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  min-width: 2.5rem;
+}
+
+.pct-bar {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+}
+
+.pct-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   border-radius: var(--radius-pill);
 }
 
-.track {
-  border-radius: var(--radius-sm);
+.stage-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stage-color);
 }
 
-.track-bar {
-  border-radius: var(--radius-pill);
+.stage-state::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 1px;
+  background: currentColor;
 }
 
-/* Coverage figures come from the runner snapshot, not from the plan board, so
-   they use decoration colour (cyan/violet) and never a status hue. */
+.stage:not([data-state='done']):not([data-state='active']) .stage-state {
+  color: var(--faint);
+}
+
+/* Coverage: runner data, so the meters use decoration colour, never a status
+   hue. The figure rows share the height of the coverage card. */
+.coverage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
 .coverage-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
+}
+
+.coverage-value {
+  font-family: var(--mono);
+  font-size: 2.15rem;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.coverage-value .pct-sign {
+  margin-left: 0.1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--faint);
 }
 
 .coverage-bar {
+  position: relative;
+  display: block;
+  height: 8px;
+  width: 100%;
+  overflow: hidden;
   border-radius: var(--radius-pill);
+  background: var(--track);
 }
 
 .coverage-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
   border-radius: var(--radius-pill);
+  background: var(--signal-cyan);
   box-shadow: 0 0 12px color-mix(in srgb, var(--signal-cyan) 45%, transparent);
 }
 
-.figure {
-  border-radius: var(--radius-sm);
+.coverage-count {
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
-/* The figure rows share the height of the coverage card instead of leaving a
-   short stack beside a tall one. */
 .coverage-figures {
+  display: grid;
   grid-auto-rows: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.figure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--panel-border);
+  border-left: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-card);
+}
+
+.figure dt {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.figure dd {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.subsystems {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  list-style: none;
 }
 
 .subsystem {
+  min-width: 0;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--panel-border);
   border-radius: var(--radius-sm);
+  background: var(--panel-card);
 }
 
-.subsystem-bar {
-  border-radius: var(--radius-pill);
-}
-
-.subsystem-fill {
-  border-radius: var(--radius-pill);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--signal-violet) 40%, transparent);
-}
-.pulse.bg-ok { box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.14); }
-.pulse.bg-danger { box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.14); }
-.pulse.bg-warn { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2); }
-
-.stage[data-state='done'] {
-  border-color: color-mix(in srgb, var(--status-done) 38%, var(--border));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--status-done) 7%, var(--panel)), var(--panel));
-}
-.stage[data-state='done'] .stage-num,
-.stage[data-state='done'] .stage-state { color: var(--status-done); }
-
-.stage[data-state='active'] {
-  border-color: color-mix(in srgb, var(--status-active) 55%, var(--border));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--status-active) 8%, var(--panel)), var(--panel));
-}
-.stage[data-state='active']::after {
-  content: '';
-  position: absolute;
-  inset: auto 0.9rem 0.4rem 0.9rem;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--status-active), transparent);
-}
-.stage[data-state='active'] .stage-num,
-.stage[data-state='active'] .stage-state { color: var(--status-active); }
-
-.title-testing {
-  border-radius: var(--radius);
-}
-
-.title-testing-head {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.title-testing-title {
+.subsystem-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.5rem;
 }
 
-.title-testing-game {
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-faint);
+.subsystem-name {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text);
 }
 
-/* Header stage label only. The list items below use .title-testing-step-card so
-   this rule never adds card borders and padding to the header label. */
-.title-testing-stage {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-text);
+.subsystem-count {
+  font-size: 0.74rem;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
-.title-testing-bar {
-  height: 10px;
+.subsystem-bar {
+  position: relative;
+  display: block;
+  height: 4px;
   width: 100%;
-  background: #1e1e1e;
   overflow: hidden;
   border-radius: var(--radius-pill);
-  position: relative;
+  background: var(--track);
 }
 
-.title-testing-fill {
+.subsystem-fill {
   position: absolute;
-  inset-y: 0;
+  top: 0;
+  bottom: 0;
   left: 0;
-  background: var(--status-active);
   border-radius: var(--radius-pill);
+  background: var(--signal-violet);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--signal-violet) 40%, transparent);
 }
 
-.title-testing-pct {
-  position: absolute;
-  inset: 0;
+/* Title testing: header, one meter, then a segmented step strip. */
+.title-testing {
+  padding: 1.2rem 1.35rem 1.15rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
+}
+
+.tt-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  font-size: 0.72rem;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+}
+
+.tt-game {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  font-weight: 600;
   letter-spacing: 0.08em;
-  font-family: var(--font-mono);
-  color: var(--text-text);
+  text-transform: uppercase;
+  color: var(--text);
 }
 
-.title-testing-stages {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin-top: 0.75rem;
-}
-
-.title-testing-step-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  background: var(--panel);
-  position: relative;
-}
-
-.title-testing-step-card-done {
-  border-color: color-mix(in srgb, var(--status-done) 38%, var(--border));
-  background: linear-gradient(180deg, color-mix(in srgb, var(--status-done) 7%, var(--panel)), var(--panel));
-}
-
-.title-testing-step {
-  font-size: 0.64rem;
+.tt-stage {
+  font-family: var(--mono);
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-faint);
+  padding: 0.22rem 0.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--muted);
 }
 
-.title-testing-step-name {
-  font-size: 0.7rem;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--text-faint);
+.tt-stage[data-state='inProgress'] {
+  color: var(--status-active);
+  border-color: color-mix(in srgb, var(--status-active) 55%, transparent);
+  background: color-mix(in srgb, var(--status-active) 10%, transparent);
 }
 
-.title-testing-step-card-done .title-testing-step-name {
-  color: var(--text-text);
+.tt-stage[data-state='done'] {
+  color: var(--status-done);
+  border-color: color-mix(in srgb, var(--status-done) 55%, transparent);
+  background: color-mix(in srgb, var(--status-done) 10%, transparent);
 }
 
-.title-testing-check {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--status-done);
+.tt-bar-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 0.6rem;
-  color: var(--text-text);
+  gap: 0.85rem;
+  margin-top: 0.85rem;
 }
 
-.title-testing-estimate {
-  margin-top: 0.6rem;
+.tt-bar {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+}
+
+.tt-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: var(--status-active);
+}
+
+.tt-pct {
+  flex: none;
+  min-width: 2.8rem;
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.tt-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin: 0.9rem 0 0;
+  padding: 1px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--border);
+}
+
+.tt-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem 0.65rem 0.6rem;
+  background: var(--panel);
+}
+
+.tt-step-num {
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+}
+
+.tt-step-name {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.tt-step-mark {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  border: 1px solid var(--border-strong);
+}
+
+.tt-step.is-done .tt-step-num {
+  color: var(--status-done);
+}
+
+.tt-step.is-done .tt-step-name {
+  color: var(--text);
+}
+
+.tt-step.is-done .tt-step-mark {
+  border-color: var(--status-done);
+  background: var(--status-done);
+}
+
+.tt-estimate {
+  margin-top: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--faint);
+}
+
+/* Gates and tracks share the row treatment: neutral card, status only in the
+   state chip and the pass edge. */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.columns .block {
+  margin-top: 0;
+  min-width: 0;
+}
+
+.gates,
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.gate {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--panel-border);
+  border-left: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel-card);
+}
+
+.gate[data-state='pass'] {
+  border-left-color: var(--status-pass);
+}
+
+.gate[data-state='fail'] {
+  border-left-color: var(--status-fail);
+}
+
+.gate-id {
+  width: 2.5rem;
+  padding: 0.12rem 0;
+  text-align: center;
   font-size: 0.72rem;
-  font-family: var(--font-mono);
-  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.gate-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.gate-name {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.gate-checks {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.gate-state {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.64rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  color: var(--faint);
+}
+
+.gate[data-state='pass'] .gate-state {
+  color: var(--status-pass);
+  border-color: color-mix(in srgb, var(--status-pass) 45%, transparent);
+  background: color-mix(in srgb, var(--status-pass) 10%, transparent);
+}
+
+.gate[data-state='fail'] .gate-state {
+  color: var(--status-fail);
+  border-color: color-mix(in srgb, var(--status-fail) 45%, transparent);
+  background: color-mix(in srgb, var(--status-fail) 10%, transparent);
+}
+
+.track {
+  margin: 0;
+  padding: 0.7rem 0.9rem 0.75rem;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  background: var(--panel-card);
+}
+
+.track-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.track-name {
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.track-count {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.track-blocked {
+  color: var(--status-blocked);
+}
+
+.track-bar {
+  display: block;
+  height: 6px;
+}
+
+.snapshot {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  max-width: 84ch;
+  margin-top: 1.9rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.015);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.snapshot::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.45rem;
+  border-radius: 1px;
+  background: var(--signal-cyan);
 }
 
 @media (max-width: 1000px) {
@@ -543,43 +1190,69 @@ const titleStages = computed(() =>
     border-top: 1px solid var(--border);
   }
   .stages {
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  /* Five narrow cards stop being readable well before 1000px, so the stage
-     grid wraps from here and stacks to a single column at 620px. */
-  .title-testing-stages {
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-  }
-  .columns {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .subsystems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .coverage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .coverage-figures {
+    grid-auto-rows: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tt-steps {
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .coverage-figures {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 620px) {
   .status {
-    padding: 2.75rem 0;
+    padding: var(--section-space) 0;
+  }
+  .head {
+    flex-direction: column;
+    gap: 1.1rem;
   }
   .summary {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .subsystems {
+    grid-template-columns: minmax(0, 1fr);
   }
   .gate {
-    grid-template-columns: 2.2rem minmax(0, 1fr);
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    align-items: start;
   }
   .gate-state {
     grid-column: 2;
     justify-self: start;
   }
-  .title-testing-title {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.35rem;
+  .tt-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .title-testing-stages {
-    grid-template-columns: 1fr;
+  .tt-step:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>
