@@ -15,9 +15,37 @@ import { fileURLToPath } from 'node:url'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OUT = resolve(ROOT, 'src/content/status.json')
 
-const REPO = 'Blackwall-xs/blackwall-plan-tasks'
+const PLAN_REPO = 'Blackwall-xs/blackwall-plan-tasks'
+const CORE_REPO = 'Blackwall-xs/blackwall-core'
 const TRACK_BY_PREFIX = { E: 'studies', V: 'pocs', N: 'core', M: 'bench' }
 const TRACK_ORDER = ['studies', 'pocs', 'core', 'bench']
+
+// The org board (Blackwall-xs project 1) covers two repositories, and a panel
+// that reads only one of them reports a fraction of the work: the plan repo
+// carried 25 tasks while the runner core had 71, 17 of them still open. Both
+// repositories are read here and every task is filed under one of the four
+// tracks. The plan repo names a task by the E/V/N/M id in its title; the core
+// repo marks one with the `task` label and it belongs to the core track.
+const SOURCES = [
+  {
+    repo: PLAN_REPO,
+    label: 'plan',
+    // Board hygiene issues carry the label but no task id; they are not tasks.
+    track: (title, labels) => {
+      if (!labels.includes('task')) return null
+      const match = /^\[?([EVNM])\d+\b/.exec(title)
+      return match ? TRACK_BY_PREFIX[match[1]] : null
+    },
+    // One task can have an older duplicate issue, so keep the newest per id.
+    dedupeById: true,
+  },
+  {
+    repo: CORE_REPO,
+    label: 'core',
+    track: (title, labels) => (labels.includes('task') ? 'core' : null),
+    dedupeById: false,
+  },
+]
 
 // Stages are a plan decision, not something the API can tell us. Stages 0 to 2
 // closed (the four proofs of concept are done); stage 3 is the core, in progress.
@@ -85,36 +113,46 @@ function keepCommitted(reason) {
 
 if (!hasGh()) keepCommitted('the gh CLI is not available')
 
-let issues
-let runs
-try {
-  issues = ghApi(`repos/${REPO}/issues?state=all&per_page=100`)
-  runs = ghApi(`repos/${REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
-} catch (error) {
-  keepCommitted(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
+function loadTasks(source) {
+  const issues = ghApi(`repos/${source.repo}/issues?state=all&per_page=100`)
+  const byKey = new Map()
+  for (const issue of issues) {
+    if (issue.pull_request) continue
+    const labels = (issue.labels ?? []).map((label) => (typeof label === 'string' ? label : label.name))
+    const title = issue.title ?? ''
+    const track = source.track(title, labels)
+    if (!track || !TRACK_ORDER.includes(track)) continue
+    const id = source.dedupeById ? /^\[?([EVNM]\d+)\b/.exec(title)?.[1] : null
+    const key = id ?? String(issue.number)
+    const previous = byKey.get(key)
+    if (!previous || previous.number < issue.number) {
+      byKey.set(key, { id, number: issue.number, track, state: issue.state, labels })
+    }
+  }
+  return [...byKey.values()]
 }
 
-// Task issues carry the `task` label and a title that starts with their ID.
-// One task can have an older duplicate issue, so keep the newest per ID.
-const byId = new Map()
-for (const issue of issues) {
-  if (issue.pull_request) continue
-  const labels = (issue.labels ?? []).map((label) => (typeof label === 'string' ? label : label.name))
-  if (!labels.includes('task')) continue
-  const match = /^([EVNM]\d+)\b/.exec(issue.title ?? '')
-  if (!match) continue
-  const id = match[1]
-  const previous = byId.get(id)
-  if (!previous || previous.number < issue.number) {
-    byId.set(id, { id, number: issue.number, state: issue.state, labels })
+let runs
+let tasks = []
+try {
+  for (const source of SOURCES) {
+    const found = loadTasks(source)
+    const open = found.filter((task) => task.state !== 'closed').length
+    console.log(`status: ${source.label} board ${source.repo}: ${found.length} tasks, ${open} open`)
+    tasks.push(...found)
   }
+  // Gates follow the plan repository's CI: it is the workflow that checks the
+  // plan, the task front matter and the repository automation.
+  runs = ghApi(`repos/${PLAN_REPO}/actions/workflows/ci.yml/runs?branch=main&per_page=1`)
+} catch (error) {
+  keepCommitted(`the GitHub API call failed (${String(error.message).split('\n')[0]})`)
 }
 
 const tracks = new Map(
   TRACK_ORDER.map((id) => [id, { id, done: 0, active: 0, queued: 0, blocked: 0, total: 0 }]),
 )
-for (const task of byId.values()) {
-  const track = tracks.get(TRACK_BY_PREFIX[task.id[0]])
+for (const task of tasks) {
+  const track = tracks.get(task.track)
   if (!track) continue
   track.total += 1
   if (task.state === 'closed') track.done += 1
