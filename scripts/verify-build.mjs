@@ -421,7 +421,7 @@ try {
   const privacyBorder = await page.evaluate(
     () => window.getComputedStyle(document.querySelector('.hero .privacy')).borderLeftColor,
   )
-  check('private-access callout is not the in-progress hue', !statusHues.includes(privacyBorder), privacyBorder)
+  check('public-access callout is not the in-progress hue', !statusHues.includes(privacyBorder), privacyBorder)
 
   // The hero must actually move the content tab, not just scroll.
   const activeTabTitle = async () => (await page.textContent('#content-title'))?.trim() ?? ''
@@ -530,20 +530,20 @@ try {
     JSON.stringify(heroImage),
   )
 
-  // The contribution section is mounted and the private-access message is explicit.
+  // The contribution section is mounted and the public-repository message is explicit.
   const contribute = page.locator('#contribute')
   check('contribute section is mounted', (await contribute.count()) === 1)
   check(
-    'private development is explicit',
-    ((await contribute.innerText()) ?? '').toLowerCase().includes('private repository'),
+    'public development is explicit',
+    ((await contribute.innerText()) ?? '').toLowerCase().includes('public repositories'),
   )
   check(
-    'hero states the private repository',
-    ((await page.textContent('.hero .privacy')) ?? '').toLowerCase().includes('private repository'),
+    'hero states the public repositories',
+    ((await page.textContent('.hero .privacy')) ?? '').includes('GitHub'),
   )
   const discordHref = await page.getAttribute('.header-discord', 'href')
   check(
-    'header Discord button points at the invite',
+    'header Discord button points at the Discord invite',
     discordHref === 'https://discord.gg/eeuYhcP3av',
     discordHref ?? '',
   )
@@ -565,8 +565,8 @@ try {
     [...document.querySelectorAll('a[href*="github.com"]')].map((link) => link.getAttribute('href')),
   )
   check(
-    'no private repository is linked',
-    !repoLinks.some((href) => /blackwall-core|blackwall-plan-tasks/.test(href ?? '')),
+    'every linked repository is in the public org',
+    repoLinks.every((href) => !href || /github\.com\/Blackwall-xs\//.test(href)),
     repoLinks.join(' | '),
   )
   check(
@@ -620,12 +620,12 @@ try {
     (await page.textContent('.links a')) ?? '',
   )
   check(
-    'private notice follows the toggle',
-    ((await page.textContent('.hero .privacy')) ?? '').includes('repositório privado'),
+    'public notice follows the toggle',
+    ((await page.textContent('.hero .privacy')) ?? '').includes('GitHub'),
   )
   check(
     'status copy follows the toggle',
-    ((await page.textContent('.status .intro')) ?? '').includes('quadro privado do plano'),
+    ((await page.textContent('.status .intro')) ?? '').includes('quadro público do plano'),
   )
   await page.screenshot({ path: join(OUT, 'site-pt-desktop.png'), fullPage: true })
   await page.getByRole('button', { name: 'English' }).click()

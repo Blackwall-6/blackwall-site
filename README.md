@@ -5,12 +5,13 @@ Windows x64. Static, no trackers, no cookies, published on GitHub Pages.
 
 Live: https://blackwall-6.github.io/blackwall-site/
 
-The runner core is a private repository, `Blackwall-xs/blackwall-core`, and the
-task board is a second private repository, `Blackwall-xs/blackwall-plan-tasks`.
-Neither can be read without an invitation. The way in is the Blackwall Discord
-(<https://discord.gg/eeuYhcP3av>): join it, say what you want to work on, and a
-maintainer sends the invitation to both. This site repository is public and
-accepts public pull requests.
+The runner core lives in `Blackwall-xs/blackwall-core` and the task board in
+`Blackwall-xs/blackwall-plan-tasks`. Both repositories are public on GitHub under
+GPL-3.0-or-later, and so is this site. Contribution happens through public issues
+and pull requests: pick a task, agree the scope in an issue, and send a pull
+request with a second reviewer. The Blackwall Discord
+(<https://discord.gg/eeuYhcP3av>) is for coordination and questions, not for
+access.
 
 ## What exists today
 
@@ -101,9 +102,8 @@ The status section (`src/components/StatusSection.vue`) renders
   `in-progress` label = active, the rest = queued.
 - `ci`: the last `CI` workflow run on `main`.
 
-The page never calls the GitHub API at runtime: reading a private repository
-from a public page is not possible, and a static snapshot keeps the build
-offline and reproducible. `npm run status` regenerates the file with the local
+The page never calls the GitHub API at runtime: a static snapshot keeps the
+build offline and reproducible. `npm run status` regenerates the file with the local
 `gh` login (or `BLACKWALL_STATUS_TOKEN`), and the refreshed file is committed
 with the change that moved the numbers. When `gh` is missing or the call fails,
 the script keeps the committed snapshot and exits without touching anything.
@@ -124,7 +124,7 @@ never retyped here. `npm run core-info` fetches it with the local `gh` login (or
 `BLACKWALL_STATUS_TOKEN`), parses the block, and writes the snapshot; commit the
 refreshed file with the change that moved the numbers. The parser refuses to
 write a half-read snapshot: when a required line is missing, `gh` is not
-authenticated for that private repository, or the call fails, the script warns
+authenticated for that public repository, or the call fails, the script warns
 and keeps the committed snapshot, so the build stays offline and reproducible.
 Coverage counts shim and API items, not titles that run, and the panel says so.
 

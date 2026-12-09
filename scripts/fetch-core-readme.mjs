@@ -15,7 +15,7 @@
 // data the status section publishes. The parser reads those lines rather than
 // guessing, and refuses to write anything when a required line is missing.
 //
-// When `gh` is missing, not authenticated for that private repository, or the
+// When `gh` is missing, not authenticated for that public repository, or the
 // block no longer parses, the script warns and leaves the committed snapshot in
 // place: a stale snapshot is better than a build that cannot run offline.
 import { execFileSync } from 'node:child_process'
