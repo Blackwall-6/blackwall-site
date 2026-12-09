@@ -249,7 +249,7 @@ export const en: SiteData = {
     status: {
       title: 'Project status',
       intro:
-        'Stages, repository gates and task progress come from the private plan board (Blackwall-xs/blackwall-plan-tasks) and the last CI run; the coverage figures come from the runner README.',
+        'Stages and repository gates come from the private plan board; task progress counts both boards (Blackwall-xs/blackwall-plan-tasks for the plan and Blackwall-xs/blackwall-core for the runner core) and the last CI run; the coverage figures come from the runner README.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
@@ -260,7 +260,7 @@ export const en: SiteData = {
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote:
-        'Closed is done, an in-progress label is active, a blocked label is blocked, and the rest is queued.',
+        'Closed is done, an in-progress label is active, a blocked label is blocked, and the rest is queued. The plan repository and the runner core are counted together.',
       ciTitle: 'Continuous integration',
       ciSuccess: 'Passing',
       ciFailure: 'Failing',
@@ -301,7 +301,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot of the private plan board (Blackwall-xs/blackwall-plan-tasks): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the private task boards (Blackwall-xs/blackwall-plan-tasks and Blackwall-xs/blackwall-core): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
         'Progress through the test stages of the first title. Testing has not started yet, so the bar is at 0%.',

@@ -93,9 +93,12 @@ The status section (`src/components/StatusSection.vue`) renders
 - `stages`: plan stages and their state.
 - `gates`: the repository gates (G1, G2, G3) and whether the last CI run on
   `main` passed.
-- `tracks` / `totals`: task counts per track, from the task issues
-  (closed = done, open with the `blocked` label = blocked, open with the
-  `in-progress` label = active, the rest = queued).
+- `tracks` / `totals`: task counts per track, from the task issues in both
+  repositories the board covers: `Blackwall-xs/blackwall-plan-tasks` (an
+  `E`/`V`/`N`/`M` id in the title names the track) and
+  `Blackwall-xs/blackwall-core` (the `task` label, all in the core track).
+  Closed = done, open with the `blocked` label = blocked, open with the
+  `in-progress` label = active, the rest = queued.
 - `ci`: the last `CI` workflow run on `main`.
 
 The page never calls the GitHub API at runtime: reading a private repository

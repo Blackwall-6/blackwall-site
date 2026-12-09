@@ -249,7 +249,7 @@ export const pt: SiteData = {
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas, verificações do repositório e progresso das tarefas vêm do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks) e da última execução de CI; os números de cobertura vêm do README do runner.',
+        'Etapas e verificações do repositório vêm do quadro privado do plano; o progresso das tarefas conta os dois quadros (Blackwall-xs/blackwall-plan-tasks para o plano e Blackwall-xs/blackwall-core para o núcleo do runner) e a última execução de CI; os números de cobertura vêm do README do runner.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
@@ -260,7 +260,7 @@ export const pt: SiteData = {
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
       tracksNote:
-        'Fechada é concluída, a etiqueta «in-progress» é ativa, a etiqueta «blocked» é bloqueada, e as restantes estão em fila.',
+        'Fechada é concluída, a etiqueta «in-progress» é ativa, a etiqueta «blocked» é bloqueada, e as restantes estão em fila. O repositório do plano e o núcleo do runner contam em conjunto.',
       ciTitle: 'Integração contínua',
       ciSuccess: 'A passar',
       ciFailure: 'A falhar',
@@ -301,7 +301,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado do quadro privado do plano (Blackwall-xs/blackwall-plan-tasks): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado dos quadros privados de tarefas (Blackwall-xs/blackwall-plan-tasks e Blackwall-xs/blackwall-core): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
         'Progresso pelos estágios de teste do primeiro título. Os testes ainda não começaram, então a barra está a 0%.',

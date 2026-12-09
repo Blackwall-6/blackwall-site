@@ -64,11 +64,11 @@
     },
     {
       "id": "core",
-      "done": 11,
+      "done": 65,
       "active": 0,
-      "queued": 0,
+      "queued": 17,
       "blocked": 0,
-      "total": 11
+      "total": 82
     },
     {
       "id": "bench",
@@ -80,11 +80,11 @@
     }
   ],
   "totals": {
-    "done": 25,
+    "done": 79,
     "active": 0,
-    "queued": 0,
+    "queued": 17,
     "blocked": 0,
-    "total": 25
+    "total": 96
   },
   "ci": {
     "workflow": "CI",
