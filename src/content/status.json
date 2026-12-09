@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "stage": {
-    "current": 4,
+    "current": 3,
     "total": 4
   },
   "stages": [
@@ -22,12 +22,12 @@
     },
     {
       "id": 3,
-      "state": "done",
-      "percent": 100
+      "state": "active",
+      "percent": 80
     },
     {
       "id": 4,
-      "state": "active",
+      "state": "pending",
       "percent": 0
     }
   ],
@@ -64,11 +64,11 @@
     },
     {
       "id": "core",
-      "done": 8,
+      "done": 11,
       "active": 0,
       "queued": 0,
       "blocked": 0,
-      "total": 8
+      "total": 11
     },
     {
       "id": "bench",
@@ -80,21 +80,21 @@
     }
   ],
   "totals": {
-    "done": 24,
+    "done": 25,
     "active": 0,
     "queued": 0,
     "blocked": 0,
-    "total": 24
+    "total": 25
   },
   "ci": {
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-08T13:52:00Z"
+    "at": "2026-12-08T14:43:53Z"
   },
   "titleTesting": {
     "title": "GTA VI",
-    "stage": "active",
+    "stage": "notStarted",
     "progress": 0,
     "stages": [
       {
