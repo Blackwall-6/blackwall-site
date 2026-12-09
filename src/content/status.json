@@ -65,8 +65,8 @@
     {
       "id": "core",
       "done": 65,
-      "active": 0,
-      "queued": 17,
+      "active": 4,
+      "queued": 13,
       "blocked": 0,
       "total": 82
     },
@@ -81,8 +81,8 @@
   ],
   "totals": {
     "done": 79,
-    "active": 0,
-    "queued": 17,
+    "active": 4,
+    "queued": 13,
     "blocked": 0,
     "total": 96
   },
@@ -90,7 +90,7 @@
     "workflow": "CI",
     "conclusion": "success",
     "branch": "main",
-    "at": "2026-12-08T14:43:53Z"
+    "at": "2026-12-09T20:58:38Z"
   },
   "titleTesting": {
     "title": "GTA VI",

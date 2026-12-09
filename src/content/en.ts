@@ -175,7 +175,7 @@ export const en: SiteData = {
     {
       question: 'Is the project open source? How do I contribute?',
       answer:
-        'The runner core is developed in a private repository and released under GPL-3.0-or-later; this site is public. Contribution is invite-only: join the Discord and talk to the maintainer before you start.',
+        'Yes. The runner core and the task board are public on GitHub (Blackwall-xs/blackwall-core and Blackwall-xs/blackwall-plan-tasks), both under GPL-3.0-or-later. Pick a task from the board, open an issue, and send a pull request; the Discord is for coordination, not for access.'
     },
   ],
   ui: {
@@ -208,9 +208,9 @@ export const en: SiteData = {
       titleAccent: 'built to run natively on Windows x64.',
       lead:
         'Blackwall maps a title\'s own x64 code onto the host CPU, replaces the console libraries Windows does not have, and translates D3D12.X to PC D3D12 and RDNA2 shaders to DXIL. No console hardware emulation, and no title runs end to end today.',
-      privacyLabel: 'Private repository',
+      privacyLabel: 'Public repositories',
       privacy:
-        'Built in a private repository: this site is the public status window, and access to the code is by invitation.',
+        'Developed in the open on GitHub under the Blackwall-xs organisation: this site is the public status window, and pull requests are welcome.',
       privacyLink: 'How to contribute',
       license: 'GPL-3.0-or-later',
       stageWord: 'Stage',
@@ -249,14 +249,14 @@ export const en: SiteData = {
     status: {
       title: 'Project status',
       intro:
-        'Stages and repository gates come from the private plan board; task progress counts both boards (Blackwall-xs/blackwall-plan-tasks for the plan and Blackwall-xs/blackwall-core for the runner core) and the last CI run; the coverage figures come from the runner README.',
+        'Stages and repository gates come from the public plan board; task progress counts both boards (Blackwall-xs/blackwall-plan-tasks for the plan and Blackwall-xs/blackwall-core for the runner core) and the last CI run; the coverage figures come from the runner README.',
       updated: 'Snapshot updated',
       stageTitle: 'Stages',
       stageNote:
         'Stage 2 closed with all four proofs of concept done; the work is now in stage 3, the core.',
       gatesTitle: 'Gates',
       gatesNote:
-        'Run in the private plan repository on every pull request and every push to main, not on this site.',
+        'Run in the public plan repository on every pull request and every push to main, not on this site.',
       stageProgress: 'progress',
       tracksTitle: 'Task progress',
       tracksNote:
@@ -301,7 +301,7 @@ export const en: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'A committed snapshot of the private task boards (Blackwall-xs/blackwall-plan-tasks and Blackwall-xs/blackwall-core): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
+        'A committed snapshot of the public task boards (Blackwall-xs/blackwall-plan-tasks and Blackwall-xs/blackwall-core): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
         'Progress through the test stages of the first title. Testing has not started yet, so the bar is at 0%.',
@@ -321,36 +321,36 @@ export const en: SiteData = {
         'No start estimate yet: the first title has not entered testing.',
     },
     contribute: {
-      eyebrow: 'Access',
-      title: 'Private core, public status.',
+      eyebrow: 'Contribute',
+      title: 'Built in the open.',
       intro:
-        'Blackwall is developed in a private repository; this site is the public status window. To contribute, join the Discord and talk to the maintainer before you write anything.',
+        'Blackwall is developed in public repositories on GitHub under GPL-3.0-or-later. Pick a task from the board, open an issue, and send a pull request.',
       ctaDiscord: 'Join the Discord',
       ctaStatus: 'See the status',
-      stepsTitle: 'How access works',
+      stepsTitle: 'How to contribute',
       steps: [
         {
-          title: 'Join the Discord',
-          body: 'Use the invite in the header or the button above. Say hello and what you would like to work on.',
+          title: 'Read the plan',
+          body: 'Start from PLAN.md in Blackwall-xs/blackwall-plan-tasks and the task board: the tasks and their state are public.',
         },
         {
-          title: 'Talk to the maintainer',
-          body: 'Contribution is invite-only. Agree the scope first; the task board is private and one task has one owner.',
+          title: 'Pick an open task',
+          body: 'Agree the scope in an issue first; one task has one owner and lands through a task-scoped pull request.',
         },
         {
-          title: 'Get the repository invite',
-          body: 'The maintainer sends the invite and points you at the task that fits. Do not open a public PR for core work.',
+          title: 'Open the pull request',
+          body: 'Work in a branch, run the checks, and request a review. Every change gets a second reviewer before it merges.',
         },
       ],
       boardTitle: 'Task board',
       boardRows: [
-        { label: 'Board', value: 'Private' },
-        { label: 'This page', value: 'Public snapshot' },
-        { label: 'Access', value: 'Invite only' },
+        { label: 'Board', value: 'Public' },
+        { label: 'This page', value: 'Snapshot' },
+        { label: 'Access', value: 'Open' },
       ],
       boardNote:
-        'The board is private; the status panel above is generated from the same snapshot, so the numbers stay aligned without exposing the repository.',
-      rulesTitle: 'Before you ask',
+        'The board and the code are public on GitHub; the status panel above is generated from the same snapshot, so the numbers stay aligned.',
+      rulesTitle: 'Before you start',
       rules: [
         'No game data, keys, captures or proprietary binaries in any repository.',
         'The core is clean-room; do not copy code from another runner.',

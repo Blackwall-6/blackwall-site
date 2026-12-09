@@ -175,7 +175,7 @@ export const pt: SiteData = {
     {
       question: 'O projeto é open source? Como contribuo?',
       answer:
-        'O núcleo do runner é desenvolvido num repositório privado e publicado sob GPL-3.0-or-later; este site é público. A contribuição é por convite: entra no Discord e fala com o maintainer antes de começar.',
+        'Sim. O núcleo do runner e o quadro de tarefas são públicos no GitHub (Blackwall-xs/blackwall-core e Blackwall-xs/blackwall-plan-tasks), ambos sob GPL-3.0-or-later. Escolhe uma tarefa do quadro, abre uma issue e envia um pull request; o Discord serve para coordenação, não para acesso.'
     },
   ],
   ui: {
@@ -208,9 +208,9 @@ export const pt: SiteData = {
       titleAccent: 'feitos para correr nativamente no Windows x64.',
       lead:
         'O Blackwall mapeia o código x64 do próprio título para a CPU do computador, substitui as bibliotecas da consola que o Windows não tem e traduz D3D12.X para D3D12 de PC e shaders RDNA2 para DXIL. Sem emulação do hardware da consola, e hoje nenhum título corre de ponta a ponta.',
-      privacyLabel: 'Repositório privado',
+      privacyLabel: 'Repositórios públicos',
       privacy:
-        'Desenvolvido num repositório privado: este site é a janela pública de estado, e o acesso ao código é por convite.',
+        'Desenvolvido em aberto no GitHub, sob a organização Blackwall-xs: este site é a janela pública de estado, e pull requests são bem-vindos.',
       privacyLink: 'Como contribuir',
       license: 'GPL-3.0-or-later',
       stageWord: 'Etapa',
@@ -249,14 +249,14 @@ export const pt: SiteData = {
     status: {
       title: 'Estado do projeto',
       intro:
-        'Etapas e verificações do repositório vêm do quadro privado do plano; o progresso das tarefas conta os dois quadros (Blackwall-xs/blackwall-plan-tasks para o plano e Blackwall-xs/blackwall-core para o núcleo do runner) e a última execução de CI; os números de cobertura vêm do README do runner.',
+        'Etapas e verificações do repositório vêm do quadro público do plano; o progresso das tarefas conta os dois quadros (Blackwall-xs/blackwall-plan-tasks para o plano e Blackwall-xs/blackwall-core para o núcleo do runner) e a última execução de CI; os números de cobertura vêm do README do runner.',
       updated: 'Retrato atualizado a',
       stageTitle: 'Etapas',
       stageNote:
         'A etapa 2 fechou com as quatro provas de conceito concluídas; o trabalho está agora na etapa 3, o núcleo.',
       gatesTitle: 'Verificações',
       gatesNote:
-        'Correm no repositório privado do plano em cada pull request e em cada push para a main, não neste site.',
+        'Correm no repositório público do plano em cada pull request e em cada push para a main, não neste site.',
       stageProgress: 'progresso',
       tracksTitle: 'Progresso das tarefas',
       tracksNote:
@@ -301,7 +301,7 @@ export const pt: SiteData = {
         bench: 'Benchmark',
       },
       snapshotNote:
-        'Um retrato versionado dos quadros privados de tarefas (Blackwall-xs/blackwall-plan-tasks e Blackwall-xs/blackwall-core): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
+        'Um retrato versionado dos quadros públicos de tarefas (Blackwall-xs/blackwall-plan-tasks e Blackwall-xs/blackwall-core): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
         'Progresso pelos estágios de teste do primeiro título. Os testes ainda não começaram, então a barra está a 0%.',
@@ -321,36 +321,36 @@ export const pt: SiteData = {
         'Sem estimativa de início: o primeiro título ainda não entrou em teste.',
     },
     contribute: {
-      eyebrow: 'Acesso',
-      title: 'Núcleo privado, estado público.',
+      eyebrow: 'Contribuir',
+      title: 'Desenvolvido em aberto.',
       intro:
-        'O Blackwall é desenvolvido num repositório privado; este site é a janela pública de estado. Para contribuir, entra no Discord e fala com o maintainer antes de escreveres qualquer coisa.',
+        'O Blackwall é desenvolvido em repositórios públicos no GitHub, sob GPL-3.0-or-later. Escolhe uma tarefa do quadro, abre uma issue e envia um pull request.',
       ctaDiscord: 'Entrar no Discord',
       ctaStatus: 'Ver o estado',
-      stepsTitle: 'Como funciona o acesso',
+      stepsTitle: 'Como contribuir',
       steps: [
         {
-          title: 'Entra no Discord',
-          body: 'Usa o convite na barra de navegação ou o botão acima. Apresenta-te e diz no que gostarias de trabalhar.',
+          title: 'Lê o plano',
+          body: 'Começa pelo PLAN.md em Blackwall-xs/blackwall-plan-tasks e pelo quadro de tarefas: as tarefas e o seu estado são públicos.',
         },
         {
-          title: 'Fala com o maintainer',
-          body: 'A contribuição é por convite. Combina o âmbito primeiro; o quadro de tarefas é privado e cada tarefa tem um dono.',
+          title: 'Escolhe uma tarefa aberta',
+          body: 'Combina o âmbito numa issue primeiro; cada tarefa tem um dono e entra por pull request com âmbito de tarefa.',
         },
         {
-          title: 'Recebe o convite',
-          body: 'O maintainer envia o convite e indica a tarefa que encaixa. Não abras um PR público para trabalho do núcleo.',
+          title: 'Abre o pull request',
+          body: 'Trabalha num branch, corre as verificações e pede revisão. Cada alteração tem uma segunda revisão antes de fazer merge.',
         },
       ],
       boardTitle: 'Quadro de tarefas',
       boardRows: [
-        { label: 'Quadro', value: 'Privado' },
-        { label: 'Esta página', value: 'Retrato público' },
-        { label: 'Acesso', value: 'Por convite' },
+        { label: 'Quadro', value: 'Público' },
+        { label: 'Esta página', value: 'Retrato' },
+        { label: 'Acesso', value: 'Aberto' },
       ],
       boardNote:
-        'O quadro é privado; o painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados sem expor o repositório.',
-      rulesTitle: 'Antes de pedires acesso',
+        'O quadro e o código são públicos no GitHub; o painel de estado acima é gerado a partir do mesmo retrato, para os números ficarem alinhados.',
+      rulesTitle: 'Antes de começares',
       rules: [
         'Sem dados de jogo, chaves, capturas ou binários proprietários em repositório algum.',
         'O núcleo é clean-room; não copies código de outro runner.',
