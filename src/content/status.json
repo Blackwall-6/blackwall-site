@@ -64,8 +64,8 @@
     },
     {
       "id": "core",
-      "done": 69,
-      "active": 13,
+      "done": 78,
+      "active": 4,
       "queued": 0,
       "blocked": 0,
       "total": 82
@@ -80,8 +80,8 @@
     }
   ],
   "totals": {
-    "done": 83,
-    "active": 13,
+    "done": 92,
+    "active": 4,
     "queued": 0,
     "blocked": 0,
     "total": 96
