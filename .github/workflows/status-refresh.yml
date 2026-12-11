@@ -47,10 +47,8 @@ jobs:
             echo "status.json unchanged, nothing to commit"
           else
             git add src/content/status.json
-            git commit -m "chore(site): refresh status.json
-
-Regenerate the site status snapshot from the GitHub task board and CI runs.
-Done by the status-refresh workflow (daily 09:00 UTC + manual dispatch)."
+            git commit -m "chore(site): refresh status.json" \
+              -m "Regenerate the site status snapshot from the GitHub task board and CI runs. Done by the status-refresh workflow (daily 09:00 UTC + manual dispatch)."
             git push
             echo "status=changed" >> "$GITHUB_OUTPUT"
           fi
