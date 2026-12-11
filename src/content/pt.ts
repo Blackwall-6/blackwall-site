@@ -41,7 +41,7 @@ export const pt: SiteData = {
     advanced: {
       title: 'Como funciona por dentro',
       intro:
-        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later: carregador PE, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC. O mapeamento de endereços XMem ainda está a ser integrado no runner.',
+        'O núcleo é C++20 (base ScarlettX) e GPL-3.0-or-later: carregador PE, mapeamento de endereços XMem, tradução de descritores, um caminho de shaders RDNA2 para DXIL e a camada de tradução de D3D12.X para D3D12 de PC.',
       sections: [
         {
           id: 'pipeline',
@@ -108,8 +108,8 @@ export const pt: SiteData = {
     {
       meta: 'Etapa 3 · Memória',
       title: 'Mapeamento de endereços XMem',
-      body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título. Ainda a ser integrado no runner.',
-      tag: 'em curso',
+      body: 'Traduz endereços do jogo em endereços do computador com uma tabela de páginas que mantém reservas e páginas de guarda visíveis para o título, e liga o registo de páginas físicas da consola ao xgameruntime e ao d3d12_xs. Coberto pela suíte de testes.',
+      tag: 'no runner',
     },
     {
       meta: 'Etapa 2 · Gráficos',
@@ -120,7 +120,7 @@ export const pt: SiteData = {
     {
       meta: 'Etapa 2 · Shaders',
       title: 'RDNA2 para DXIL',
-      body: 'Os contentores de shaders são descodificados, reescritos e entregues ao compilador do computador. O contrato do contentor é a referência fixa, para que uma falha seja reproduzível.',
+      body: 'Os contentores de shaders são descodificados, reescritos e entregues ao compilador do computador. Todos os opcodes GFX10 que o tracker conta levantam para DXIL e validam no dxil.dll. O contrato do contentor é a referência fixa, para que uma falha seja reproduzível.',
       tag: 'contrato do contentor',
     },
     {

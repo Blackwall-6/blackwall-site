@@ -1,50 +1,29 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "source": "Blackwall-xs/blackwall-core",
   "coverage": {
-    "percent": 84.4,
-    "covered": 569,
-    "total": 674
+    "percent": 99.9,
+    "covered": 693,
+    "total": 694
   },
-  "exports": 545,
+  "exports": 557,
   "tests": {
-    "passed": 90,
-    "total": 90
+    "passed": 110,
+    "total": 111
   },
   "target": "Xbox Series X|S (Gen9)",
   "opcodes": {
-    "covered": 369,
+    "covered": 468,
     "total": 468
   },
   "subsystems": [
     {
-      "name": "DirectStorage & XVD",
-      "category": "Storage",
-      "covered": 3,
+      "name": "Audio (XAudio2 / AcpHal / xapu / chad)",
+      "category": "Media",
+      "covered": 4,
       "total": 5,
-      "percent": 60
-    },
-    {
-      "name": "XMem, Physical Pages & Coherence",
-      "category": "xgameruntime",
-      "covered": 5,
-      "total": 7,
-      "percent": 71
-    },
-    {
-      "name": "RDNA2 XS2 → DXIL Shader Lifter",
-      "category": "Graphics",
-      "covered": 378,
-      "total": 477,
-      "percent": 79
-    },
-    {
-      "name": "d3d12_xs → PC D3D12 & xg_xs",
-      "category": "Graphics",
-      "covered": 14,
-      "total": 16,
-      "percent": 88
+      "percent": 80
     }
   ],
-  "subsystemCount": 17
+  "subsystemCount": 18
 }
