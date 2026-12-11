@@ -41,7 +41,7 @@ export const en: SiteData = {
     advanced: {
       title: 'How it works inside',
       intro:
-        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later: a PE loader, descriptor translation, an RDNA2 to DXIL shader path and the D3D12.X to PC D3D12 layer. XMem address mapping is still being integrated into the runner.',
+        'The core is C++20 (ScarlettX base) and GPL-3.0-or-later: a PE loader, XMem address mapping, descriptor translation, an RDNA2 to DXIL shader path and the D3D12.X to PC D3D12 layer.',
       sections: [
         {
           id: 'pipeline',
@@ -108,8 +108,8 @@ export const en: SiteData = {
     {
       meta: 'Stage 3 · Memory',
       title: 'XMem address mapping',
-      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title. Still being integrated into the runner.',
-      tag: 'work in progress',
+      body: 'Translates game addresses to host addresses with a page table that keeps reservations and guard pages visible to the title, and wires the console physical-page registry into xgameruntime and d3d12_xs. Covered by the test suite.',
+      tag: 'in the runner',
     },
     {
       meta: 'Stage 2 · Graphics',
@@ -120,7 +120,7 @@ export const en: SiteData = {
     {
       meta: 'Stage 2 · Shaders',
       title: 'RDNA2 to DXIL',
-      body: 'Shader containers are decoded, rewritten and handed to the host compiler. The container contract is the fixed reference, so a failure is reproducible.',
+      body: 'Shader containers are decoded, rewritten and handed to the host compiler. Every GFX10 opcode the tracker counts lifts to DXIL and validates through dxil.dll. The container contract is the fixed reference, so a failure is reproducible.',
       tag: 'container contract',
     },
     {
