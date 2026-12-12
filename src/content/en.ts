@@ -304,7 +304,8 @@ export const en: SiteData = {
         'A committed snapshot of the public task boards (Blackwall-xs/blackwall-plan-tasks and Blackwall-xs/blackwall-core): the page never calls the GitHub API at runtime, and the numbers are refreshed with one command.',
       titleTestingTitle: 'Title testing',
       titleTestingNote:
-        'Progress through the test stages of the first title. Testing has not started yet, so the bar is at 0%.',
+        'Progress through the test stages of the first title. The bar fills as stages complete.',
+      titleTestingNotRunning: 'Executable not running',
       titleTestingStageLabels: {
         notStarted: 'Not started yet',
         inProgress: 'In progress',

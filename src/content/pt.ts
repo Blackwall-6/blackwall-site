@@ -304,7 +304,8 @@ export const pt: SiteData = {
         'Um retrato versionado dos quadros públicos de tarefas (Blackwall-xs/blackwall-plan-tasks e Blackwall-xs/blackwall-core): a página nunca chama a API do GitHub em execução, e os números são atualizados com um comando.',
       titleTestingTitle: 'Testes de título',
       titleTestingNote:
-        'Progresso pelos estágios de teste do primeiro título. Os testes ainda não começaram, então a barra está a 0%.',
+        'Progresso pelos estágios de teste do primeiro título. A barra preenche à medida que os estágios são concluídos.',
+      titleTestingNotRunning: 'Exe não está a correr',
       titleTestingStageLabels: {
         notStarted: 'Ainda não iniciado',
         inProgress: 'Em progresso',

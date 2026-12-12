@@ -79,6 +79,8 @@ const titleState = computed(() => titleTesting.value.stage)
 const titleStages = computed(() =>
   titleTesting.value.stages.map((stage, index) => ({
     done: stage.done,
+    isNext:
+      !stage.done && titleTesting.value.stages.slice(0, index).every((s) => s.done),
     name: props.ui.status.titleTestingStages[index] ?? '',
   })),
 )
@@ -221,12 +223,19 @@ const titleStages = computed(() =>
           <h3>{{ ui.status.titleTestingTitle }}</h3>
           <p class="note">{{ ui.status.titleTestingNote }}</p>
         </div>
-        <div class="title-testing">
+        <div class="title-testing" :data-state="titleState">
           <div class="tt-head">
             <span class="tt-game">{{ titleTesting.title }}</span>
-            <span class="tt-stage" :data-state="titleState">{{ titleStageName }}</span>
+            <span class="tt-stage" :data-state="titleState">
+              <span class="tt-stage-dot" aria-hidden="true"></span>
+              {{ titleStageName }}
+            </span>
           </div>
-          <div class="tt-bar-row">
+          <p v-if="titleState === 'notStarted'" class="tt-exec mono">
+            <span class="tt-exec-dot" aria-hidden="true"></span>
+            {{ ui.status.titleTestingNotRunning }}
+          </p>
+          <div class="tt-bar-row" :data-state="titleState">
             <span class="tt-bar">
               <span class="tt-fill" :style="{ width: `${titleProgress}%` }"></span>
             </span>
@@ -237,7 +246,7 @@ const titleStages = computed(() =>
               v-for="(s, index) in titleStages"
               :key="index"
               class="tt-step"
-              :class="{ 'is-done': s.done }"
+              :class="{ 'is-done': s.done, 'is-next': s.isNext }"
             >
               <span class="tt-step-num mono">{{ String(index + 1).padStart(2, '0') }}</span>
               <span class="tt-step-name">{{ s.name }}</span>
@@ -876,13 +885,28 @@ const titleStages = computed(() =>
   box-shadow: 0 0 10px color-mix(in srgb, var(--signal-violet) 40%, transparent);
 }
 
-/* Title testing: header, one meter, then a segmented step strip. */
+/* Title testing: header, one meter, then a segmented step strip. Like the
+   gates, the card stays neutral and the state lives in the chip, the exec
+   line and the left status edge. */
 .title-testing {
   padding: 1.2rem 1.35rem 1.15rem;
   border: 1px solid var(--panel-border);
+  border-left: 2px solid var(--border-strong);
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--panel-card), var(--panel-card-2));
   box-shadow: inset 0 1px 0 var(--inset-highlight);
+}
+
+.title-testing[data-state='notStarted'] {
+  border-left-color: var(--status-queued);
+}
+
+.title-testing[data-state='inProgress'] {
+  border-left-color: var(--status-active);
+}
+
+.title-testing[data-state='done'] {
+  border-left-color: var(--status-done);
 }
 
 .tt-head {
@@ -903,14 +927,33 @@ const titleStages = computed(() =>
 }
 
 .tt-stage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--mono);
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.22rem 0.6rem;
+  padding: 0.22rem 0.6rem 0.22rem 0.5rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-pill);
   color: var(--muted);
+}
+
+/* The dot is the running read: hollow is off, filled is live. It follows the
+   chip's text colour, so each state styles one rule. */
+.tt-stage-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+}
+
+.tt-stage[data-state='notStarted'] {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--border-strong) 16%, transparent);
 }
 
 .tt-stage[data-state='inProgress'] {
@@ -919,10 +962,43 @@ const titleStages = computed(() =>
   background: color-mix(in srgb, var(--status-active) 10%, transparent);
 }
 
+.tt-stage[data-state='inProgress'] .tt-stage-dot {
+  background: currentColor;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-active) 18%, transparent);
+}
+
 .tt-stage[data-state='done'] {
   color: var(--status-done);
   border-color: color-mix(in srgb, var(--status-done) 55%, transparent);
   background: color-mix(in srgb, var(--status-done) 10%, transparent);
+}
+
+.tt-stage[data-state='done'] .tt-stage-dot {
+  background: currentColor;
+  border-color: transparent;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-done) 16%, transparent);
+}
+
+/* The not-running readout: one mono line, rendered only while nothing has
+   begun. Hollow dot, like the chip. */
+.tt-exec {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.tt-exec-dot {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
 }
 
 .tt-bar-row {
@@ -930,6 +1006,21 @@ const titleStages = computed(() =>
   align-items: center;
   gap: 0.85rem;
   margin-top: 0.85rem;
+}
+
+/* Progress semantics: at 0% the empty meter carries the idle hatch, so an
+   empty bar reads as "nothing has run yet", not as a stalled run. */
+.tt-bar-row[data-state='notStarted'] .tt-bar {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--track) 0 7px,
+    color-mix(in srgb, var(--track) 45%, transparent) 7px 14px
+  );
+}
+
+.tt-bar-row[data-state='notStarted'] .tt-pct {
+  color: var(--muted);
+  font-weight: 500;
 }
 
 .tt-bar {
@@ -1016,6 +1107,19 @@ const titleStages = computed(() =>
 .tt-step.is-done .tt-step-mark {
   border-color: var(--status-done);
   background: var(--status-done);
+}
+
+/* The next stage to clear, amber like the active edge on the main stages. */
+.tt-step.is-next {
+  box-shadow: inset 0 2px 0 0 color-mix(in srgb, var(--status-active) 65%, transparent);
+}
+
+.tt-step.is-next .tt-step-num {
+  color: var(--status-active);
+}
+
+.tt-step.is-next .tt-step-mark {
+  border-color: var(--status-active);
 }
 
 .tt-estimate {
