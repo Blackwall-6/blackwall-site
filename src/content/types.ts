@@ -135,6 +135,7 @@ export interface UiStrings {
     snapshotNote: string
     titleTestingTitle: string
     titleTestingNote: string
+    titleTestingNotRunning: string
     titleTestingStageLabels: Record<TitleTestStageState, string>
     titleTestingStages: string[]
     titleTestingEstimate: string
