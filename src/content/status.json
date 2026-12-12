@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "stage": {
     "current": 3,
     "total": 4
@@ -65,10 +65,10 @@
     {
       "id": "core",
       "done": 82,
-      "active": 0,
+      "active": 1,
       "queued": 0,
       "blocked": 0,
-      "total": 82
+      "total": 83
     },
     {
       "id": "bench",
@@ -81,10 +81,10 @@
   ],
   "totals": {
     "done": 96,
-    "active": 0,
+    "active": 1,
     "queued": 0,
     "blocked": 0,
-    "total": 96
+    "total": 97
   },
   "ci": {
     "workflow": "CI",
